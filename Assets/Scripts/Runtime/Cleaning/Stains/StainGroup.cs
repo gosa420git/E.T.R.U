@@ -32,6 +32,8 @@ namespace Etru.Cleaning
             {
                 stain.ClearRemains();
             }
+
+            CleanedFraction = 1f;
         }
     }
 }

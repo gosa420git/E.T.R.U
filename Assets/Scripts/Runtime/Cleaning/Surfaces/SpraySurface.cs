@@ -8,6 +8,6 @@ namespace Etru.Cleaning
     {
         [SerializeField] private SurfaceKind kind = SurfaceKind.Tiles;
 
-        public virtual SurfaceKind KindAt(Vector3 worldPoint) => kind;
+        public virtual SurfaceKind KindAt(Vector3 worldPoint, Vector3 normal) => kind;
     }
 }

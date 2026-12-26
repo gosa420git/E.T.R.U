@@ -38,6 +38,9 @@ namespace Etru.EditorTools
                     case Vector2 vector:
                         property.vector2Value = vector;
                         break;
+                    case Vector3 vector:
+                        property.vector3Value = vector;
+                        break;
                     case float number:
                         property.floatValue = number;
                         break;

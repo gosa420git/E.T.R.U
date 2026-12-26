@@ -35,8 +35,8 @@ MonoBehaviour:
     serbian: "E.T.R.U"
     english: "E.T.R.U"
   - key: start.body
-    serbian: "Klikni da po\u010dne\u0161. Operi tragove ko\u010denja i ne prljaj plo\u010dice i ivicu \u0161olje."
-    english: "Click to start. Wash off the skid marks and keep the tiles and the rim clean."
+    serbian: "Klikni da po\u010dne\u0161. Operi tragove ko\u010denja i ne prljaj plo\u010dice i ivicu \u0161olje.\nMlaz ne staje odmah kad pusti\u0161 klik, zato na kraju pri\u0111i \u0161olji."
+    english: "Click to start. Wash off the skid marks and keep the tiles and the rim clean.\nThe stream does not stop at once when you let go, so step up to the toilet at the end."
   - key: pause.title
     serbian: "Pauza"
     english: "Paused"
@@ -49,3 +49,27 @@ MonoBehaviour:
   - key: finish.body
     serbian: "\u010ci\u0161\u0107enje: +{0}\nPlo\u010dice: -{1}\nIvica \u0161olje: -{2}\n\nR: probaj ponovo"
     english: "Cleaning: +{0}\nTiles: -{1}\nToilet rim: -{2}\n\nR: try again"
+  - key: prompt.start
+    serbian: "Dr\u017ei levi klik da krene\u0161"
+    english: "Hold left click to start"
+  - key: prompt.circle
+    serbian: "Dr\u017ei levi klik i ostani u krugu!"
+    english: "Keep holding and stay in the circle!"
+  - key: prompt.burst
+    serbian: "Omaklo se! Vrati mlaz u \u0161olju!"
+    english: "It slipped! Get the stream back in the bowl!"
+  - key: prompt.clean
+    serbian: "\u010cisto je! Pusti klik i vuci mi\u0161a ka sebi"
+    english: "All clean! Let go and pull the mouse back"
+  - key: prompt.closing
+    serbian: "Pri\u0111i \u0161olji: vuci mi\u0161a ka sebi!"
+    english: "Step up to the toilet: pull the mouse back!"
+  - key: finish.clean
+    serbian: "\u0160olja je \u010dista!"
+    english: "The toilet is clean!"
+  - key: finish.time
+    serbian: "Vreme je isteklo!"
+    english: "Time is up!"
+  - key: finish.empty
+    serbian: "Be\u0161ika je prazna!"
+    english: "The bladder is empty!"

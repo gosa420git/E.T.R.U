@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 080976479e27619fdfb2200300ae4d16, type: 3}
   m_Name: CleaningRules
   m_EditorClassIdentifier: 
+  timeLimitSeconds: 120
   doneAtCleaned: 0.97
   score:
     pointsForFullClean: 100

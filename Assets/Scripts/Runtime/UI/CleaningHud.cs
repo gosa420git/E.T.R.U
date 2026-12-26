@@ -11,6 +11,8 @@ namespace Etru.UI
     {
         private const string HiddenClass = "hidden";
         private const string ActiveClass = "squeeze--active";
+        private const string LowTimeClass = "time--low";
+        private const int LowTimeSeconds = 15;
 
         [SerializeField] private CleaningSession session;
         [SerializeField] private CleaningInput input;
@@ -26,6 +28,11 @@ namespace Etru.UI
         private VisualElement _bladderFill;
         private VisualElement _cleanedFill;
         private VisualElement _overlay;
+        private Label _timeLabel;
+        private Label _promptLabel;
+        private StartHoldView _startHold;
+        private int _shownSeconds;
+        private string _shownPrompt;
 
         private void OnEnable()
         {
@@ -40,12 +47,19 @@ namespace Etru.UI
             _bladderFill = root.Q("bladder-fill");
             _cleanedFill = root.Q("cleaned-fill");
             _overlay = root.Q("overlay");
+            _timeLabel = root.Q<Label>("time-label");
+            _promptLabel = root.Q<Label>("prompt-label");
+            _startHold = new StartHoldView(root);
 
             session.StateChanged += OnStateChanged;
             localizer.LanguageChanged += RefreshStaticText;
         }
 
-        private void Start() => RefreshStaticText();
+        private void Start()
+        {
+            _timeLabel.EnableInClassList(HiddenClass, !session.Countdown.HasLimit);
+            RefreshStaticText();
+        }
 
         private void OnDisable()
         {
@@ -70,7 +84,49 @@ namespace Etru.UI
             _cleanedLabel.text = localizer.Format("hud.cleaned", Mathf.FloorToInt(cleaned * 100f));
             _penaltyLabel.text = localizer.Format("hud.penalty", score.TilePenalty, score.RimPenalty);
             RefreshSqueeze(session.Squeeze);
+            RefreshTime(session.Countdown);
+            RefreshPrompt();
+            _startHold.Refresh(
+                session.State == CleaningState.Playing && session.Flow.Phase == StreamPhase.Starting,
+                session.Flow.Start);
         }
+
+        private void RefreshTime(Countdown countdown)
+        {
+            int seconds = Mathf.CeilToInt(countdown.RemainingSeconds);
+            if (seconds == _shownSeconds)
+            {
+                return;
+            }
+
+            _shownSeconds = seconds;
+            _timeLabel.text = $"{seconds / 60}:{seconds % 60:00}";
+            _timeLabel.EnableInClassList(LowTimeClass, seconds <= LowTimeSeconds);
+        }
+
+        /// <summary>Tells the player what to do right now.</summary>
+        private void RefreshPrompt()
+        {
+            string key = session.State == CleaningState.Playing ? PromptKey(session.Flow) : null;
+            if (key == _shownPrompt)
+            {
+                return;
+            }
+
+            _shownPrompt = key;
+            _promptLabel.EnableInClassList(HiddenClass, key == null);
+            _promptLabel.text = key == null ? string.Empty : localizer.Get(key);
+        }
+
+        private string PromptKey(StreamFlow flow) => flow.Phase switch
+        {
+            StreamPhase.Off => "prompt.start",
+            StreamPhase.Starting => "prompt.circle",
+            StreamPhase.Closing => "prompt.closing",
+            _ when flow.IsBursting => "prompt.burst",
+            _ when session.IsClean => "prompt.clean",
+            _ => null
+        };
 
         private void RefreshSqueeze(SqueezeTracker squeeze)
         {
@@ -84,6 +140,8 @@ namespace Etru.UI
 
         private void RefreshStaticText()
         {
+            _shownPrompt = null;
+            _promptLabel.AddToClassList(HiddenClass);
             _hintLabel.text = localizer.Get("hud.hint");
             _overlay.EnableInClassList(HiddenClass, session.State == CleaningState.Playing);
 
@@ -100,10 +158,17 @@ namespace Etru.UI
                 case CleaningState.Finished:
                     CleaningScore score = session.Score;
                     _title.text = localizer.Format("finish.title", score.Total);
-                    _body.text = localizer.Format(
+                    _body.text = localizer.Get(FinishKey(session.FinishReason)) + "\n\n" + localizer.Format(
                         "finish.body", score.Cleaned, score.TilePenalty, score.RimPenalty);
                     break;
             }
         }
+
+        private static string FinishKey(FinishReason reason) => reason switch
+        {
+            FinishReason.OutOfTime => "finish.time",
+            FinishReason.BladderEmpty => "finish.empty",
+            _ => "finish.clean"
+        };
     }
 }

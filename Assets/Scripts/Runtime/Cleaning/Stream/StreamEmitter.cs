@@ -25,7 +25,7 @@ namespace Etru.Cleaning
             }
 
             SurfaceKind kind = hit.collider.TryGetComponent(out SpraySurface surface)
-                ? surface.KindAt(hit.point)
+                ? surface.KindAt(hit.point, hit.normal)
                 : SurfaceKind.Neutral;
             streamHit = new StreamHit(hit.point, hit.normal, kind, ml);
             return true;

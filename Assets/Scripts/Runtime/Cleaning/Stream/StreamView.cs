@@ -8,6 +8,8 @@ namespace Etru.Cleaning
     {
         [SerializeField] private ParticleSystem droplets;
         [SerializeField, Min(0.001f)] private float width = 0.014f;
+        [Tooltip("The dying stream never gets thinner than this share of its width.")]
+        [SerializeField, Range(0f, 1f)] private float thinnest = 0.3f;
 
         private LineRenderer _line;
 
@@ -21,7 +23,7 @@ namespace Etru.Cleaning
         public void Show(Vector3[] path, int pointCount, float pressure, bool hasHit, Vector3 hitNormal)
         {
             _line.enabled = true;
-            _line.widthMultiplier = width * pressure;
+            _line.widthMultiplier = width * Mathf.Max(thinnest, pressure);
             _line.positionCount = pointCount;
             _line.SetPositions(path);
 

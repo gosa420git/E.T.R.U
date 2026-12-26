@@ -14,7 +14,8 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 
 | Control | Action |
 |---|---|
-| Left click | Stream |
+| Hold left click | Start the stream: keep the cursor in the moving circle until it runs |
+| Release left click | The stream dies down slowly. Pull the mouse back to step up to the toilet |
 | Mouse | Aim |
 | Left + right click | Squeeze (hold it in) |
 | P | Pause |
@@ -25,14 +26,14 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 
 | Folder | What is in it |
 |---|---|
-| `Assets/Scripts/Runtime/Cleaning` | The cleaning job: session, bladder, stream, stains, surfaces, score |
+| `Assets/Scripts/Runtime/Cleaning` | The cleaning job: session, bladder, flow, stream, stains, surfaces, score |
 | `Assets/Scripts/Runtime/Localization` | Serbian and English text |
 | `Assets/Scripts/Runtime/UI` | HUD (UI Toolkit). It only reads game state |
 | `Assets/Scripts/Editor` | Scene builder and web build |
 | `Assets/Data` | All tuning numbers and texts as ScriptableObjects |
 | `Assets/Tests/EditMode` | Tests for the rules |
 
-`CleaningSession` owns the only game loop. It reads input and drives the other parts in a fixed order. Rules such as `Bladder`, `DirtGrid`, `CleaningScore` and `SqueezeTracker` are plain C# classes, so they are tested without a scene.
+`CleaningSession` owns the only game loop. It reads input and drives the other parts in a fixed order. Rules such as `StreamFlow`, `StartHold`, `Countdown`, `Bladder`, `DirtGrid`, `CleaningScore` and `SqueezeTracker` are plain C# classes, so they are tested without a scene.
 
 ## AI tools
 
@@ -42,5 +43,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 | Claude | Game plan, design help, model texture and mesh processing |
 | ChatGPT | Concept art |
 | Tripo | 3D models |
+
+Planned features are in [Docs/BACKLOG.md](Docs/BACKLOG.md).
 
 Details for every asset are in [Docs/ASSETS.md](Docs/ASSETS.md).

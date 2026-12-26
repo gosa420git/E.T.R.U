@@ -20,7 +20,8 @@ namespace Etru.Cleaning
             Apply(Vector2.zero);
         }
 
-        public void Tick(Vector2 mouseDelta)
+        /// <param name="kick">Extra yaw (X) and pitch (Y) in degrees that the player did not ask for.</param>
+        public void Tick(Vector2 mouseDelta, Vector2 kick)
         {
             _yaw = Mathf.Clamp(
                 _yaw + mouseDelta.x * settings.DegreesPerPixel, -settings.MaxYaw, settings.MaxYaw);
@@ -29,12 +30,12 @@ namespace Etru.Cleaning
 
             float time = Time.time * settings.WobbleFrequency;
             var wobble = new Vector2(Mathf.PerlinNoise(time, 0f) - 0.5f, Mathf.PerlinNoise(0f, time) - 0.5f);
-            Apply(wobble * (2f * settings.WobbleDegrees));
+            Apply(wobble * (2f * settings.WobbleDegrees) + kick);
         }
 
-        private void Apply(Vector2 wobble)
+        private void Apply(Vector2 offset)
         {
-            nozzle.localRotation = Quaternion.Euler(-(_pitch + wobble.y), _yaw + wobble.x, 0f);
+            nozzle.localRotation = Quaternion.Euler(-(_pitch + offset.y), _yaw + offset.x, 0f);
 
             float follow = settings.CameraFollow;
             cameraRig.localRotation = Quaternion.Euler(0f, _yaw * follow, 0f)

@@ -65,11 +65,97 @@
     background-color: rgb(98, 201, 132);
 }
 
+.time {
+    position: absolute;
+    left: 50%;
+    top: 36px;
+    width: 220px;
+    margin-left: -110px;
+    padding: 10px 20px;
+    font-size: 48px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    background-color: rgba(20, 24, 30, 0.7);
+    border-radius: 14px;
+}
+
+.time--low {
+    background-color: rgb(196, 58, 48);
+}
+
+.prompt {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    bottom: 100px;
+    padding: 12px 28px;
+    background-color: rgba(20, 24, 30, 0.75);
+    border-radius: 14px;
+    font-size: 40px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* A point in the middle of the screen. The code moves the circle and the cursor away from it. */
+.start-hold {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+}
+
+.start-circle {
+    position: absolute;
+    border-width: 6px;
+    border-radius: 50%;
+    border-color: rgb(255, 122, 104);
+    background-color: rgba(255, 122, 104, 0.25);
+}
+
+.start-circle--inside {
+    border-color: rgb(98, 201, 132);
+    background-color: rgba(98, 201, 132, 0.3);
+}
+
+.start-cursor {
+    position: absolute;
+    left: -11px;
+    top: -11px;
+    width: 22px;
+    height: 22px;
+    border-width: 4px;
+    border-radius: 50%;
+    border-color: rgb(20, 24, 30);
+    background-color: rgb(247, 209, 58);
+}
+
+.start-bar {
+    position: absolute;
+    left: -160px;
+    top: 300px;
+    width: 320px;
+    height: 18px;
+    background-color: rgba(20, 24, 30, 0.7);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.start-fill {
+    height: 100%;
+    width: 0;
+    background-color: rgb(247, 209, 58);
+}
+
 .hint {
     position: absolute;
-    left: 0;
-    right: 0;
+    left: 50%;
+    translate: -50% 0;
     bottom: 28px;
+    padding: 8px 20px;
+    background-color: rgba(20, 24, 30, 0.6);
+    border-radius: 12px;
     font-size: 24px;
     -unity-text-align: middle-center;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
@@ -94,7 +180,7 @@
 
 .overlay-body {
     font-size: 34px;
-    max-width: 1100px;
+    max-width: 1500px;
     white-space: normal;
     -unity-text-align: upper-center;
 }

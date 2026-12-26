@@ -22,6 +22,7 @@ namespace Etru.EditorTools
 
         private const string ToiletPath = "Assets/Art/Models/wc_solja_v1.glb";
         private const string PanelSettingsPath = "Assets/UI/HudPanelSettings.asset";
+        private static readonly Vector3 Drain = new(0f, 0.2f, -0.115f);
         private const float RoomSize = 3f;
         private const float WallHeight = 2.6f;
         private const float WallThickness = 0.1f;
@@ -61,12 +62,12 @@ namespace Etru.EditorTools
         {
             var light = new GameObject("Sun", typeof(Light)).GetComponent<Light>();
             light.type = LightType.Directional;
-            light.intensity = 1.1f;
+            light.intensity = 0.7f;
             light.shadows = LightShadows.Soft;
             light.transform.rotation = Quaternion.Euler(62f, -28f, 0f);
 
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.52f, 0.54f, 0.58f);
+            RenderSettings.ambientLight = new Color(0.46f, 0.48f, 0.53f);
         }
 
         private static void BuildRoom()
@@ -129,6 +130,8 @@ namespace Etru.EditorTools
                 SceneParts.Assign(surface, ("kind", kind));
             }
 
+            SceneParts.Assign(bowl.GetComponent<BowlSurface>(), ("drain", Drain));
+
             BuildWater(toilet.transform);
             return bowl.GetComponent<Collider>();
         }
@@ -136,7 +139,7 @@ namespace Etru.EditorTools
         private static void BuildWater(Transform toilet)
         {
             GameObject water = SceneParts.Primitive(PrimitiveType.Cylinder, "Water", null,
-                new Vector3(0f, 0.2f, -0.115f), new Vector3(0.11f, 0.001f, 0.11f),
+                Drain, new Vector3(0.11f, 0.001f, 0.11f),
                 SceneParts.Load<Material>("Assets/Materials/Water.mat"));
             Object.DestroyImmediate(water.GetComponent<Collider>());
             water.transform.SetParent(toilet, worldPositionStays: true);
@@ -171,6 +174,7 @@ namespace Etru.EditorTools
 
         private static void BuildGame(StainGroup stains)
         {
+            var flowSettings = SceneParts.Load<FlowSettings>("Assets/Data/Cleaning/FlowSettings.asset");
             var streamSettings = SceneParts.Load<StreamSettings>("Assets/Data/Cleaning/StreamSettings.asset");
 
             Transform player = new GameObject("Gordan").transform;
@@ -201,10 +205,21 @@ namespace Etru.EditorTools
             SceneParts.Assign(aim, ("settings", streamSettings), ("nozzle", nozzle.transform),
                 ("cameraRig", cameraObject.transform));
 
+            var approach = player.gameObject.AddComponent<PlayerApproach>();
+            SceneParts.Assign(approach, ("settings", flowSettings));
+
+            var splatMaterial = SceneParts.Load<Material>("Assets/Materials/Splat.mat");
             var splats = new GameObject("Splats", typeof(SplatPainter)).GetComponent<SplatPainter>();
             SceneParts.Assign(splats,
                 ("settings", SceneParts.Load<SplatSettings>("Assets/Data/Cleaning/SplatSettings.asset")),
-                ("material", SceneParts.Load<Material>("Assets/Materials/Splat.mat")));
+                ("material", splatMaterial));
+
+            var drips = new GameObject("Drips", typeof(DripPainter)).GetComponent<DripPainter>();
+            SceneParts.Assign(drips,
+                ("settings", SceneParts.Load<DripSettings>("Assets/Data/Cleaning/DripSettings.asset")),
+                ("splats", splats),
+                ("material", splatMaterial),
+                ("drain", Drain));
 
             var game = new GameObject("Cleaning Session");
             var input = game.AddComponent<CleaningInput>();
@@ -217,13 +232,16 @@ namespace Etru.EditorTools
                 ("table", SceneParts.Load<LocalizationTable>("Assets/Data/Localization/CleaningTexts.asset")));
             SceneParts.Assign(session,
                 ("bladderSettings", SceneParts.Load<BladderSettings>("Assets/Data/Cleaning/BladderSettings.asset")),
+                ("flowSettings", flowSettings),
                 ("rules", SceneParts.Load<CleaningRules>("Assets/Data/Cleaning/CleaningRules.asset")),
                 ("input", input),
                 ("pointerLock", pointerLock),
                 ("aim", aim),
+                ("approach", approach),
                 ("emitter", emitter),
                 ("stains", stains),
-                ("splats", splats));
+                ("splats", splats),
+                ("drips", drips));
 
             BuildHud(session, input, localizer);
         }

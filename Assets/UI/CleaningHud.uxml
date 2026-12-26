@@ -13,6 +13,15 @@
             <ui:Label name="penalty-label" class="penalty" />
         </ui:VisualElement>
         <ui:Label name="squeeze-label" class="squeeze" />
+        <ui:Label name="time-label" class="time" />
+        <ui:Label name="prompt-label" class="prompt" />
+        <ui:VisualElement name="start-hold" class="start-hold" picking-mode="Ignore">
+            <ui:VisualElement name="start-circle" class="start-circle" />
+            <ui:VisualElement name="start-cursor" class="start-cursor" />
+            <ui:VisualElement class="start-bar">
+                <ui:VisualElement name="start-fill" class="start-fill" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:Label name="hint-label" class="hint" />
         <ui:VisualElement name="overlay" class="overlay">
             <ui:Label name="overlay-title" class="overlay-title" />
