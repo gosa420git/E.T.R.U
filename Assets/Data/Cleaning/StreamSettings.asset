@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45a29c0c295121d76dc42a701ce9f989, type: 3}
+  m_Name: StreamSettings
+  m_EditorClassIdentifier: 
+  degreesPerPixel: 0.07
+  startPitch: -20
+  minPitch: -75
+  maxPitch: 20
+  maxYaw: 50
+  cameraFollow: 0.15
+  exitSpeed: 2.2
+  gravity: 9.81
+  stepSeconds: 0.015
+  maxSteps: 64
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  wobbleDegrees: 1.2
+  wobbleFrequency: 1.6

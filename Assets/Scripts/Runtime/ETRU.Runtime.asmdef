@@ -1,0 +1,8 @@
+{
+    "name": "ETRU.Runtime",
+    "rootNamespace": "Etru",
+    "references": [
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": true
+}

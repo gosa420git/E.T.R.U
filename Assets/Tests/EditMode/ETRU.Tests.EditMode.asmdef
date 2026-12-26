@@ -1,0 +1,20 @@
+{
+    "name": "ETRU.Tests.EditMode",
+    "rootNamespace": "Etru.Tests",
+    "references": [
+        "ETRU.Runtime",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ]
+}

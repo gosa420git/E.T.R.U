@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28a8ae236e475431c395648cac84d4f7, type: 3}
+  m_Name: CleaningTexts
+  m_EditorClassIdentifier: 
+  entries:
+  - key: hud.bladder
+    serbian: "Be\u0161ika: {0} ml"
+    english: "Bladder: {0} ml"
+  - key: hud.cleaned
+    serbian: "O\u010di\u0161\u0107eno: {0}%"
+    english: "Cleaned: {0}%"
+  - key: hud.penalty
+    serbian: "Plo\u010dice: -{0}   Ivica: -{1}"
+    english: "Tiles: -{0}   Rim: -{1}"
+  - key: hud.squeeze.idle
+    serbian: "Stiskanje: dr\u017ei levi + desni klik"
+    english: "Squeeze: hold left + right click"
+  - key: hud.squeeze.active
+    serbian: "STISKAM! {0:F1} s, povu\u010deno {1} px"
+    english: "HOLDING IT! {0:F1} s, pulled {1} px"
+  - key: hud.hint
+    serbian: "Levi klik: mlaz   |   Mi\u0161: ni\u0161an   |   P: pauza   |   R: ispo\u010detka   |   L: English"
+    english: "Left click: stream   |   Mouse: aim   |   P: pause   |   R: restart   |   L: srpski"
+  - key: start.title
+    serbian: "E.T.R.U"
+    english: "E.T.R.U"
+  - key: start.body
+    serbian: "Klikni da po\u010dne\u0161. Operi tragove ko\u010denja i ne prljaj plo\u010dice i ivicu \u0161olje."
+    english: "Click to start. Wash off the skid marks and keep the tiles and the rim clean."
+  - key: pause.title
+    serbian: "Pauza"
+    english: "Paused"
+  - key: pause.body
+    serbian: "Klikni da nastavi\u0161."
+    english: "Click to continue."
+  - key: finish.title
+    serbian: "{0} poena"
+    english: "{0} points"
+  - key: finish.body
+    serbian: "\u010ci\u0161\u0107enje: +{0}\nPlo\u010dice: -{1}\nIvica \u0161olje: -{2}\n\nR: probaj ponovo"
+    english: "Cleaning: +{0}\nTiles: -{1}\nToilet rim: -{2}\n\nR: try again"

@@ -1,0 +1,104 @@
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: rgb(255, 255, 255);
+    font-size: 28px;
+}
+
+.meters {
+    position: absolute;
+    left: 40px;
+    top: 36px;
+    width: 420px;
+    padding: 20px;
+    background-color: rgba(20, 24, 30, 0.7);
+    border-radius: 14px;
+}
+
+.meter-label {
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.meter {
+    height: 24px;
+    margin-bottom: 14px;
+    background-color: rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    width: 0;
+}
+
+.meter-fill--bladder {
+    background-color: rgb(247, 209, 58);
+}
+
+.meter-fill--cleaned {
+    background-color: rgb(98, 201, 132);
+}
+
+.penalty {
+    font-size: 24px;
+    color: rgb(255, 168, 150);
+}
+
+.squeeze {
+    position: absolute;
+    right: 40px;
+    top: 36px;
+    max-width: 620px;
+    padding: 16px 20px;
+    white-space: normal;
+    background-color: rgba(20, 24, 30, 0.7);
+    border-radius: 14px;
+}
+
+.squeeze--active {
+    color: rgb(20, 24, 30);
+    background-color: rgb(98, 201, 132);
+}
+
+.hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 28px;
+    font-size: 24px;
+    -unity-text-align: middle-center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(10, 12, 16, 0.6);
+}
+
+.overlay-title {
+    font-size: 72px;
+    -unity-font-style: bold;
+    margin-bottom: 20px;
+}
+
+.overlay-body {
+    font-size: 34px;
+    max-width: 1100px;
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.hidden {
+    display: none;
+}

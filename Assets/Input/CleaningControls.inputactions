@@ -1,0 +1,26 @@
+{
+    "name": "CleaningControls",
+    "maps": [
+        {
+            "name": "Cleaning",
+            "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a10",
+            "actions": [
+                { "name": "Look", "type": "PassThrough", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a11", "expectedControlType": "Vector2", "processors": "", "interactions": "" },
+                { "name": "Spray", "type": "Button", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a12", "expectedControlType": "Button", "processors": "", "interactions": "" },
+                { "name": "Squeeze", "type": "Button", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a13", "expectedControlType": "Button", "processors": "", "interactions": "" },
+                { "name": "Pause", "type": "Button", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a14", "expectedControlType": "Button", "processors": "", "interactions": "" },
+                { "name": "Restart", "type": "Button", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a15", "expectedControlType": "Button", "processors": "", "interactions": "" },
+                { "name": "Language", "type": "Button", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a16", "expectedControlType": "Button", "processors": "", "interactions": "" }
+            ],
+            "bindings": [
+                { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a21", "path": "<Mouse>/delta", "interactions": "", "processors": "", "groups": "", "action": "Look", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a22", "path": "<Mouse>/leftButton", "interactions": "", "processors": "", "groups": "", "action": "Spray", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a23", "path": "<Mouse>/rightButton", "interactions": "", "processors": "", "groups": "", "action": "Squeeze", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a24", "path": "<Keyboard>/p", "interactions": "", "processors": "", "groups": "", "action": "Pause", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a25", "path": "<Keyboard>/r", "interactions": "", "processors": "", "groups": "", "action": "Restart", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a26", "path": "<Keyboard>/l", "interactions": "", "processors": "", "groups": "", "action": "Language", "isComposite": false, "isPartOfComposite": false }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

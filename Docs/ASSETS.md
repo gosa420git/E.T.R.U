@@ -34,3 +34,9 @@ Textures are embedded in each `.glb` file.
 - 3D model: Tripo (original Tripo texture kept).
 - Claude: added the "E.T.R.U" lettering and the slogan "We come when you go!", made 8 transparent glass parts, and separated the wheels as `Wheel_FL`, `Wheel_FR`, `Wheel_BL`, `Wheel_BR`.
 - Known issue: licence plates still show unreadable Tripo text.
+
+## Textures (`Assets/Art/Textures/`)
+
+| File | What it is | Made with |
+|---|---|---|
+| `grey_tile.png` | Placeholder floor tile for the grey-box room | Claude Code (Python script) |

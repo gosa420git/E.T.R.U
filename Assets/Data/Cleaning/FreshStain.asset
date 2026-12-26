@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0eb4c19c2e009df16cc6618ca0ccff8, type: 3}
+  m_Name: FreshStain
+  m_EditorClassIdentifier: 
+  removedPerMl: 0.07
+  cleanRadius: 0.032
+  resolution: 0.004
+  raggedness: 0.55
+  noiseScale: 45
+  thinColor: {r: 0.45, g: 0.28, b: 0.12, a: 1}
+  thickColor: {r: 0.23, g: 0.12, b: 0.04, a: 1}
