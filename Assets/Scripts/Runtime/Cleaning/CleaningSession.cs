@@ -39,7 +39,7 @@ namespace Etru.Cleaning
         public SqueezeTracker Squeeze { get; } = new();
 
         /// <summary>All dirt is gone. The job still lasts until the stream has stopped.</summary>
-        public bool IsClean { get; private set; }
+        public bool IsClean => stains.IsClean;
         public float CleanedFraction => stains.CleanedFraction;
 
         public CleaningScore Score =>
@@ -106,12 +106,6 @@ namespace Etru.Cleaning
             Countdown.Tick(deltaTime);
             UpdateStream(deltaTime);
 
-            if (!IsClean && stains.CleanedFraction >= rules.DoneAtCleaned)
-            {
-                IsClean = true;
-                stains.ClearRemains();
-            }
-
             CheckFinish();
         }
 
@@ -123,8 +117,8 @@ namespace Etru.Cleaning
             Squeeze.Tick(input.SqueezeHeld, mouseDelta.y, deltaTime);
 
             bool wantsStream = input.SprayHeld && !Squeeze.IsSqueezing && !_waitForSprayRelease;
-            Flow.Tick(wantsStream, Bladder.CurrentMl, mouseDelta, deltaTime);
-            MovePlayer(mouseDelta, deltaTime);
+            Flow.Tick(wantsStream, !Bladder.IsEmpty, mouseDelta, deltaTime);
+            MovePlayer(mouseDelta);
 
             if (Flow.IsRunning)
             {
@@ -136,22 +130,23 @@ namespace Etru.Cleaning
             }
         }
 
-        /// <summary>The mouse aims, except when it follows the circle or walks Gordan up to the toilet.</summary>
-        private void MovePlayer(Vector2 mouseDelta, float deltaTime)
+        /// <summary>
+        /// While the button is held the mouse aims, or follows the circle before the stream starts.
+        /// Without the button it turns Gordan and walks him closer or further away.
+        /// </summary>
+        private void MovePlayer(Vector2 mouseDelta)
         {
             switch (Flow.Phase)
             {
                 case StreamPhase.Starting:
                     aim.Tick(Vector2.zero, Flow.Kick);
-                    approach.StepBack(deltaTime);
                     break;
-                case StreamPhase.Closing:
-                    aim.Tick(new Vector2(mouseDelta.x, 0f), Flow.Kick);
-                    approach.StepUp(mouseDelta.y);
+                case StreamPhase.Flowing:
+                    aim.Tick(mouseDelta, Flow.Kick);
                     break;
                 default:
-                    aim.Tick(Squeeze.IsSqueezing ? Vector2.zero : mouseDelta, Flow.Kick);
-                    approach.StepBack(deltaTime);
+                    aim.Tick(new Vector2(mouseDelta.x, 0f), Flow.Kick);
+                    approach.Move(mouseDelta.y);
                     break;
             }
         }
@@ -192,7 +187,7 @@ namespace Etru.Cleaning
             {
                 Finish(FinishReason.Clean);
             }
-            else if (!Flow.HasEnough(Bladder.CurrentMl))
+            else if (Bladder.IsEmpty)
             {
                 Finish(FinishReason.BladderEmpty);
             }

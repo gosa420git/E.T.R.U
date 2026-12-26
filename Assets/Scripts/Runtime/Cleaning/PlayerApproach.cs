@@ -2,27 +2,22 @@ using UnityEngine;
 
 namespace Etru.Cleaning
 {
-    /// <summary>Lets Gordan step up to the toilet while the stream dies down, then steps back.</summary>
+    /// <summary>Walks Gordan closer to the toilet or away from it. He stays where the player leaves him.</summary>
     public sealed class PlayerApproach : MonoBehaviour
     {
         [SerializeField] private FlowSettings settings;
 
-        private Vector3 _restPosition;
+        private Vector3 _startPosition;
         private float _distance;
 
-        private void Awake() => _restPosition = transform.position;
+        private void Awake() => _startPosition = transform.position;
 
-        /// <summary>Pulling the mouse back moves him forward, as if pulling the toilet closer.</summary>
-        public void StepUp(float mouseDeltaY) =>
-            MoveTo(Mathf.Clamp(_distance - mouseDeltaY * settings.ApproachPerPixel, 0f, settings.MaxApproach));
-
-        public void StepBack(float deltaTime) =>
-            MoveTo(Mathf.MoveTowards(_distance, 0f, settings.ReturnSpeed * deltaTime));
-
-        private void MoveTo(float distance)
+        /// <summary>Pulling the mouse back brings him closer to the toilet, pushing it moves him away.</summary>
+        public void Move(float mouseDeltaY)
         {
-            _distance = distance;
-            transform.position = _restPosition + transform.forward * distance;
+            _distance = Mathf.Clamp(
+                _distance - mouseDeltaY * settings.ApproachPerPixel, -settings.MaxRetreat, settings.MaxApproach);
+            transform.position = _startPosition + transform.forward * _distance;
         }
     }
 }

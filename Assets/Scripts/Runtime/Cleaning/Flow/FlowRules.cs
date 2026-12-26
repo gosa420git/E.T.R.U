@@ -12,8 +12,6 @@ namespace Etru.Cleaning
         [Min(0.01f)] public float riseSeconds;
         [Tooltip("Seconds the stream needs to die down after the button is released.")]
         [Min(0.01f)] public float closingSeconds;
-        [Tooltip("With this much left or less the stream dies down by itself, in millilitres.")]
-        [Min(0f)] public float reserveMl;
 
         [Header("Burst after a failed start")]
         [Tooltip("Seconds until the stream listens to the player again.")]
@@ -29,7 +27,6 @@ namespace Etru.Cleaning
         {
             riseSeconds = 0.25f,
             closingSeconds = 1.8f,
-            reserveMl = 12f,
             burstSeconds = 1.3f,
             burstYaw = new Vector2(5f, 36f),
             burstPitch = new Vector2(-8f, 14f),

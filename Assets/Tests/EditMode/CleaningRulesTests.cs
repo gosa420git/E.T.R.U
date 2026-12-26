@@ -23,6 +23,13 @@ namespace Etru.Tests
         }
 
         [Test]
+        public void Score_IsFullOnlyWhenNothingIsLeft()
+        {
+            Assert.That(new CleaningScore(Rules, 0.999f, 0f, 0f).Total, Is.EqualTo(99));
+            Assert.That(new CleaningScore(Rules, 1f, 0f, 0f).Total, Is.EqualTo(100));
+        }
+
+        [Test]
         public void Score_NeverDropsBelowZero()
         {
             Assert.That(new CleaningScore(Rules, 0.1f, 500f, 0f).Total, Is.Zero);

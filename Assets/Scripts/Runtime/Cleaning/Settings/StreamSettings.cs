@@ -10,7 +10,7 @@ namespace Etru.Cleaning
         [SerializeField, Min(0.001f)] private float degreesPerPixel = 0.07f;
         [SerializeField] private float startPitch = -20f;
         [SerializeField] private float minPitch = -75f;
-        [SerializeField] private float maxPitch = 20f;
+        [SerializeField] private float maxPitch = 30f;
         [SerializeField, Range(1f, 90f)] private float maxYaw = 50f;
         [Tooltip("How much of the aim movement the camera follows (0-1).")]
         [SerializeField, Range(0f, 1f)] private float cameraFollow = 0.15f;

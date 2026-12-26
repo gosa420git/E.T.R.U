@@ -7,33 +7,27 @@ namespace Etru.Cleaning
     {
         private Stain[] _stains;
 
-        /// <summary>Share of the starting dirt that is gone (0-1).</summary>
+        /// <summary>Share of the starting stain area that can no longer be seen (0-1).</summary>
         public float CleanedFraction { get; private set; }
+
+        /// <summary>True only when not a single visible spot is left.</summary>
+        public bool IsClean { get; private set; }
 
         private void Awake() => _stains = GetComponentsInChildren<Stain>();
 
         public void Clean(Vector3 worldPoint, float ml)
         {
-            float initial = 0f;
-            float remaining = 0f;
+            int initial = 0;
+            int remaining = 0;
             foreach (Stain stain in _stains)
             {
                 stain.Clean(worldPoint, ml);
-                initial += stain.InitialAmount;
-                remaining += stain.RemainingAmount;
+                initial += stain.InitialArea;
+                remaining += stain.RemainingArea;
             }
 
-            CleanedFraction = initial > 0f ? 1f - remaining / initial : 1f;
-        }
-
-        public void ClearRemains()
-        {
-            foreach (Stain stain in _stains)
-            {
-                stain.ClearRemains();
-            }
-
-            CleanedFraction = 1f;
+            IsClean = remaining == 0;
+            CleanedFraction = IsClean ? 1f : 1f - remaining / (float)initial;
         }
     }
 }

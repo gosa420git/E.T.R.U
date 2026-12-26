@@ -50,8 +50,8 @@ MonoBehaviour:
     serbian: "\u010ci\u0161\u0107enje: +{0}\nPlo\u010dice: -{1}\nIvica \u0161olje: -{2}\n\nR: probaj ponovo"
     english: "Cleaning: +{0}\nTiles: -{1}\nToilet rim: -{2}\n\nR: try again"
   - key: prompt.start
-    serbian: "Dr\u017ei levi klik da krene\u0161"
-    english: "Hold left click to start"
+    serbian: "Dr\u017ei levi klik da krene\u0161. Mi\u0161 ka sebi: pri\u0111i, od sebe: odmakni se"
+    english: "Hold left click to start. Pull the mouse to step closer, push it to step back"
   - key: prompt.circle
     serbian: "Dr\u017ei levi klik i ostani u krugu!"
     english: "Keep holding and stay in the circle!"
@@ -62,8 +62,8 @@ MonoBehaviour:
     serbian: "\u010cisto je! Pusti klik i vuci mi\u0161a ka sebi"
     english: "All clean! Let go and pull the mouse back"
   - key: prompt.closing
-    serbian: "Pri\u0111i \u0161olji: vuci mi\u0161a ka sebi!"
-    english: "Step up to the toilet: pull the mouse back!"
+    serbian: "Mi\u0161 ka sebi: pri\u0111i \u0161olji! Od sebe: odmakni se"
+    english: "Pull the mouse to step closer! Push it to step back"
   - key: finish.clean
     serbian: "\u0160olja je \u010dista!"
     english: "The toilet is clean!"

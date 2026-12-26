@@ -25,7 +25,8 @@ namespace Etru.Cleaning
     {
         public CleaningScore(ScoreRules rules, float cleanedFraction, float tileMl, float rimMl)
         {
-            Cleaned = Mathf.RoundToInt(rules.pointsForFullClean * Mathf.Clamp01(cleanedFraction));
+            // Rounded down, so the full points always mean that nothing is left.
+            Cleaned = Mathf.FloorToInt(rules.pointsForFullClean * Mathf.Clamp01(cleanedFraction));
             TilePenalty = Mathf.RoundToInt(rules.tilePenaltyPerMl * tileMl);
             RimPenalty = Mathf.RoundToInt(rules.rimPenaltyPerMl * rimMl);
         }

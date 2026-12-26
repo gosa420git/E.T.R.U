@@ -20,14 +20,17 @@ namespace Etru.Tests
         }
 
         [Test]
-        public void Remaining_IgnoresDirtBelowVisibleThreshold()
+        public void Area_ShrinksOnlyWhenDirtIsNoLongerVisible()
         {
             DirtGrid grid = CreateTwoPoints();
 
-            grid.Clean(Vector3.zero, 0.5f, 0.75f);
+            grid.Clean(Vector3.zero, 0.5f, 0.5f);
+            Assert.That(grid.RemainingArea, Is.EqualTo(2));
+
+            grid.Clean(Vector3.zero, 0.5f, 0.25f);
 
             Assert.That(grid[0], Is.EqualTo(0.25f).Within(0.0001f));
-            Assert.That(grid.RemainingAmount, Is.EqualTo(0.7f).Within(0.0001f));
+            Assert.That(grid.RemainingArea, Is.EqualTo(1));
         }
 
         [Test]
@@ -36,7 +39,7 @@ namespace Etru.Tests
             DirtGrid grid = CreateTwoPoints();
 
             Assert.That(grid.Clean(Vector3.up * 10f, 0.5f, 1f), Is.False);
-            Assert.That(grid.RemainingAmount, Is.EqualTo(grid.InitialAmount));
+            Assert.That(grid.RemainingArea, Is.EqualTo(grid.InitialArea));
         }
     }
 }

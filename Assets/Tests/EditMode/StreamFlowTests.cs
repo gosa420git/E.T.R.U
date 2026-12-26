@@ -7,7 +7,6 @@ namespace Etru.Tests
     public sealed class StreamFlowTests
     {
         private const float Step = 0.05f;
-        private const float FullBladder = 500f;
 
         // A circle that never moves makes the result depend only on the mouse.
         private static StartHoldRules StillCircle => new()
@@ -17,11 +16,11 @@ namespace Etru.Tests
 
         private static StreamFlow CreateFlow() => new(FlowRules.Default, StillCircle, new System.Random(1));
 
-        private static void Run(StreamFlow flow, bool wants, float seconds, float ml = FullBladder)
+        private static void Run(StreamFlow flow, bool wants, float seconds, bool hasLiquid = true)
         {
             for (float time = 0f; time < seconds; time += Step)
             {
-                flow.Tick(wants, ml, Vector2.zero, Step);
+                flow.Tick(wants, hasLiquid, Vector2.zero, Step);
             }
         }
 
@@ -72,10 +71,10 @@ namespace Etru.Tests
         {
             StreamFlow flow = CreateFlow();
 
-            flow.Tick(true, FullBladder, Vector2.zero, Step);
+            flow.Tick(true, true, Vector2.zero, Step);
             while (flow.Phase != StreamPhase.Flowing)
             {
-                flow.Tick(true, FullBladder, new Vector2(100f, 0f), Step);
+                flow.Tick(true, true, new Vector2(100f, 0f), Step);
             }
 
             Assert.That(flow.IsBursting, Is.True);
@@ -128,14 +127,15 @@ namespace Etru.Tests
         }
 
         [Test]
-        public void AlmostEmptyBladder_ClosesTheStreamByItself()
+        public void EmptyBladder_EndsTheStream()
         {
             StreamFlow flow = CreateFlow();
             Run(flow, wants: true, seconds: 2f);
 
-            Run(flow, wants: true, seconds: 2.5f, ml: 5f);
+            Run(flow, wants: true, seconds: Step, hasLiquid: false);
 
             Assert.That(flow.Phase, Is.EqualTo(StreamPhase.Off));
+            Assert.That(flow.Power, Is.Zero);
         }
     }
 }

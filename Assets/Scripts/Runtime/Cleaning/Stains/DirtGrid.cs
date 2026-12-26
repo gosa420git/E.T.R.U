@@ -4,8 +4,8 @@ using UnityEngine;
 namespace Etru.Cleaning
 {
     /// <summary>
-    /// Dirt values (0-1) at points on a surface. Only dirt above the visible threshold counts,
-    /// so the player is never asked to clean something that cannot be seen.
+    /// Dirt values (0-1) at points on a surface. The area is the number of points with visible dirt,
+    /// so progress always matches what the player sees, and nothing disappears without being washed.
     /// </summary>
     public sealed class DirtGrid
     {
@@ -26,14 +26,14 @@ namespace Etru.Cleaning
 
             foreach (float value in dirt)
             {
-                InitialAmount += Visible(value);
+                InitialArea += IsVisible(value) ? 1 : 0;
             }
 
-            RemainingAmount = InitialAmount;
+            RemainingArea = InitialArea;
         }
 
-        public float InitialAmount { get; }
-        public float RemainingAmount { get; private set; }
+        public int InitialArea { get; }
+        public int RemainingArea { get; private set; }
         public int Count => _dirt.Length;
         public float this[int index] => _dirt[index];
 
@@ -41,7 +41,7 @@ namespace Etru.Cleaning
         public bool Clean(Vector3 centre, float radius, float amount)
         {
             float sqrRadius = radius * radius;
-            float remaining = 0f;
+            int remaining = 0;
             bool changed = false;
 
             for (int i = 0; i < _dirt.Length; i++)
@@ -61,19 +61,13 @@ namespace Etru.Cleaning
                     changed = true;
                 }
 
-                remaining += Visible(dirt);
+                remaining += IsVisible(dirt) ? 1 : 0;
             }
 
-            RemainingAmount = remaining;
+            RemainingArea = remaining;
             return changed;
         }
 
-        public void Clear()
-        {
-            Array.Clear(_dirt, 0, _dirt.Length);
-            RemainingAmount = 0f;
-        }
-
-        private float Visible(float dirt) => Math.Max(0f, dirt - _visibleThreshold);
+        private bool IsVisible(float dirt) => dirt > _visibleThreshold;
     }
 }

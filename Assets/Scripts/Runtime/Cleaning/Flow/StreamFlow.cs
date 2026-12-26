@@ -38,39 +38,43 @@ namespace Etru.Cleaning
 
         private float BurstShare => Mathf.SmoothStep(0f, 1f, _burstLeft / _rules.burstSeconds);
 
-        public bool HasEnough(float bladderMl) => bladderMl > _rules.reserveMl;
-
-        public void Tick(bool wantsStream, float bladderMl, Vector2 mouseDelta, float deltaTime)
+        /// <summary>The player keeps control to the last drop: only an empty bladder ends the stream by force.</summary>
+        public void Tick(bool wantsStream, bool hasLiquid, Vector2 mouseDelta, float deltaTime)
         {
-            bool open = wantsStream && HasEnough(bladderMl);
+            if (!hasLiquid)
+            {
+                TurnOff();
+                return;
+            }
+
             _burstLeft = Math.Max(0f, _burstLeft - deltaTime);
 
             switch (Phase)
             {
-                case StreamPhase.Off when open:
+                case StreamPhase.Off when wantsStream:
                     Start.Begin(new Vector2(Between(0f, Mathf.PI * 2f), Between(0f, Mathf.PI * 2f)));
                     Phase = StreamPhase.Starting;
                     break;
                 case StreamPhase.Starting:
-                    TickStart(open, mouseDelta, deltaTime);
+                    TickStart(wantsStream, mouseDelta, deltaTime);
                     break;
                 case StreamPhase.Flowing:
                     Strength = Math.Min(1f, Strength + deltaTime / _rules.riseSeconds);
-                    if (!open)
+                    if (!wantsStream)
                     {
                         Phase = StreamPhase.Closing;
                     }
 
                     break;
                 case StreamPhase.Closing:
-                    TickClosing(open, deltaTime);
+                    TickClosing(wantsStream, deltaTime);
                     break;
             }
         }
 
-        private void TickStart(bool open, Vector2 mouseDelta, float deltaTime)
+        private void TickStart(bool wantsStream, Vector2 mouseDelta, float deltaTime)
         {
-            if (!open)
+            if (!wantsStream)
             {
                 Phase = StreamPhase.Off;
                 return;
@@ -90,9 +94,9 @@ namespace Etru.Cleaning
             Phase = StreamPhase.Flowing;
         }
 
-        private void TickClosing(bool open, float deltaTime)
+        private void TickClosing(bool wantsStream, float deltaTime)
         {
-            if (open)
+            if (wantsStream)
             {
                 // It never stopped, so there is nothing to start again.
                 Phase = StreamPhase.Flowing;
@@ -102,9 +106,15 @@ namespace Etru.Cleaning
             Strength = Math.Max(0f, Strength - deltaTime / _rules.closingSeconds);
             if (Strength <= 0f)
             {
-                Phase = StreamPhase.Off;
-                _burstLeft = 0f;
+                TurnOff();
             }
+        }
+
+        private void TurnOff()
+        {
+            Phase = StreamPhase.Off;
+            Strength = 0f;
+            _burstLeft = 0f;
         }
 
         private void Burst()

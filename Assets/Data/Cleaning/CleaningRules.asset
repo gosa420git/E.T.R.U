@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: CleaningRules
   m_EditorClassIdentifier: 
   timeLimitSeconds: 120
-  doneAtCleaned: 0.97
   score:
     pointsForFullClean: 100
     tilePenaltyPerMl: 0.4

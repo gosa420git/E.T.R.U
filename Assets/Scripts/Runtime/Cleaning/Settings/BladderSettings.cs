@@ -16,7 +16,7 @@ namespace Etru.Cleaning
 
         [Tooltip("Pressure (0-1) by fill level (0-1). A nearly empty bladder gives a weak stream.")]
         [SerializeField] private AnimationCurve pressureByFill = new(
-            new Keyframe(0f, 0.55f), new Keyframe(0.2f, 1f), new Keyframe(1f, 1f));
+            new Keyframe(0f, 0.85f), new Keyframe(0.12f, 1f), new Keyframe(1f, 1f));
 
         public float CapacityMl => capacityMl;
         public float StartMl => capacityMl * startFill;

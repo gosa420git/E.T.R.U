@@ -22,11 +22,10 @@ MonoBehaviour:
   flow:
     riseSeconds: 0.25
     closingSeconds: 1.8
-    reserveMl: 12
     burstSeconds: 1.3
     burstYaw: {x: 5, y: 36}
     burstPitch: {x: -8, y: 14}
     burstPower: {x: 0.8, y: 1.5}
   approachPerPixel: 0.0012
   maxApproach: 0.42
-  returnSpeed: 0.6
+  maxRetreat: 0.35

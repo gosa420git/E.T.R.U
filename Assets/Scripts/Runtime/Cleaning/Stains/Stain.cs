@@ -10,8 +10,8 @@ namespace Etru.Cleaning
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
     public sealed class Stain : MonoBehaviour
     {
-        // Must match _Threshold in the DirtOverlay shader.
-        private const float VisibleThreshold = 0.3f;
+        // Where the DirtOverlay shader stops drawing: _Threshold minus _EdgeSoftness.
+        private const float VisibleThreshold = 0.25f;
         private const float SurfaceOffset = 0.002f;
         private const float ProjectionDistance = 1f;
 
@@ -26,8 +26,8 @@ namespace Etru.Cleaning
         private Mesh _mesh;
         private Color[] _colors;
 
-        public float InitialAmount => _dirt.InitialAmount;
-        public float RemainingAmount => _dirt.RemainingAmount;
+        public int InitialArea => _dirt.InitialArea;
+        public int RemainingArea => _dirt.RemainingArea;
 
         private void Awake() => Build();
 
@@ -41,12 +41,6 @@ namespace Etru.Cleaning
             {
                 RefreshColors();
             }
-        }
-
-        public void ClearRemains()
-        {
-            _dirt.Clear();
-            RefreshColors();
         }
 
         private void Build()
