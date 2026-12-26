@@ -18,3 +18,4 @@ Comedy 3D game, Unity 6.3 LTS (6000.3.31f1), URP, C#. Targets: Windows and Web (
 
 - Pointer lock only starts after a click and Esc always ends it. `PointerLock` handles both.
 - Pause is on P, because Esc belongs to the browser.
+- Web runs the `Mobile` quality level, Windows runs `PC`. Never exclude `Mobile` from a platform: a web build started while the editor is set to Windows would strip its shader variants and lit objects would disappear in the browser.
