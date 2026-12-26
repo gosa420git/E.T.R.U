@@ -2,8 +2,10 @@ namespace Etru.Cleaning
 {
     public enum FinishReason
     {
-        Clean = 0,
-        OutOfTime = 1,
-        BladderEmpty = 2
+        /// <summary>The job is still going on.</summary>
+        None = 0,
+        Clean = 1,
+        OutOfTime = 2,
+        BladderEmpty = 3
     }
 }

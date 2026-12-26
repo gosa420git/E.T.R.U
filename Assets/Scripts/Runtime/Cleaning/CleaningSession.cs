@@ -38,8 +38,6 @@ namespace Etru.Cleaning
         public Countdown Countdown { get; private set; }
         public SqueezeTracker Squeeze { get; } = new();
 
-        /// <summary>All dirt is gone. The job still lasts until the stream has stopped.</summary>
-        public bool IsClean => stains.IsClean;
         public float CleanedFraction => stains.CleanedFraction;
 
         public CleaningScore Score =>
@@ -105,7 +103,6 @@ namespace Etru.Cleaning
 
             Countdown.Tick(deltaTime);
             UpdateStream(deltaTime);
-
             CheckFinish();
         }
 
@@ -175,21 +172,10 @@ namespace Etru.Cleaning
 
         private void CheckFinish()
         {
-            if (Countdown.IsOver)
+            FinishReason = FinishCheck.Evaluate(stains.IsClean, Countdown.IsOver, Bladder.IsEmpty);
+            if (FinishReason != FinishReason.None)
             {
-                Finish(IsClean ? FinishReason.Clean : FinishReason.OutOfTime);
-            }
-            else if (Flow.Phase != StreamPhase.Off)
-            {
-                // The last drops still count.
-            }
-            else if (IsClean)
-            {
-                Finish(FinishReason.Clean);
-            }
-            else if (Bladder.IsEmpty)
-            {
-                Finish(FinishReason.BladderEmpty);
+                StopPlaying(CleaningState.Finished);
             }
         }
 
@@ -199,12 +185,6 @@ namespace Etru.Cleaning
             {
                 StopPlaying(CleaningState.Paused);
             }
-        }
-
-        private void Finish(FinishReason reason)
-        {
-            FinishReason = reason;
-            StopPlaying(CleaningState.Finished);
         }
 
         /// <summary>The flow keeps its state, so pausing is not a way to stop the stream.</summary>

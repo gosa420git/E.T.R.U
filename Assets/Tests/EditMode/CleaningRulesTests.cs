@@ -29,6 +29,16 @@ namespace Etru.Tests
             Assert.That(new CleaningScore(Rules, 1f, 0f, 0f).Total, Is.EqualTo(100));
         }
 
+        [TestCase(true, false, false, FinishReason.Clean)]
+        [TestCase(false, true, false, FinishReason.OutOfTime)]
+        [TestCase(false, false, true, FinishReason.BladderEmpty)]
+        [TestCase(true, true, true, FinishReason.Clean)]
+        [TestCase(false, false, false, FinishReason.None)]
+        public void Job_EndsAsSoonAsOneConditionIsMet(bool clean, bool timeOver, bool empty, FinishReason expected)
+        {
+            Assert.That(FinishCheck.Evaluate(clean, timeOver, empty), Is.EqualTo(expected));
+        }
+
         [Test]
         public void Score_NeverDropsBelowZero()
         {
