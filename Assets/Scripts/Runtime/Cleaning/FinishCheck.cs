@@ -1,13 +1,16 @@
 namespace Etru.Cleaning
 {
-    /// <summary>A job ends as soon as the first of these happens. A clean toilet wins a tie.</summary>
+    /// <summary>
+    /// A job ends when the time is over or the bladder is empty. A clean toilet ends it too,
+    /// but only after the stream has died down, because the last drops can still make a mess.
+    /// </summary>
     public static class FinishCheck
     {
-        public static FinishReason Evaluate(bool isClean, bool isTimeOver, bool isBladderEmpty)
+        public static FinishReason Evaluate(bool isClean, bool isStreamRunning, bool isTimeOver, bool isBladderEmpty)
         {
             if (isClean)
             {
-                return FinishReason.Clean;
+                return isStreamRunning ? FinishReason.None : FinishReason.Clean;
             }
 
             if (isTimeOver)

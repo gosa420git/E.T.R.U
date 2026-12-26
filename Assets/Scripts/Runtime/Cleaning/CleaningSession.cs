@@ -38,6 +38,8 @@ namespace Etru.Cleaning
         public Countdown Countdown { get; private set; }
         public SqueezeTracker Squeeze { get; } = new();
 
+        /// <summary>All dirt is gone. From here on the stream only dies down.</summary>
+        public bool IsClean => stains.IsClean;
         public float CleanedFraction => stains.CleanedFraction;
 
         public CleaningScore Score =>
@@ -113,7 +115,7 @@ namespace Etru.Cleaning
             Vector2 mouseDelta = input.LookDelta;
             Squeeze.Tick(input.SqueezeHeld, mouseDelta.y, deltaTime);
 
-            bool wantsStream = input.SprayHeld && !Squeeze.IsSqueezing && !_waitForSprayRelease;
+            bool wantsStream = input.SprayHeld && !Squeeze.IsSqueezing && !_waitForSprayRelease && !IsClean;
             Flow.Tick(wantsStream, !Bladder.IsEmpty, mouseDelta, deltaTime);
             MovePlayer(mouseDelta);
 
@@ -172,7 +174,7 @@ namespace Etru.Cleaning
 
         private void CheckFinish()
         {
-            FinishReason = FinishCheck.Evaluate(stains.IsClean, Countdown.IsOver, Bladder.IsEmpty);
+            FinishReason = FinishCheck.Evaluate(IsClean, Flow.IsRunning, Countdown.IsOver, Bladder.IsEmpty);
             if (FinishReason != FinishReason.None)
             {
                 StopPlaying(CleaningState.Finished);

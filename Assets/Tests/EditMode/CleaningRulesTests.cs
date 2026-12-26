@@ -29,14 +29,18 @@ namespace Etru.Tests
             Assert.That(new CleaningScore(Rules, 1f, 0f, 0f).Total, Is.EqualTo(100));
         }
 
-        [TestCase(true, false, false, FinishReason.Clean)]
-        [TestCase(false, true, false, FinishReason.OutOfTime)]
-        [TestCase(false, false, true, FinishReason.BladderEmpty)]
-        [TestCase(true, true, true, FinishReason.Clean)]
-        [TestCase(false, false, false, FinishReason.None)]
-        public void Job_EndsAsSoonAsOneConditionIsMet(bool clean, bool timeOver, bool empty, FinishReason expected)
+        [TestCase(true, true, false, false, FinishReason.None)]
+        [TestCase(true, true, true, false, FinishReason.None)]
+        [TestCase(true, false, false, false, FinishReason.Clean)]
+        [TestCase(true, false, true, true, FinishReason.Clean)]
+        [TestCase(false, true, true, false, FinishReason.OutOfTime)]
+        [TestCase(false, true, false, true, FinishReason.BladderEmpty)]
+        [TestCase(false, true, false, false, FinishReason.None)]
+        [TestCase(false, false, false, false, FinishReason.None)]
+        public void Job_WaitsForTheLastDropsOnlyWhenClean(
+            bool clean, bool streamRuns, bool timeOver, bool empty, FinishReason expected)
         {
-            Assert.That(FinishCheck.Evaluate(clean, timeOver, empty), Is.EqualTo(expected));
+            Assert.That(FinishCheck.Evaluate(clean, streamRuns, timeOver, empty), Is.EqualTo(expected));
         }
 
         [Test]

@@ -122,6 +122,7 @@ namespace Etru.UI
         {
             StreamPhase.Off => "prompt.start",
             StreamPhase.Starting => "prompt.circle",
+            _ when session.IsClean => "prompt.clean",
             StreamPhase.Closing => "prompt.closing",
             _ when flow.IsBursting => "prompt.burst",
             _ => null

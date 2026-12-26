@@ -58,6 +58,9 @@ MonoBehaviour:
   - key: prompt.burst
     serbian: "Omaklo se! Vrati mlaz u \u0161olju!"
     english: "It slipped! Get the stream back in the bowl!"
+  - key: prompt.clean
+    serbian: "\u010cisto je! Mlaz jenjava, vuci mi\u0161a ka sebi i pri\u0111i \u0161olji"
+    english: "All clean! The stream is dying down, pull the mouse to step closer"
   - key: prompt.closing
     serbian: "Mi\u0161 ka sebi: pri\u0111i \u0161olji! Od sebe: odmakni se"
     english: "Pull the mouse to step closer! Push it to step back"
