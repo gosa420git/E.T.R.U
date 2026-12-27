@@ -3,6 +3,8 @@
 A comedy 3D game about Gordan, a professional who removes "organic deposits" from the city's toilets with a high-precision stream.
 Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield Labs.
 
+**Play it in the browser:** https://goskez-games.itch.io/etru (press L for English)
+
 **Status:** the first mission, the post office, is playable from the phone call to the inspector's report. Rooms are grey boxes and there is no sound yet.
 
 ## Run it
