@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace Etru.Cleaning
 {
-    /// <summary>The only place in the cleaning game that talks to the Input System.</summary>
+    /// <summary>The only place in the game that talks to the Input System.</summary>
     public sealed class CleaningInput : MonoBehaviour
     {
         private const string MapName = "Cleaning";
@@ -17,6 +17,8 @@ namespace Etru.Cleaning
         private InputAction _spray;
         private InputAction _squeeze;
         private InputAction _lift;
+        private InputAction _move;
+        private InputAction _interact;
         private InputAction _pause;
         private InputAction _restart;
         private InputAction _language;
@@ -25,9 +27,13 @@ namespace Etru.Cleaning
         public bool SqueezeHeld => _spray.IsPressed() && _squeeze.IsPressed();
         public bool ClickPressed => _spray.WasPressedThisFrame();
         public bool LiftPressed => _lift.WasPressedThisFrame();
+        public bool InteractPressed => _interact.WasPressedThisFrame();
         public bool PausePressed => _pause.WasPressedThisFrame();
         public bool RestartPressed => _restart.WasPressedThisFrame();
         public bool LanguagePressed => _language.WasPressedThisFrame();
+
+        /// <summary>Walking: X is right, Y is forward.</summary>
+        public Vector2 Move => _move.ReadValue<Vector2>();
 
         private void Awake()
         {
@@ -37,6 +43,8 @@ namespace Etru.Cleaning
             _spray = _map.FindAction("Spray", throwIfNotFound: true);
             _squeeze = _map.FindAction("Squeeze", throwIfNotFound: true);
             _lift = _map.FindAction("Lift", throwIfNotFound: true);
+            _move = _map.FindAction("Move", throwIfNotFound: true);
+            _interact = _map.FindAction("Interact", throwIfNotFound: true);
             _pause = _map.FindAction("Pause", throwIfNotFound: true);
             _restart = _map.FindAction("Restart", throwIfNotFound: true);
             _language = _map.FindAction("Language", throwIfNotFound: true);

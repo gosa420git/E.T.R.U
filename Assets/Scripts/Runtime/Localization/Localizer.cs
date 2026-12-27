@@ -8,7 +8,7 @@ namespace Etru.Localization
     {
         private const string LanguagePrefKey = "etru.language";
 
-        [SerializeField] private LocalizationTable table;
+        [SerializeField] private LocalizationTable[] tables = Array.Empty<LocalizationTable>();
 
         public event Action LanguageChanged;
 
@@ -19,7 +19,19 @@ namespace Etru.Localization
             Current = (Language)PlayerPrefs.GetInt(LanguagePrefKey, (int)Language.Serbian);
         }
 
-        public string Get(string key) => table.Get(key, Current);
+        public string Get(string key)
+        {
+            foreach (LocalizationTable table in tables)
+            {
+                if (table.TryGet(key, Current, out string text))
+                {
+                    return text;
+                }
+            }
+
+            // A visible marker makes a missing translation obvious while testing.
+            return $"#{key}";
+        }
 
         public string Format(string key, params object[] args) => string.Format(Get(key), args);
 

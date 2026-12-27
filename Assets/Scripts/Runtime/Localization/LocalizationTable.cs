@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Etru.Localization
 {
-    /// <summary>All player-facing text, one row per key.</summary>
+    /// <summary>Player-facing text of one part of the game, one row per key.</summary>
     [CreateAssetMenu(menuName = "E.T.R.U/Localization Table", fileName = "LocalizationTable")]
     public sealed class LocalizationTable : ScriptableObject
     {
@@ -20,17 +20,12 @@ namespace Etru.Localization
 
         private Dictionary<string, Entry> _lookup;
 
-        public string Get(string key, Language language)
+        public bool TryGet(string key, Language language, out string text)
         {
             _lookup ??= BuildLookup();
-
-            // A visible marker makes a missing translation obvious while testing.
-            if (!_lookup.TryGetValue(key, out Entry entry))
-            {
-                return $"#{key}";
-            }
-
-            return language == Language.Serbian ? entry.serbian : entry.english;
+            bool found = _lookup.TryGetValue(key, out Entry entry);
+            text = language == Language.Serbian ? entry.serbian : entry.english;
+            return found;
         }
 
         private Dictionary<string, Entry> BuildLookup()

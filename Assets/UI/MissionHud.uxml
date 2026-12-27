@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="MissionHud.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:VisualElement name="walking" class="screen hidden" picking-mode="Ignore">
+            <ui:VisualElement name="crosshair" class="crosshair" />
+            <ui:Label name="objective" class="objective hidden" />
+            <ui:Label name="ring" class="ring" />
+            <ui:Label name="prompt" class="prompt hidden" />
+            <ui:VisualElement name="subtitle" class="subtitle hidden">
+                <ui:Label name="speaker" class="speaker" />
+                <ui:Label name="line" class="line" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="fade" class="screen fade" picking-mode="Ignore" />
+        <ui:VisualElement name="overlay" class="screen overlay">
+            <ui:Label name="overlay-title" class="overlay-title" />
+            <ui:Label name="overlay-body" class="overlay-body" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

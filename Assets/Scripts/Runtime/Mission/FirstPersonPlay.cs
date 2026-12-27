@@ -1,0 +1,136 @@
+using System;
+using Etru.Cleaning;
+using Etru.Core;
+using Etru.Dialogues;
+using Etru.Localization;
+using Etru.Walking;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Etru.Mission
+{
+    /// <summary>
+    /// What every scene on foot has in common: starting with a click, pause, walking, using things,
+    /// subtitles and fades. The mission of the scene calls <see cref="Tick"/> and decides what happens.
+    /// </summary>
+    public sealed class FirstPersonPlay : MonoBehaviour
+    {
+        [Header("Settings")]
+        [SerializeField] private MissionSettings missionSettings;
+        [SerializeField] private WalkSettings walkSettings;
+        [SerializeField] private DialogueSettings dialogueSettings;
+
+        [Header("Parts")]
+        [SerializeField] private CleaningInput input;
+        [SerializeField] private PointerLock pointerLock;
+        [SerializeField] private Localizer localizer;
+        [SerializeField] private Walker walker;
+
+        private InteractionProbe _probe;
+
+        /// <summary>The player used the thing he was looking at.</summary>
+        public event Action<Interactable> Used;
+
+        public PlayState State { get; private set; } = PlayState.WaitingForClick;
+        public DialoguePlayer Dialogue { get; private set; }
+        public Fade Fade { get; private set; }
+
+        /// <summary>The thing the player can use right now, or null.</summary>
+        public Interactable Focus { get; private set; }
+
+        /// <summary>Localization key of what to do next, or null.</summary>
+        public string ObjectiveKey { get; set; }
+
+        /// <summary>Off while Gordan has to stand still. He can always look around.</summary>
+        public bool CanWalk { get; set; } = true;
+
+        private void Awake()
+        {
+            _probe = new InteractionProbe(walkSettings.Reach);
+            Fade = new Fade(missionSettings.FadeSeconds);
+            Dialogue = new DialoguePlayer(dialogueSettings.Pace, localizer.Get);
+        }
+
+        private void OnEnable() => pointerLock.Lost += Pause;
+
+        private void OnDisable() => pointerLock.Lost -= Pause;
+
+        /// <summary>Runs one frame. Returns true if the mission should go on in this frame.</summary>
+        public bool Tick(float deltaTime)
+        {
+            Fade.Tick(deltaTime);
+            if (State == PlayState.HandedOver)
+            {
+                return true;
+            }
+
+            if (input.RestartPressed)
+            {
+                SceneManager.LoadScene(gameObject.scene.buildIndex);
+                return false;
+            }
+
+            if (State != PlayState.Playing)
+            {
+                UpdateWaiting();
+                return false;
+            }
+
+            if (input.PausePressed)
+            {
+                Pause();
+                return false;
+            }
+
+            UpdatePlaying(deltaTime);
+            return true;
+        }
+
+        /// <summary>Stops walking and leaves the mouse to another part. There is no way back in this scene.</summary>
+        public void HandOver()
+        {
+            Focus = null;
+            ObjectiveKey = null;
+            State = PlayState.HandedOver;
+        }
+
+        /// <summary>A browser can refuse the mouse for a moment after Esc, so every click asks again.</summary>
+        private void UpdateWaiting()
+        {
+            if (pointerLock.IsLocked)
+            {
+                State = PlayState.Playing;
+            }
+            else if (input.ClickPressed || (State == PlayState.Paused && input.PausePressed))
+            {
+                pointerLock.Request();
+            }
+        }
+
+        private void UpdatePlaying(float deltaTime)
+        {
+            if (input.ClickPressed)
+            {
+                Dialogue.Skip();
+            }
+
+            Dialogue.Tick(deltaTime);
+            walker.Tick(CanWalk ? input.Move : Vector2.zero, input.ReadLook(deltaTime), deltaTime);
+
+            Focus = CanWalk ? _probe.Find(walker.Eyes) : null;
+            if (Focus != null && input.InteractPressed)
+            {
+                Used?.Invoke(Focus);
+            }
+        }
+
+        private void Pause()
+        {
+            if (State == PlayState.Playing)
+            {
+                State = PlayState.Paused;
+                pointerLock.Release();
+            }
+        }
+    }
+}

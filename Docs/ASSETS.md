@@ -40,3 +40,7 @@ Textures are embedded in each `.glb` file.
 | File | What it is | Made with |
 |---|---|---|
 | `grey_tile.png` | Placeholder floor tile for the grey-box room | Claude Code (Python script) |
+| `sign_wc.png` | Toilet sign | Claude Code (Python script), 27 December 2026 |
+| `sign_post.png` | Post office sign | Claude Code (Python script), 27 December 2026 |
+| `sign_exit.png` | Exit sign | Claude Code (Python script), 27 December 2026 |
+| `poster_etru.png` | E.T.R.U poster in the office | Claude Code (Python script), 27 December 2026 |

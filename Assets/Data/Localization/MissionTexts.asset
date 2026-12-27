@@ -1,0 +1,165 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28a8ae236e475431c395648cac84d4f7, type: 3}
+  m_Name: MissionTexts
+  m_EditorClassIdentifier: 
+  entries:
+  - key: speaker.gordan
+    serbian: "Gordan"
+    english: "Gordan"
+  - key: speaker.phone
+    serbian: "Glas na telefonu"
+    english: "Voice on the phone"
+  - key: speaker.clerk
+    serbian: "\u0160alter"
+    english: "Counter"
+  - key: office.start.title
+    serbian: "E.T.R.U"
+    english: "E.T.R.U"
+  - key: office.start.body
+    serbian: "Slu\u017eba za hitne \u0161oljne intervencije\n\nKlikni da po\u010dne\u0161.\n\nWASD: hodanje   |   Mi\u0161: pogled   |   E: koristi   |   Klik: slede\u0107a replika\nP: pauza   |   R: ispo\u010detka   |   L: English"
+    english: "Emergency Toilet Response Unit\n\nClick to start.\n\nWASD: walk   |   Mouse: look   |   E: use   |   Click: next line\nP: pause   |   R: restart   |   L: srpski"
+  - key: post.start.title
+    serbian: "Po\u0161ta"
+    english: "Post office"
+  - key: post.start.body
+    serbian: "Klikni da nastavi\u0161.\n\nWASD: hodanje   |   Mi\u0161: pogled   |   E: koristi   |   P: pauza"
+    english: "Click to continue.\n\nWASD: walk   |   Mouse: look   |   E: use   |   P: pause"
+  - key: objective.format
+    serbian: "Zadatak: {0}"
+    english: "Task: {0}"
+  - key: objective.phone
+    serbian: "javi se na telefon"
+    english: "answer the phone"
+  - key: objective.leave
+    serbian: "iza\u0111i kroz vrata i idi u po\u0161tu"
+    english: "leave through the door and go to the post office"
+  - key: objective.toilet
+    serbian: "na\u0111i WC na kraju sale"
+    english: "find the toilet at the end of the hall"
+  - key: use.format
+    serbian: "E: {0}"
+    english: "E: {0}"
+  - key: use.phone
+    serbian: "javi se"
+    english: "answer"
+  - key: use.exit
+    serbian: "kreni u po\u0161tu"
+    english: "go to the post office"
+  - key: use.clerk
+    serbian: "pitaj gde je WC"
+    english: "ask for the toilet"
+  - key: use.toiletDoor
+    serbian: "otvori vrata"
+    english: "open the door"
+  - key: use.toilet
+    serbian: "raskop\u010daj se i po\u010dni"
+    english: "unzip and start"
+  - key: phone.ring
+    serbian: "ZVRRRR!"
+    english: "RIIIING!"
+  - key: report.title
+    serbian: "ZAPISNIK O INSPEKCIJI"
+    english: "INSPECTION REPORT"
+  - key: report.place.post
+    serbian: "Po\u0161ta, WC za stranke"
+    english: "Post office, public toilet"
+  - key: report.clean
+    serbian: "\u0160olja je potpuno \u010dista"
+    english: "The toilet is fully clean"
+  - key: report.tiles
+    serbian: "Plo\u010dice nisu uprljane"
+    english: "No mess on the tiles"
+  - key: report.rim
+    serbian: "Ivica \u0161olje nije uprljana"
+    english: "No mess on the rim"
+  - key: report.cover
+    serbian: "Daska i poklopac nisu uprljani"
+    english: "No mess on the seat and lid"
+  - key: report.time
+    serbian: "Zavr\u0161eno na vreme"
+    english: "Finished in time"
+  - key: report.total
+    serbian: "Ukupno: {0} poena"
+    english: "Total: {0} points"
+  - key: report.stamp.excellent
+    serbian: "ODLI\u010cNO"
+    english: "EXCELLENT"
+  - key: report.stamp.passed
+    serbian: "PROLAZI"
+    english: "PASSED"
+  - key: report.stamp.failed
+    serbian: "PAO"
+    english: "FAILED"
+  - key: report.remark.excellent
+    serbian: "Moglo bi da se jede iz nje. Ne preporu\u010dujem."
+    english: "You could eat out of it. I do not recommend it."
+  - key: report.remark.passed
+    serbian: "Prihvatljivo. Ima i gorih u ovom gradu."
+    english: "Acceptable. There are worse ones in this city."
+  - key: report.remark.failed
+    serbian: "Ovo ide u izve\u0161taj. I u moje ko\u0161mare."
+    english: "This goes into the report. And into my nightmares."
+  - key: report.hint
+    serbian: "Klik: dalje   |   R: ponovi \u010di\u0161\u0107enje   |   L: English"
+    english: "Click: go on   |   R: clean again   |   L: srpski"
+  - key: end.title
+    serbian: "Prvi posao je gotov"
+    english: "First job done"
+  - key: end.body
+    serbian: "Be\u0161ika je prazna. Slede\u0107a stanica: pub.\nVo\u017enja i pub sti\u017eu uskoro.\n\nKlikni za povratak u kancelariju.   |   R: ponovi \u010di\u0161\u0107enje"
+    english: "The bladder is empty. Next stop: the pub.\nThe drive and the pub are coming soon.\n\nClick to go back to the office.   |   R: clean again"
+  - key: officeIntro.1
+    serbian: "U ovom gradu svi seru, a niko ne pere \u0161olju za sobom."
+    english: "In this city, everybody shits, and nobody cleans the toilet after."
+  - key: officeIntro.2
+    serbian: "Ostaju tragovi ko\u010denja. Mnogo tragova."
+    english: "Skid marks everywhere. So many skid marks."
+  - key: officeIntro.3
+    serbian: "\u0106ao, ja sam Gordan. Radim u Slu\u017ebi za hitne \u0161oljne intervencije."
+    english: "Hi, I'm Gordan. I work for the Emergency Toilet Response Unit."
+  - key: officeIntro.4
+    serbian: "Bavim se hidrodinami\u010dkim uklanjanjem organskih naslaga."
+    english: "I specialize in hydrodynamic removal of organic deposits."
+  - key: officeIntro.5
+    serbian: "Na srpskom: pi\u0161am po govnima. Profesionalno."
+    english: "In English: I piss on shit. Professionally."
+  - key: officeIntro.6
+    serbian: "Ja sam \u010dovek koji po\u0161tuje propise. Uvek. Bez izuzetka."
+    english: "I am a man who follows the rules. Always. No exceptions."
+  - key: officeCall.1
+    serbian: "Halo, E.T.R.U? Ovde po\u0161ta. Imamo situaciju u WC-u."
+    english: "Hello, E.T.R.U? This is the post office. We have a situation in the toilet."
+  - key: officeCall.2
+    serbian: "Koliko je ozbiljno?"
+    english: "How serious is it?"
+  - key: officeCall.3
+    serbian: "Neko je u\u0161ao sa preporu\u010denom po\u0161iljkom, a iza\u0161ao bez nje."
+    english: "Somebody went in with a registered parcel and came out without it."
+  - key: officeCall.4
+    serbian: "Inspektor je ve\u0107 krenuo. Kad stane\u0161 pred \u0161olju, ima\u0161 dva minuta."
+    english: "The inspector is on the way. Once you face the toilet, you have two minutes."
+  - key: officeCall.5
+    serbian: "Mogli bi ljudi da prestanu da seru i da po\u010dnu da jedu govna."
+    english: "People could stop shitting and start eating shit."
+  - key: officeCall.6
+    serbian: "Kre\u0107em."
+    english: "On my way."
+  - key: postArrival.1
+    serbian: "Po\u0161ta. Jedino mesto gde i govno \u010deka u redu."
+    english: "The post office. The only place where even shit waits in line."
+  - key: postClerk.1
+    serbian: "WC je pravo, na kraju sale. Ja tamo vi\u0161e ne ulazim."
+    english: "The toilet is straight ahead, at the end of the hall. I am not going in there again."
+  - key: postClerk.2
+    serbian: "Bez brige. Pun sam kao brod."
+    english: "Don't worry. I came fully loaded."

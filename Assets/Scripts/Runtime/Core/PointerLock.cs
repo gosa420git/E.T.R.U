@@ -10,6 +10,7 @@ namespace Etru.Core
     public sealed class PointerLock : MonoBehaviour
     {
         private bool _wasLocked;
+        private bool _keepForNextScene;
 
         /// <summary>Raised when the lock goes away without us asking (Esc, tab switch).</summary>
         public event Action Lost;
@@ -29,6 +30,9 @@ namespace Etru.Core
             Cursor.visible = true;
         }
 
+        /// <summary>Call it right before loading a scene, so the player does not have to click again.</summary>
+        public void KeepForNextScene() => _keepForNextScene = true;
+
         private void Update()
         {
             bool isLocked = IsLocked;
@@ -41,6 +45,12 @@ namespace Etru.Core
             _wasLocked = isLocked;
         }
 
-        private void OnDisable() => Release();
+        private void OnDisable()
+        {
+            if (!_keepForNextScene)
+            {
+                Release();
+            }
+        }
     }
 }

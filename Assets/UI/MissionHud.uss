@@ -1,0 +1,115 @@
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: rgb(255, 255, 255);
+    font-size: 28px;
+}
+
+.crosshair {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.crosshair--focus {
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    margin-top: -9px;
+    background-color: rgb(247, 209, 58);
+}
+
+.objective {
+    position: absolute;
+    left: 40px;
+    top: 36px;
+    max-width: 760px;
+    padding: 14px 22px;
+    white-space: normal;
+    font-size: 32px;
+    -unity-font-style: bold;
+    background-color: rgba(20, 24, 30, 0.7);
+    border-radius: 14px;
+}
+
+.ring {
+    position: absolute;
+    left: 50%;
+    top: 180px;
+    translate: -50% 0;
+    font-size: 84px;
+    -unity-font-style: bold;
+    color: rgb(247, 209, 58);
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.9);
+}
+
+.prompt {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    translate: -50% 0;
+    padding: 10px 24px;
+    font-size: 34px;
+    -unity-font-style: bold;
+    background-color: rgba(20, 24, 30, 0.75);
+    border-radius: 14px;
+}
+
+.subtitle {
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    bottom: 70px;
+    padding: 18px 30px;
+    align-items: center;
+    background-color: rgba(20, 24, 30, 0.8);
+    border-radius: 16px;
+}
+
+.speaker {
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(247, 209, 58);
+}
+
+.line {
+    font-size: 38px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.fade {
+    background-color: rgb(0, 0, 0);
+}
+
+.overlay {
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(10, 12, 16, 0.75);
+}
+
+.overlay-title {
+    font-size: 72px;
+    -unity-font-style: bold;
+    margin-bottom: 20px;
+}
+
+.overlay-body {
+    font-size: 34px;
+    max-width: 1500px;
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.hidden {
+    display: none;
+}

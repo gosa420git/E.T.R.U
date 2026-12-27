@@ -151,7 +151,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e74a93ae462d38b43a42f14146f5a908, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ETRU.Runtime::Etru.Localization.Localizer
-  table: {fileID: 11400000, guid: a99ce9ed58c2ba2b95eeff15fc659e2f, type: 2}
+  tables:
+  - {fileID: 11400000, guid: a99ce9ed58c2ba2b95eeff15fc659e2f, type: 2}
 --- !u!114 &34374695
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -11,7 +11,9 @@
                 { "name": "Pause", "type": "Button", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a14", "expectedControlType": "Button", "processors": "", "interactions": "" },
                 { "name": "Restart", "type": "Button", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a15", "expectedControlType": "Button", "processors": "", "interactions": "" },
                 { "name": "Language", "type": "Button", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a16", "expectedControlType": "Button", "processors": "", "interactions": "" },
-                { "name": "Lift", "type": "Button", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a17", "expectedControlType": "Button", "processors": "", "interactions": "" }
+                { "name": "Lift", "type": "Button", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a17", "expectedControlType": "Button", "processors": "", "interactions": "" },
+                { "name": "Move", "type": "Value", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a18", "expectedControlType": "Vector2", "processors": "", "interactions": "" },
+                { "name": "Interact", "type": "Button", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a19", "expectedControlType": "Button", "processors": "", "interactions": "" }
             ],
             "bindings": [
                 { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a21", "path": "<Mouse>/delta", "interactions": "", "processors": "", "groups": "", "action": "Look", "isComposite": false, "isPartOfComposite": false },
@@ -20,7 +22,18 @@
                 { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a24", "path": "<Keyboard>/p", "interactions": "", "processors": "", "groups": "", "action": "Pause", "isComposite": false, "isPartOfComposite": false },
                 { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a25", "path": "<Keyboard>/r", "interactions": "", "processors": "", "groups": "", "action": "Restart", "isComposite": false, "isPartOfComposite": false },
                 { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a26", "path": "<Keyboard>/l", "interactions": "", "processors": "", "groups": "", "action": "Language", "isComposite": false, "isPartOfComposite": false },
-                { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a27", "path": "<Keyboard>/e", "interactions": "", "processors": "", "groups": "", "action": "Lift", "isComposite": false, "isPartOfComposite": false }
+                { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a27", "path": "<Keyboard>/e", "interactions": "", "processors": "", "groups": "", "action": "Lift", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a28", "path": "<Keyboard>/e", "interactions": "", "processors": "", "groups": "", "action": "Interact", "isComposite": false, "isPartOfComposite": false },
+                { "name": "Keys", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a30", "path": "2DVector", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": true, "isPartOfComposite": false },
+                { "name": "up", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a31", "path": "<Keyboard>/w", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "down", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a32", "path": "<Keyboard>/s", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "left", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a33", "path": "<Keyboard>/a", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "right", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a34", "path": "<Keyboard>/d", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "Keys", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a35", "path": "2DVector", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": true, "isPartOfComposite": false },
+                { "name": "up", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a36", "path": "<Keyboard>/upArrow", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "down", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a37", "path": "<Keyboard>/downArrow", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "left", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a38", "path": "<Keyboard>/leftArrow", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true },
+                { "name": "right", "id": "5d0f6a52-3c1e-4b7e-9a35-0c5a3c1f7a39", "path": "<Keyboard>/rightArrow", "interactions": "", "processors": "", "groups": "", "action": "Move", "isComposite": false, "isPartOfComposite": true }
             ]
         }
     ],

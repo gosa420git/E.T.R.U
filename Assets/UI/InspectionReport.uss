@@ -1,0 +1,161 @@
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.paper {
+    width: 900px;
+    padding: 50px 60px 34px 60px;
+    rotate: -1.5deg;
+    color: rgb(38, 40, 48);
+    background-color: rgb(246, 241, 226);
+    border-width: 2px;
+    border-color: rgb(190, 180, 150);
+}
+
+.title {
+    font-size: 46px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.place {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    font-size: 28px;
+    -unity-text-align: middle-center;
+    border-bottom-width: 3px;
+    border-bottom-color: rgb(38, 40, 48);
+}
+
+.row {
+    flex-direction: row;
+    align-items: center;
+    height: 62px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(200, 192, 168);
+}
+
+.row-box {
+    width: 36px;
+    height: 36px;
+    margin-right: 22px;
+    border-width: 3px;
+    border-color: rgb(38, 40, 48);
+}
+
+#row-label {
+    flex-grow: 1;
+    font-size: 32px;
+}
+
+#row-points {
+    font-size: 34px;
+    -unity-font-style: bold;
+}
+
+.failed #row-points {
+    color: rgb(190, 42, 36);
+}
+
+.mark {
+    position: absolute;
+}
+
+/* The lower right corner of a turned box looks like a tick. */
+.mark--tick {
+    left: 9px;
+    top: -4px;
+    width: 14px;
+    height: 28px;
+    rotate: 40deg;
+    border-right-width: 6px;
+    border-bottom-width: 6px;
+    border-color: rgb(34, 130, 70);
+}
+
+.mark--slash,
+.mark--backslash {
+    left: -3px;
+    top: 12px;
+    width: 36px;
+    height: 6px;
+    background-color: rgb(190, 42, 36);
+}
+
+.mark--slash {
+    rotate: -45deg;
+}
+
+.mark--backslash {
+    rotate: 45deg;
+}
+
+.total {
+    margin-top: 22px;
+    font-size: 44px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+}
+
+.remark {
+    margin-top: 10px;
+    max-width: 520px;
+    min-height: 90px;
+    font-size: 28px;
+    -unity-font-style: italic;
+    white-space: normal;
+}
+
+.stamp {
+    position: absolute;
+    right: 50px;
+    bottom: 90px;
+    padding: 8px 22px;
+    rotate: -12deg;
+    font-size: 40px;
+    -unity-font-style: bold;
+    color: rgb(34, 130, 70);
+    border-width: 6px;
+    border-radius: 10px;
+    border-color: rgb(34, 130, 70);
+}
+
+.stamp.failed {
+    color: rgb(190, 42, 36);
+    border-color: rgb(190, 42, 36);
+}
+
+.hint {
+    margin-top: 18px;
+    font-size: 24px;
+    -unity-text-align: middle-center;
+    color: rgb(110, 106, 92);
+}
+
+.card {
+    background-color: rgb(12, 14, 18);
+    color: rgb(255, 255, 255);
+}
+
+.card-title {
+    margin-bottom: 20px;
+    font-size: 64px;
+    -unity-font-style: bold;
+}
+
+.card-body {
+    max-width: 1300px;
+    font-size: 36px;
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.hidden {
+    display: none;
+}

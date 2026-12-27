@@ -60,6 +60,12 @@ namespace Etru.Cleaning
                 aim, emitter, flowSettings.Flow, () => bladderSettings.PressureAt(Bladder.Fill), random);
             Flow = new StreamFlow(flowSettings.Flow, flowSettings.Start, firstShots, random);
             Countdown = new Countdown(rules.TimeLimitSeconds);
+
+            // Whoever walked up to the toilet already has the mouse and needs no start screen.
+            if (pointerLock.IsLocked)
+            {
+                BeginPlaying();
+            }
         }
 
         private void OnEnable() => pointerLock.Lost += Pause;
@@ -94,15 +100,20 @@ namespace Etru.Cleaning
         {
             if (pointerLock.IsLocked)
             {
-                // The click that started the game must not also start the stream,
-                // but after a pause it may keep a running stream going.
-                _waitForSprayRelease = !Flow.IsRunning;
-                SetState(CleaningState.Playing);
+                BeginPlaying();
             }
             else if (input.ClickPressed || (State == CleaningState.Paused && input.PausePressed))
             {
                 pointerLock.Request();
             }
+        }
+
+        private void BeginPlaying()
+        {
+            // The click that started the game must not also start the stream,
+            // but after a pause it may keep a running stream going.
+            _waitForSprayRelease = !Flow.IsRunning;
+            SetState(CleaningState.Playing);
         }
 
         private void UpdatePlaying(float deltaTime)
