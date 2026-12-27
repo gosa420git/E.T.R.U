@@ -29,6 +29,9 @@ namespace Etru.EditorTools
 
                 switch (value)
                 {
+                    // Opening a new scene unloads assets that nothing uses yet, and Unity then treats them as null.
+                    case UnityEngine.Object reference when reference == null:
+                        throw new InvalidOperationException($"The value for '{field}' was unloaded. Load it later.");
                     case UnityEngine.Object reference:
                         property.objectReferenceValue = reference;
                         break;

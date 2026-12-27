@@ -23,6 +23,7 @@ namespace Etru.EditorTools
         private const string ToiletPath = "Assets/Art/Models/wc_solja_v1.glb";
         private const string PanelSettingsPath = "Assets/UI/HudPanelSettings.asset";
         private static readonly Vector3 Drain = new(0f, 0.2f, -0.115f);
+        private const float LidStretch = 1.16f;
         private const float RoomSize = 3f;
         private const float WallHeight = 2.6f;
         private const float WallThickness = 0.1f;
@@ -44,12 +45,11 @@ namespace Etru.EditorTools
 
             // Loaded first, so a missing asset stops the build before anything is created.
             var toiletModel = SceneParts.Load<GameObject>(ToiletPath);
-            var toiletSettings = SceneParts.Load<ToiletSettings>("Assets/Data/Cleaning/ToiletSettings.asset");
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             BuildLight();
             BuildRoom();
-            Collider bowl = BuildToilet(toiletModel, toiletSettings, out ToiletCovers covers);
+            Collider bowl = BuildToilet(toiletModel, out ToiletCovers covers);
             StainGroup stains = BuildStains(bowl);
             BuildGame(stains, covers);
 
@@ -99,8 +99,9 @@ namespace Etru.EditorTools
         private static void AddSurface(GameObject part) =>
             SceneParts.Assign(part.AddComponent<SpraySurface>(), ("kind", SurfaceKind.Tiles));
 
-        private static Collider BuildToilet(GameObject model, ToiletSettings settings, out ToiletCovers covers)
+        private static Collider BuildToilet(GameObject model, out ToiletCovers covers)
         {
+            var settings = SceneParts.Load<ToiletSettings>("Assets/Data/Cleaning/ToiletSettings.asset");
             var toilet = (GameObject)PrefabUtility.InstantiatePrefab(model);
             toilet.name = "Toilet";
 
@@ -116,6 +117,8 @@ namespace Etru.EditorTools
                 * toilet.transform.rotation;
             toilet.transform.position += Vector3.down * BoundsOf(bowl).min.y;
 
+            // The lid of the model is too short for its seat and would leave a hole at the front.
+            lid.localScale = Vector3.Scale(lid.localScale, new Vector3(1f, LidStretch, 1f));
             // The model has an open lid, and ToiletCovers expects both parts closed.
             lid.rotation = Quaternion.AngleAxis(-settings.LidOpenAngle, Vector3.right) * lid.rotation;
 
