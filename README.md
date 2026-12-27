@@ -5,13 +5,13 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 
 **Play it in the browser:** https://goskez-games.itch.io/etru (press L for English)
 
-**Status:** the first mission, the post office, is playable from the phone call to the inspector's report. Rooms are grey boxes and there is no sound yet.
+**Status:** the first mission, the post office, is playable from the phone call to the inspector's report, including the drive through the city. Rooms and houses are grey boxes and there is no sound yet.
 
 ## Run it
 
 1. Install **Unity 6.3 LTS (6000.3.31f1)** with Web Build Support.
 2. Open this folder in Unity Hub.
-3. Open `Assets/Scenes/Office.unity` and press Play. The menu **E.T.R.U > 1. Create Mission Scenes** builds the scenes again from code.
+3. Open `Assets/Scenes/Office.unity` and press Play. The menu **E.T.R.U > 1. Create Mission Scenes** builds the scenes again from code, and **E.T.R.U > 4. Create City Scene Only** builds only the city.
 4. For the browser version use **E.T.R.U > 2. Build and Run in Browser**.
 
 `Assets/Scenes/CleaningPrototype.unity` is a test room with only the cleaning. It is not part of the build.
@@ -24,6 +24,17 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 | Mouse | Look |
 | E | Use what you look at |
 | Left click | Next line of a dialogue |
+
+**Driving**
+
+| Control | Action |
+|---|---|
+| E next to the van | Get in |
+| W or up | Accelerate |
+| S or down | Brake, then reverse |
+| A D or left and right | Steer |
+| Mouse | Look around the van |
+| E when the van stands | Get out |
 
 **Cleaning**
 
@@ -43,19 +54,23 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 | Folder | What is in it |
 |---|---|
 | `Assets/Scripts/Runtime/Cleaning` | The cleaning job: session, bladder, flow, stream, stains, surfaces, score |
-| `Assets/Scripts/Runtime/Mission` | The story of each scene, the phone, and the inspector's report (`Report`) |
+| `Assets/Scripts/Runtime/Mission` | The story of each scene, the phone, getting in and out of the van (`Ride`), and the inspector's report (`Report`) |
+| `Assets/Scripts/Runtime/Driving` | How the van drives and looks, the camera behind it |
+| `Assets/Scripts/Runtime/Route` | The next goal on the way, its marker and direction |
 | `Assets/Scripts/Runtime/Walking` | Walking, looking, using things, doors |
 | `Assets/Scripts/Runtime/Dialogues` | Lines of a dialogue and how long they stay |
-| `Assets/Scripts/Runtime/Core` | Mouse lock, fades, scene names |
+| `Assets/Scripts/Runtime/Core` | Mouse lock, fades, scene names, shadow distance |
 | `Assets/Scripts/Runtime/Localization` | Serbian and English text |
 | `Assets/Scripts/Runtime/UI` | HUD (UI Toolkit). It only reads game state |
 | `Assets/Scripts/Editor` | Scene builders and web build |
 | `Assets/Data` | All tuning numbers and texts as ScriptableObjects |
 | `Assets/Tests/EditMode` | Tests for the rules |
 
-Every scene has one mission (`OfficeMission`, `PostOfficeMission`) that runs its stages in order. `FirstPersonPlay` holds what all scenes on foot share. When Gordan stands at the toilet, the post office mission hands the controls to `CleaningSession`, and turns its score into an `InspectionReport`.
+Every scene has one mission (`OfficeMission`, `CityMission`, `PostOfficeMission`) that runs its stages in order. `FirstPersonPlay` holds what all scenes on foot share. When Gordan stands at the toilet, the post office mission hands the controls to `CleaningSession`, and turns its score into an `InspectionReport`.
 
-`CleaningSession` owns the loop of the cleaning. It reads input and drives the other parts in a fixed order. Rules such as `StreamFlow`, `StartHold`, `CoverStack`, `Countdown`, `Bladder`, `DirtGrid`, `CleaningScore`, `SqueezeTracker`, `WalkMotion`, `DialoguePlayer` and `InspectionReport` are plain C# classes, so they are tested without a scene.
+`VanRide` moves the player between walking and driving, and the camera between first and third person. `Van` asks `VanMotion` for its speed in every physics step and tells it the real one, so walls stop it. The next goal (`RouteRules`) follows only from where the van and the player are, so getting out halfway cannot break the mission. The city itself is built from `CityPlan`, the author's sketch in numbers.
+
+`CleaningSession` owns the loop of the cleaning. It reads input and drives the other parts in a fixed order. Rules such as `StreamFlow`, `StartHold`, `CoverStack`, `Countdown`, `Bladder`, `DirtGrid`, `CleaningScore`, `SqueezeTracker`, `WalkMotion`, `VanMotion`, `ChaseOrbit`, `RouteRules`, `DialoguePlayer` and `InspectionReport` are plain C# classes, so they are tested without a scene.
 
 ## AI tools
 

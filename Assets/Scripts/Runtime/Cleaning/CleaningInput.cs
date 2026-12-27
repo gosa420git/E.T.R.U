@@ -35,6 +35,19 @@ namespace Etru.Cleaning
         /// <summary>Walking: X is right, Y is forward.</summary>
         public Vector2 Move => _move.ReadValue<Vector2>();
 
+        /// <summary>
+        /// Driving: X steers to the right, Y is the pedal. Two keys at once shorten <see cref="Move"/>,
+        /// but steering must not take speed away, so each direction is either on or off.
+        /// </summary>
+        public Vector2 Drive
+        {
+            get
+            {
+                Vector2 move = Move;
+                return new Vector2(Mathf.Round(move.x), Mathf.Round(move.y));
+            }
+        }
+
         private void Awake()
         {
             _lookFilter = new LookFilter(lookSettings.Rules);

@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Office.unity
     guid: eaebe2da70d65a345a5c895e26dd2cac
   - enabled: 1
+    path: Assets/Scenes/City.unity
+    guid: 367cc49d94c747b4c8b314397e6e2301
+  - enabled: 1
     path: Assets/Scenes/PostOffice.unity
     guid: c3297aea94f004046a2977f8d3369956
   m_configObjects:

@@ -58,8 +58,7 @@ namespace Etru.Mission
                     _stage = Stage.ReadyToLeave;
                     break;
                 case Stage.Leaving when play.Fade.IsDark:
-                    PostOfficeStart.Current = PostOfficeStart.Place.Entrance;
-                    GameScenes.Continue(GameScenes.PostOffice, pointerLock);
+                    GameScenes.Continue(GameScenes.City, pointerLock);
                     break;
             }
         }

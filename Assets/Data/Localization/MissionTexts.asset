@@ -116,8 +116,8 @@ MonoBehaviour:
     serbian: "Prvi posao je gotov"
     english: "First job done"
   - key: end.body
-    serbian: "Be\u0161ika je prazna. Slede\u0107a stanica: pub.\nVo\u017enja i pub sti\u017eu uskoro.\n\nKlikni za povratak u kancelariju.   |   R: ponovi \u010di\u0161\u0107enje"
-    english: "The bladder is empty. Next stop: the pub.\nThe drive and the pub are coming soon.\n\nClick to go back to the office.   |   R: clean again"
+    serbian: "Be\u0161ika je prazna. Slede\u0107a stanica: pub.\nPub sti\u017ee uskoro.\n\nKlikni za povratak u kancelariju.   |   R: ponovi \u010di\u0161\u0107enje"
+    english: "The bladder is empty. Next stop: the pub.\nThe pub is coming soon.\n\nClick to go back to the office.   |   R: clean again"
   - key: officeIntro.1
     serbian: "U ovom gradu svi seru, a niko ne pere \u0161olju za sobom."
     english: "In this city, everybody shits, and nobody cleans the toilet after."
@@ -163,3 +163,48 @@ MonoBehaviour:
   - key: postClerk.2
     serbian: "Bez brige. Pun sam kao brod."
     english: "Don't worry. I came fully loaded."
+  - key: city.start.title
+    serbian: "Grad"
+    english: "City"
+  - key: city.start.body
+    serbian: "Klikni da nastavi\u0161.\n\nWASD: hodanje i vo\u017enja   |   Mi\u0161: pogled   |   E: u\u0111i ili iza\u0111i   |   P: pauza"
+    english: "Click to continue.\n\nWASD: walk and drive   |   Mouse: look   |   E: get in or out   |   P: pause"
+  - key: objective.van
+    serbian: "u\u0111i u kombi"
+    english: "get into the van"
+  - key: objective.drive
+    serbian: "odvezi se do po\u0161te"
+    english: "drive to the post office"
+  - key: objective.getOut
+    serbian: "zaustavi se i iza\u0111i iz kombija"
+    english: "stop and get out of the van"
+  - key: objective.postDoor
+    serbian: "u\u0111i u po\u0161tu"
+    english: "go into the post office"
+  - key: use.van
+    serbian: "u\u0111i u kombi"
+    english: "get into the van"
+  - key: use.getOut
+    serbian: "iza\u0111i iz kombija"
+    english: "get out of the van"
+  - key: use.postDoor
+    serbian: "u\u0111i u po\u0161tu"
+    english: "go into the post office"
+  - key: drive.distance
+    serbian: "{0} m"
+    english: "{0} m"
+  - key: drive.speed
+    serbian: "{0} km/h"
+    english: "{0} km/h"
+  - key: drive.keys
+    serbian: "W: gas   S: ko\u010dnica i nazad\nA D: volan   Mi\u0161: pogled"
+    english: "W: go   S: brake and reverse\nA D: steer   Mouse: look"
+  - key: cityDeparture.1
+    serbian: "Pojas. Retrovizor. \u017dmigavac. Sve po propisima."
+    english: "Seat belt. Mirror. Turn signal. All by the rules."
+  - key: cityDeparture.2
+    serbian: "Pedeset na sat, ni metar vi\u0161e. Govno ne\u0107e nikud pobe\u0107i."
+    english: "Fifty an hour, not a metre more. The shit is not going anywhere."
+  - key: cityArrival.1
+    serbian: "Parkirano kao u ud\u017ebeniku. Idemo na posao."
+    english: "Parked like in the textbook. Time to work."
