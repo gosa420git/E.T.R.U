@@ -30,6 +30,8 @@ Shader "ETRU/DirtOverlay"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -51,13 +53,15 @@ Shader "ETRU/DirtOverlay"
             {
                 float4 positionCS : SV_POSITION;
                 half3 normalWS : TEXCOORD0;
+                float3 positionWS : TEXCOORD1;
                 half4 color : COLOR;
             };
 
             Varyings Vert(Attributes input)
             {
                 Varyings output;
-                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                output.positionCS = TransformWorldToHClip(output.positionWS);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.color = input.color;
                 return output;
@@ -68,8 +72,9 @@ Shader "ETRU/DirtOverlay"
                 half edge = smoothstep(_Threshold - _EdgeSoftness, _Threshold + _EdgeSoftness, input.color.a);
 
                 half3 normalWS = normalize(input.normalWS);
-                Light mainLight = GetMainLight();
-                half3 lighting = mainLight.color * saturate(dot(normalWS, mainLight.direction)) + SampleSH(normalWS);
+                Light mainLight = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                half3 sun = mainLight.color * mainLight.shadowAttenuation;
+                half3 lighting = sun * saturate(dot(normalWS, mainLight.direction)) + SampleSH(normalWS);
 
                 return half4(input.color.rgb * _BaseColor.rgb * lighting, edge * _BaseColor.a);
             }

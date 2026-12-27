@@ -1,0 +1,36 @@
+"""Builds the room models. Run it from any folder:
+
+    pip install bpy==5.3.1
+    python Tools/Models/build.py [toilet_room] [door]
+"""
+import importlib
+import pathlib
+import sys
+
+import bpy
+
+MODELS = {"toilet_room": "wc_posta.glb", "door": "vrata.glb"}
+FOLDER = pathlib.Path(__file__).resolve().parents[2] / "Assets/Art/Models"
+
+
+def main(names):
+    for name in names or MODELS:
+        importlib.import_module(f"etru_models.{name}").build(FOLDER)
+        bpy.ops.export_scene.gltf(
+            filepath=str(FOLDER / MODELS[name]),
+            export_format="GLB",
+            export_yup=True,
+            export_apply=True,
+            export_vertex_color="ACTIVE",
+            export_all_vertex_colors=False,
+            export_image_format="JPEG",
+            export_jpeg_quality=88,
+            export_animations=False,
+            export_cameras=False,
+            export_lights=False)
+        triangles = sum(len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH")
+        print(f"{MODELS[name]}: {len(bpy.data.objects)} objects, {triangles} faces")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

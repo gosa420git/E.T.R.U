@@ -2,11 +2,12 @@ using Etru.Mission;
 using Etru.Mission.Report;
 using Etru.UI;
 using Etru.Walking;
+using UnityEditor;
 using UnityEngine;
 
 namespace Etru.EditorTools
 {
-    /// <summary>Grey-box post office: a hall with counters, and the toilet behind the door at its end.</summary>
+    /// <summary>The post office: a grey-box hall with counters, and the toilet behind the door at its end.</summary>
     internal static class PostOfficeBuilder
     {
         public const string ScenePath = "Assets/Scenes/PostOffice.unity";
@@ -19,7 +20,7 @@ namespace Etru.EditorTools
 
         public static void Build()
         {
-            SceneParts.Sun();
+            RoomLightBuilder.Build();
             ToiletRoomBuilder.Build(DoorWidth, DoorHeight);
             Transform hall = BuildHall();
             Interactable clerk = BuildCounter(hall);
@@ -70,8 +71,6 @@ namespace Etru.EditorTools
             SceneParts.Floor("Floor", hall, centre, new Vector2(HallWidth, HallDepth),
                 SceneParts.Load<Material>("Assets/Materials/HallFloor.mat"));
             SceneParts.Ceiling(hall, centre, new Vector2(HallWidth, HallDepth), ceiling);
-            SceneParts.Ceiling(hall, new Vector3(0f, 0f, ToiletRoomBuilder.FrontZ + ToiletRoomBuilder.Size * 0.5f),
-                new Vector2(ToiletRoomBuilder.Size, ToiletRoomBuilder.Size), ceiling);
             SceneParts.WallX("Wall Entrance", hall, centre + Vector3.back * (HallDepth * 0.5f), HallWidth, walls);
             SceneParts.WallZ("Wall Left", hall, centre + Vector3.left * half, HallDepth, walls);
             SceneParts.WallZ("Wall Right", hall, centre + Vector3.right * half, HallDepth, walls);
@@ -81,6 +80,14 @@ namespace Etru.EditorTools
             const float sideX = (ToiletRoomBuilder.Size + side) * 0.5f;
             SceneParts.WallX("Wall End Left", hall, new Vector3(-sideX, 0f, ToiletRoomBuilder.FrontZ), side, walls);
             SceneParts.WallX("Wall End Right", hall, new Vector3(sideX, 0f, ToiletRoomBuilder.FrontZ), side, walls);
+
+            // The toilet room brings its own inner side of this wall.
+            foreach (GameObject part in SceneParts.WallWithDoor("Wall End Middle", hall,
+                new Vector3(0f, 0f, ToiletRoomBuilder.FrontZ - 0.005f), ToiletRoomBuilder.Size, DoorWidth, DoorHeight,
+                walls))
+            {
+                Object.DestroyImmediate(part.GetComponent<Collider>());
+            }
 
             SceneParts.Sign("SignToilet", hall,
                 new Vector3(0f, DoorHeight + 0.24f, ToiletRoomBuilder.FrontZ - 0.06f), 0f, new Vector2(0.7f, 0.35f));
@@ -134,14 +141,10 @@ namespace Etru.EditorTools
         {
             GameObject hinge = SceneParts.Child("Toilet Door", hall,
                 new Vector3(-DoorWidth * 0.5f, 0f, ToiletRoomBuilder.FrontZ), typeof(SwingDoor));
-            GameObject leaf = SceneParts.Primitive(PrimitiveType.Cube, "Leaf", hinge.transform,
-                new Vector3(DoorWidth * 0.5f, DoorHeight * 0.5f, 0f), new Vector3(DoorWidth, DoorHeight, 0.05f),
-                SceneParts.Load<Material>("Assets/Materials/DoorBlue.mat"));
-            // From the inside it is a part of the wall.
-            ToiletRoomBuilder.AddTiles(leaf);
-            SceneParts.Primitive(PrimitiveType.Sphere, "Handle", hinge.transform,
-                new Vector3(DoorWidth - 0.1f, 1f, -0.05f), Vector3.one * 0.07f,
-                SceneParts.Load<Material>("Assets/Materials/DarkMetal.mat"));
+            // The model has its origin at the hinge. From the inside it is a part of the wall.
+            PrefabUtility.InstantiatePrefab(
+                SceneParts.Load<GameObject>("Assets/Art/Models/vrata.glb"), hinge.transform);
+            ToiletRoomBuilder.MakeSprayable(hinge.transform);
 
             var door = hinge.GetComponent<SwingDoor>();
             SceneParts.Assign(door,

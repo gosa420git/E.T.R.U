@@ -32,3 +32,4 @@ Thumbs.db
 
 # Encoded file Unity writes per machine
 /ProjectSettings/PackageManager.policy
+__pycache__/

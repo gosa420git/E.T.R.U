@@ -137,6 +137,7 @@ namespace Etru.EditorTools
             camera.fieldOfView = 50f;
             camera.nearClipPlane = 0.05f;
             camera.farClipPlane = 50f;
+            RoomLightBuilder.UseLook(camera);
 
             SceneParts.Belly(player);
 

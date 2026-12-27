@@ -13,7 +13,7 @@ namespace Etru.EditorTools
         [MenuItem("E.T.R.U/3. Create Cleaning Test Room", priority = 3)]
         public static void CreateScene() => SceneParts.CreateScene(ScenePath, () =>
         {
-            SceneParts.Sun();
+            RoomLightBuilder.Build();
             ToiletRoomBuilder.Build(doorWidth: 0f, doorHeight: 0f);
             CleaningRigBuilder.Build(SceneSystems.Build("Assets/Data/Localization/CleaningTexts.asset"));
         });

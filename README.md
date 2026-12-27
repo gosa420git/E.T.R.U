@@ -52,6 +52,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 | `Assets/Scripts/Editor` | Scene builders and web build |
 | `Assets/Data` | All tuning numbers and texts as ScriptableObjects |
 | `Assets/Tests/EditMode` | Tests for the rules |
+| `Tools/Models` | Python scripts that model the rooms and furniture in Blender and export them as `.glb` |
 
 Every scene has one mission (`OfficeMission`, `PostOfficeMission`) that runs its stages in order. `FirstPersonPlay` holds what all scenes on foot share. When Gordan stands at the toilet, the post office mission hands the controls to `CleaningSession`, and turns its score into an `InspectionReport`.
 
@@ -61,7 +62,7 @@ Every scene has one mission (`OfficeMission`, `PostOfficeMission`) that runs its
 
 | Tool | Used for |
 |---|---|
-| Claude Code | All C# code, shader, scene builder, tests |
+| Claude Code | All C# code, shader, scene builder, tests, rooms and furniture modelled with Python scripts |
 | Claude | Game plan, design help, model texture and mesh processing |
 | GPT Image 2.5 (in Tripo) | Concept images of Gordan, the toilet and the van |
 | Tripo | 3D models |

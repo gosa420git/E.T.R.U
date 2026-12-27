@@ -28,6 +28,7 @@ namespace Etru.EditorTools
             camera.fieldOfView = 62f;
             camera.nearClipPlane = 0.05f;
             camera.farClipPlane = 50f;
+            RoomLightBuilder.UseLook(camera);
             SceneParts.Belly(player.transform);
 
             var walker = player.GetComponent<Walker>();
