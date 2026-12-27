@@ -17,3 +17,6 @@ MonoBehaviour:
   startRadius: 0.022
   maxRadius: 0.075
   growthPerMl: 0.0025
+  surfaceMask:
+    serializedVersion: 2
+    m_Bits: 4294967291

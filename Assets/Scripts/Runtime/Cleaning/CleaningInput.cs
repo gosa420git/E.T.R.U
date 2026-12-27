@@ -9,7 +9,9 @@ namespace Etru.Cleaning
         private const string MapName = "Cleaning";
 
         [SerializeField] private InputActionAsset actions;
+        [SerializeField] private LookSettings lookSettings;
 
+        private LookFilter _lookFilter;
         private InputActionMap _map;
         private InputAction _look;
         private InputAction _spray;
@@ -18,7 +20,6 @@ namespace Etru.Cleaning
         private InputAction _restart;
         private InputAction _language;
 
-        public Vector2 LookDelta => _look.ReadValue<Vector2>();
         public bool SprayHeld => _spray.IsPressed();
         public bool SqueezeHeld => _spray.IsPressed() && _squeeze.IsPressed();
         public bool ClickPressed => _spray.WasPressedThisFrame();
@@ -28,6 +29,7 @@ namespace Etru.Cleaning
 
         private void Awake()
         {
+            _lookFilter = new LookFilter(lookSettings.Rules);
             _map = actions.FindActionMap(MapName, throwIfNotFound: true);
             _look = _map.FindAction("Look", throwIfNotFound: true);
             _spray = _map.FindAction("Spray", throwIfNotFound: true);
@@ -36,6 +38,9 @@ namespace Etru.Cleaning
             _restart = _map.FindAction("Restart", throwIfNotFound: true);
             _language = _map.FindAction("Language", throwIfNotFound: true);
         }
+
+        /// <summary>Mouse movement of this frame in pixels, without jumps. Call it once per frame.</summary>
+        public Vector2 ReadLook(float deltaTime) => _lookFilter.Apply(_look.ReadValue<Vector2>(), deltaTime);
 
         private void OnEnable() => _map.Enable();
 

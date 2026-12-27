@@ -30,6 +30,7 @@ namespace Etru.UI
         private VisualElement _overlay;
         private Label _timeLabel;
         private Label _promptLabel;
+        private Label _pressureLabel;
         private StartHoldView _startHold;
         private int _shownSeconds;
         private string _shownPrompt;
@@ -49,6 +50,7 @@ namespace Etru.UI
             _overlay = root.Q("overlay");
             _timeLabel = root.Q<Label>("time-label");
             _promptLabel = root.Q<Label>("prompt-label");
+            _pressureLabel = root.Q<Label>("pressure-label");
             _startHold = new StartHoldView(root);
 
             session.StateChanged += OnStateChanged;
@@ -86,6 +88,8 @@ namespace Etru.UI
             RefreshSqueeze(session.Squeeze);
             RefreshTime(session.Countdown);
             RefreshPrompt();
+            _pressureLabel.EnableInClassList(
+                HiddenClass, session.State != CleaningState.Playing || !session.IsPressureLow);
             _startHold.Refresh(
                 session.State == CleaningState.Playing && session.Flow.Phase == StreamPhase.Starting,
                 session.Flow.Start);
@@ -143,6 +147,7 @@ namespace Etru.UI
             _shownPrompt = null;
             _promptLabel.AddToClassList(HiddenClass);
             _hintLabel.text = localizer.Get("hud.hint");
+            _pressureLabel.text = localizer.Get("hud.pressure.low");
             _overlay.EnableInClassList(HiddenClass, session.State == CleaningState.Playing);
 
             switch (session.State)

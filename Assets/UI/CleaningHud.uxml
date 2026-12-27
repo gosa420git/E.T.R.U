@@ -14,6 +14,7 @@
         </ui:VisualElement>
         <ui:Label name="squeeze-label" class="squeeze" />
         <ui:Label name="time-label" class="time" />
+        <ui:Label name="pressure-label" class="pressure hidden" />
         <ui:Label name="prompt-label" class="prompt" />
         <ui:VisualElement name="start-hold" class="start-hold" picking-mode="Ignore">
             <ui:VisualElement name="start-circle" class="start-circle" />

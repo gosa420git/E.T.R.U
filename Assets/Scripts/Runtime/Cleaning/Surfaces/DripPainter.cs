@@ -32,6 +32,10 @@ namespace Etru.Cleaning
             TakeDrip().Begin(point, normal, DirectionFrom(point), length, settings.Width);
         }
 
+        /// <summary>Lets liquid run over an edge: down the side below it, or straight to the floor.</summary>
+        public void Spill(SplatEdge edge) =>
+            TakeDrip().Begin(edge.Point, edge.Normal, edge.Outward, settings.Length.y, settings.Width);
+
         /// <summary>Across the rim, either into the bowl or over its outer edge.</summary>
         private Vector3 DirectionFrom(Vector3 point)
         {
@@ -48,7 +52,7 @@ namespace Etru.Cleaning
                 if (drip.IsMoving && drip.Tick(settings.Speed, Time.deltaTime, out RaycastHit landing)
                     && LeavesMark(landing))
                 {
-                    splats.Paint(landing.point, landing.normal, 0f);
+                    splats.Paint(landing.point, landing.normal, 0f, out _);
                 }
             }
         }

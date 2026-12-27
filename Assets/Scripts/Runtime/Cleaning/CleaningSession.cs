@@ -40,6 +40,9 @@ namespace Etru.Cleaning
 
         /// <summary>All dirt is gone. From here on the stream only dies down.</summary>
         public bool IsClean => stains.IsClean;
+
+        /// <summary>The stream is getting weak: the bladder is nearly empty or the job is done.</summary>
+        public bool IsPressureLow => IsClean || Bladder.Fill <= bladderSettings.LowFill;
         public float CleanedFraction => stains.CleanedFraction;
 
         public CleaningScore Score =>
@@ -112,7 +115,7 @@ namespace Etru.Cleaning
         {
             _waitForSprayRelease &= input.SprayHeld;
 
-            Vector2 mouseDelta = input.LookDelta;
+            Vector2 mouseDelta = input.ReadLook(deltaTime);
             Squeeze.Tick(input.SqueezeHeld, mouseDelta.y, deltaTime);
 
             bool wantsStream = input.SprayHeld && !Squeeze.IsSqueezing && !_waitForSprayRelease && !IsClean;
@@ -161,9 +164,9 @@ namespace Etru.Cleaning
 
             stains.Clean(hit.Point, hit.Ml, rules.DoneAtCleaned);
             _misses.Add(hit.Kind, hit.Ml);
-            if (hit.Kind != SurfaceKind.Bowl)
+            if (hit.Kind != SurfaceKind.Bowl && splats.Paint(hit.Point, hit.Normal, hit.Ml, out SplatEdge edge))
             {
-                splats.Paint(hit.Point, hit.Normal, hit.Ml);
+                drips.Spill(edge);
             }
 
             if (hit.Kind == SurfaceKind.Rim)

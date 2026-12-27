@@ -6,40 +6,32 @@ namespace Etru.Cleaning
     /// <summary>Leaves yellow marks where the stream missed. Marks are pooled and grow in place.</summary>
     public sealed class SplatPainter : MonoBehaviour
     {
-        private const float SurfaceOffset = 0.002f;
         private const float MinNormalDot = 0.9f;
 
         [SerializeField] private SplatSettings settings;
         [SerializeField] private Material material;
 
-        private readonly List<Transform> _splats = new();
-        private Mesh _mesh;
+        private readonly List<Splat> _splats = new();
+        private readonly List<Mesh> _meshes = new();
         private int _nextToReuse;
 
-        public void Paint(Vector3 point, Vector3 normal, float ml)
+        /// <summary>Adds liquid. Returns true if the mark starts to run over the edge of its surface.</summary>
+        public bool Paint(Vector3 point, Vector3 normal, float ml, out SplatEdge edge)
         {
-            Transform splat = FindNearby(point, normal);
-            if (splat == null)
-            {
-                splat = TakeSplat();
-                splat.SetPositionAndRotation(
-                    point + normal * SurfaceOffset,
-                    Quaternion.FromToRotation(Vector3.up, normal)
-                        * Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
-                SetRadius(splat, settings.StartRadius);
-                return;
-            }
-
-            SetRadius(splat, Mathf.Min(settings.MaxRadius, splat.localScale.x + settings.GrowthPerMl * ml));
+            Splat splat = FindNearby(point, normal);
+            return splat != null
+                ? splat.Grow(settings.GrowthPerMl * ml, settings.MaxRadius, out edge)
+                : TakeSplat().Begin(
+                    point, normal, settings.StartRadius, Random.Range(0f, Mathf.PI * 2f), out edge);
         }
 
-        private Transform FindNearby(Vector3 point, Vector3 normal)
+        private Splat FindNearby(Vector3 point, Vector3 normal)
         {
             float maxSqrDistance = settings.MergeDistance * settings.MergeDistance;
-            foreach (Transform splat in _splats)
+            foreach (Splat splat in _splats)
             {
-                if ((splat.position - point).sqrMagnitude <= maxSqrDistance
-                    && Vector3.Dot(splat.up, normal) >= MinNormalDot)
+                if ((splat.Point - point).sqrMagnitude <= maxSqrDistance
+                    && Vector3.Dot(splat.Normal, normal) >= MinNormalDot)
                 {
                     return splat;
                 }
@@ -48,38 +40,34 @@ namespace Etru.Cleaning
             return null;
         }
 
-        private Transform TakeSplat()
+        private Splat TakeSplat()
         {
             if (_splats.Count >= settings.MaxSplats)
             {
-                Transform reused = _splats[_nextToReuse];
+                Splat reused = _splats[_nextToReuse];
                 _nextToReuse = (_nextToReuse + 1) % _splats.Count;
                 return reused;
             }
 
-            if (_mesh == null)
-            {
-                _mesh = SplatMesh.Create();
-            }
-
-            var splat = new GameObject("Splat", typeof(MeshFilter), typeof(MeshRenderer));
-            splat.transform.SetParent(transform, worldPositionStays: false);
-            splat.GetComponent<MeshFilter>().sharedMesh = _mesh;
-            var meshRenderer = splat.GetComponent<MeshRenderer>();
+            var mesh = new Mesh { name = "Splat" };
+            var splatObject = new GameObject("Splat", typeof(MeshFilter), typeof(MeshRenderer));
+            splatObject.transform.SetParent(transform, worldPositionStays: false);
+            splatObject.GetComponent<MeshFilter>().sharedMesh = mesh;
+            var meshRenderer = splatObject.GetComponent<MeshRenderer>();
             meshRenderer.sharedMaterial = material;
             meshRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            _splats.Add(splat.transform);
-            return splat.transform;
-        }
 
-        private static void SetRadius(Transform splat, float radius) =>
-            splat.localScale = new Vector3(radius, 1f, radius);
+            var splat = new Splat(mesh, settings.SurfaceMask);
+            _meshes.Add(mesh);
+            _splats.Add(splat);
+            return splat;
+        }
 
         private void OnDestroy()
         {
-            if (_mesh != null)
+            foreach (Mesh mesh in _meshes)
             {
-                Destroy(_mesh);
+                Destroy(mesh);
             }
         }
     }

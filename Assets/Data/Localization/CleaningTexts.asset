@@ -22,6 +22,9 @@ MonoBehaviour:
   - key: hud.penalty
     serbian: "Plo\u010dice: -{0}   Ivica: -{1}"
     english: "Tiles: -{0}   Rim: -{1}"
+  - key: hud.pressure.low
+    serbian: "Slab pritisak! Pri\u0111i \u0161olji"
+    english: "Low pressure! Step closer"
   - key: hud.squeeze.idle
     serbian: "Stiskanje: dr\u017ei levi + desni klik"
     english: "Squeeze: hold left + right click"

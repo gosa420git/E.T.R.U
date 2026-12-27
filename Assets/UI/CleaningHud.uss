@@ -83,6 +83,20 @@
     background-color: rgb(196, 58, 48);
 }
 
+.pressure {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    top: 136px;
+    padding: 10px 26px;
+    font-size: 38px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(20, 24, 30);
+    background-color: rgb(247, 209, 58);
+    border-radius: 14px;
+}
+
 .prompt {
     position: absolute;
     left: 50%;

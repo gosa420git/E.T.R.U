@@ -2,44 +2,45 @@ using UnityEngine;
 
 namespace Etru.Cleaning
 {
-    /// <summary>
-    /// Builds a flat blob of radius 1 facing +Y. Alpha fades from the centre to the edge
-    /// and the DirtOverlay shader cuts it into a hard cartoon outline.
-    /// </summary>
+    /// <summary>Layout that all splats share: one middle point and spokes with rings around it.</summary>
     internal static class SplatMesh
     {
-        private const int Segments = 20;
+        public const int Spokes = 18;
+        public const int Rings = 5;
+        public const int VertexCount = 1 + Spokes * Rings;
 
-        public static Mesh Create()
+        public static readonly int[] Triangles = BuildTriangles();
+
+        public static int IndexOf(int spoke, int ring) => 1 + spoke * Rings + ring;
+
+        /// <summary>Wavy border of a blob with radius 1.</summary>
+        public static float Outline(float angle) =>
+            1.2f + 0.2f * Mathf.Sin(angle * 3f) + 0.12f * Mathf.Sin(angle * 7f + 1f);
+
+        private static int[] BuildTriangles()
         {
-            var vertices = new Vector3[Segments + 1];
-            var normals = new Vector3[Segments + 1];
-            var colors = new Color[Segments + 1];
-            var triangles = new int[Segments * 3];
-
-            normals[0] = Vector3.up;
-            colors[0] = Color.white;
-
-            for (int i = 0; i < Segments; i++)
+            var triangles = new int[Spokes * (3 + (Rings - 1) * 6)];
+            int next = 0;
+            for (int spoke = 0; spoke < Spokes; spoke++)
             {
-                float angle = i * Mathf.PI * 2f / Segments;
-                float radius = 1.2f + 0.2f * Mathf.Sin(angle * 3f) + 0.12f * Mathf.Sin(angle * 7f + 1f);
-                vertices[i + 1] = new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius);
-                normals[i + 1] = Vector3.up;
-                colors[i + 1] = new Color(1f, 1f, 1f, 0f);
+                int a = IndexOf(spoke, 0);
+                int b = IndexOf((spoke + 1) % Spokes, 0);
+                triangles[next++] = 0;
+                triangles[next++] = b;
+                triangles[next++] = a;
 
-                triangles[i * 3] = 0;
-                triangles[i * 3 + 1] = (i + 1) % Segments + 1;
-                triangles[i * 3 + 2] = i + 1;
+                for (int ring = 0; ring < Rings - 1; ring++)
+                {
+                    triangles[next++] = a + ring;
+                    triangles[next++] = b + ring;
+                    triangles[next++] = b + ring + 1;
+                    triangles[next++] = a + ring;
+                    triangles[next++] = b + ring + 1;
+                    triangles[next++] = a + ring + 1;
+                }
             }
 
-            var mesh = new Mesh { name = "Splat" };
-            mesh.vertices = vertices;
-            mesh.normals = normals;
-            mesh.colors = colors;
-            mesh.triangles = triangles;
-            mesh.RecalculateBounds();
-            return mesh;
+            return triangles;
         }
     }
 }

@@ -227,7 +227,8 @@ namespace Etru.EditorTools
             var localizer = game.AddComponent<Localizer>();
             var session = game.AddComponent<CleaningSession>();
             SceneParts.Assign(input,
-                ("actions", SceneParts.Load<InputActionAsset>("Assets/Input/CleaningControls.inputactions")));
+                ("actions", SceneParts.Load<InputActionAsset>("Assets/Input/CleaningControls.inputactions")),
+                ("lookSettings", SceneParts.Load<LookSettings>("Assets/Data/Cleaning/LookSettings.asset")));
             SceneParts.Assign(localizer,
                 ("table", SceneParts.Load<LocalizationTable>("Assets/Data/Localization/CleaningTexts.asset")));
             SceneParts.Assign(session,
