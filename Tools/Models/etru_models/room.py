@@ -3,6 +3,7 @@ from .kit import box, join, panel
 from .materials import material, paint
 
 SPLIT = 1.4  # Height of the trim between the lower and the upper half of a wall.
+FRAME = 0.1  # How far the frame of a door reaches past its opening.
 
 
 def trim():
@@ -31,8 +32,8 @@ def wall(name, corner, right, length, top, lower, holes=(), split=SPLIT, cell=0.
         panel((corner[0], split, corner[2]), across, (0, top - split, 0), plaster(), cell=cell * 1.25, holes=above),
     ]
     for height, thick, tall in ((0.05, 0.03, 0.1), (split, 0.036, 0.055)):
-        # Windows cut the upper trim and doors cut both.
-        cuts = sorted((a, b) for a, b, low, high in holes if low < height < high)
+        # Windows cut the upper trim. Doors cut both and their frame has to stay free.
+        cuts = sorted((a, b) if low > 0 else (a - FRAME, b + FRAME) for a, b, low, high in holes if low < height < high)
         for start, end in _runs(length, cuts):
             # In short pieces, so that the baked light can change along them.
             pieces = max(1, round((end - start) / 0.25))

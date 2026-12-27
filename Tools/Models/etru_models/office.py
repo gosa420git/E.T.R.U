@@ -150,9 +150,9 @@ def _desk_things():
     for k, colour in enumerate(("d8412f", "2f72c4", "f6b92c", "5aa05a")):
         parts.append(box((-0.4, y + 0.014 + k * 0.026, z - 0.12), (0.24, 0.022, 0.31), paint("File" + colour, colour),
                          0.004, 1, turn=k * 6 - 9))
-        parts.append(box((-0.397, y + 0.014 + k * 0.026, z - 0.12), (0.236, 0.014, 0.313), paper, 0, turn=k * 6 - 9))
+        parts.append(box((-0.396, y + 0.014 + k * 0.026, z - 0.12), (0.242, 0.014, 0.32), paper, 0, turn=k * 6 - 9))
     for k in range(4):
-        parts.append(box((0.02, y + 0.008 + k * 0.002, z + 0.16), (0.21, 0.001, 0.297), paper, 0, turn=k * 4 - 5))
+        parts.append(box((0.02, y + 0.012 + k * 0.004, z + 0.16), (0.21, 0.004, 0.297), paper, 0, turn=k * 4 - 5))
     return join("Desk Things", parts)
 
 

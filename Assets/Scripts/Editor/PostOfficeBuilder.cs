@@ -136,6 +136,9 @@ namespace Etru.EditorTools
             SceneParts.Primitive(PrimitiveType.Sphere, "Head", clerk.transform,
                 new Vector3(0f, 1.65f, 0f), Vector3.one * 0.28f,
                 SceneParts.Load<Material>("Assets/Materials/Skin.mat"));
+            // Fills the gap in the glass, so that she can be talked to across the counter.
+            RoomModelBuilder.Blocker("Talk Area", clerk.transform,
+                new Vector3(-0.65f, 1.4f, 0f), new Vector3(0.5f, 0.7f, 1f));
             return FirstPersonBuilder.MakeInteractable(clerk, "use.clerk", isAvailable: true);
         }
 
