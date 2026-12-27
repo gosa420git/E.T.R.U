@@ -43,6 +43,12 @@ namespace Etru.Cleaning
             }
         }
 
+        public void Clear()
+        {
+            _dirt.Clear();
+            RefreshColors();
+        }
+
         private void Build()
         {
             int columns = Mathf.Max(2, Mathf.CeilToInt(size.x / settings.Resolution) + 1);

@@ -84,6 +84,12 @@ namespace Etru.Cleaning
             return changed;
         }
 
+        public void Clear()
+        {
+            Array.Clear(_dirt, 0, _dirt.Length);
+            RemainingArea = 0;
+        }
+
         /// <summary>Removing one crumb can leave another one alone, so it repeats until nothing changes.</summary>
         private void RemoveCrumbs()
         {

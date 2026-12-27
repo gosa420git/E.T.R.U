@@ -159,7 +159,7 @@ namespace Etru.Cleaning
                 return;
             }
 
-            stains.Clean(hit.Point, hit.Ml);
+            stains.Clean(hit.Point, hit.Ml, rules.DoneAtCleaned);
             _misses.Add(hit.Kind, hit.Ml);
             if (hit.Kind != SurfaceKind.Bowl)
             {

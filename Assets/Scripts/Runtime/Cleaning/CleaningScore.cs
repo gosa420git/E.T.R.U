@@ -27,8 +27,9 @@ namespace Etru.Cleaning
         {
             // Rounded down, so the full points always mean that nothing is left.
             Cleaned = Mathf.FloorToInt(rules.pointsForFullClean * Mathf.Clamp01(cleanedFraction));
-            TilePenalty = Mathf.RoundToInt(rules.tilePenaltyPerMl * tileMl);
-            RimPenalty = Mathf.RoundToInt(rules.rimPenaltyPerMl * rimMl);
+            // Rounded up, so even the last few drops of a dying stream cost a point.
+            TilePenalty = Mathf.CeilToInt(rules.tilePenaltyPerMl * tileMl);
+            RimPenalty = Mathf.CeilToInt(rules.rimPenaltyPerMl * rimMl);
         }
 
         public int Cleaned { get; }

@@ -10,12 +10,13 @@ namespace Etru.Cleaning
         /// <summary>Share of the starting stain area that can no longer be seen (0-1).</summary>
         public float CleanedFraction { get; private set; }
 
-        /// <summary>True only when not a single visible spot is left.</summary>
+        /// <summary>True when nothing is left that a player could find.</summary>
         public bool IsClean { get; private set; }
 
         private void Awake() => _stains = GetComponentsInChildren<Stain>();
 
-        public void Clean(Vector3 worldPoint, float ml)
+        /// <param name="doneAt">Cleaned share (0-1) at which the last specks go by themselves.</param>
+        public void Clean(Vector3 worldPoint, float ml, float doneAt)
         {
             int initial = 0;
             int remaining = 0;
@@ -26,8 +27,22 @@ namespace Etru.Cleaning
                 remaining += stain.RemainingArea;
             }
 
-            IsClean = remaining == 0;
-            CleanedFraction = IsClean ? 1f : 1f - remaining / (float)initial;
+            CleanedFraction = initial == 0 ? 1f : 1f - remaining / (float)initial;
+            if (!IsClean && CleanedFraction >= doneAt)
+            {
+                ClearRemains();
+            }
+        }
+
+        private void ClearRemains()
+        {
+            foreach (Stain stain in _stains)
+            {
+                stain.Clear();
+            }
+
+            CleanedFraction = 1f;
+            IsClean = true;
         }
     }
 }

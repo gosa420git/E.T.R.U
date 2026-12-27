@@ -88,6 +88,17 @@ namespace Etru.Tests
         }
 
         [Test]
+        public void Clear_RemovesEverything()
+        {
+            DirtGrid grid = CreateFull();
+
+            grid.Clear();
+
+            Assert.That(grid.RemainingArea, Is.Zero);
+            Assert.That(grid[0], Is.Zero);
+        }
+
+        [Test]
         public void Clean_FarAway_ChangesNothing()
         {
             DirtGrid grid = CreateFull();

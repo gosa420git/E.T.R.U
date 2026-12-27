@@ -44,6 +44,13 @@ namespace Etru.Tests
         }
 
         [Test]
+        public void Score_LosesAPointForEvenASmallMiss()
+        {
+            Assert.That(new CleaningScore(Rules, 1f, 0f, 0.3f).Total, Is.EqualTo(99));
+            Assert.That(new CleaningScore(Rules, 1f, 0.3f, 0f).Total, Is.EqualTo(99));
+        }
+
+        [Test]
         public void Score_NeverDropsBelowZero()
         {
             Assert.That(new CleaningScore(Rules, 0.1f, 500f, 0f).Total, Is.Zero);
