@@ -1,6 +1,7 @@
 using Etru.Driving;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Etru.EditorTools
 {
@@ -10,6 +11,8 @@ namespace Etru.EditorTools
         private const string ModelPath = "Assets/Art/Models/kombi_v2.glb";
         // The model is about one unit long.
         private const float Scale = 3.3f;
+        // Just above the paint of the road.
+        private const float ContactShadowHeight = 0.04f;
         private static readonly Vector3 BoxSize = new(2f, 2.9f, 3.25f);
 
         /// <summary>How far to the side of the van he stands after getting out.</summary>
@@ -44,6 +47,8 @@ namespace Etru.EditorTools
             var model = (GameObject)PrefabUtility.InstantiatePrefab(SceneParts.Load<GameObject>(ModelPath), root.transform);
             model.transform.localScale *= Scale;
 
+            BuildContactShadow(root.transform);
+
             var settings = SceneParts.Load<VanSettings>("Assets/Data/Driving/VanSettings.asset");
             Transform Part(string name) => SceneParts.FindDeep(model.transform, name);
             var van = root.GetComponent<Van>();
@@ -56,6 +61,16 @@ namespace Etru.EditorTools
                 ("shell", new[] { Part("Body"), Part("Glass"), Part("Interior") }),
                 ("wheelRadius", Part("Wheel_FL").GetComponentInChildren<MeshRenderer>().localBounds.extents.y * Scale));
             return van;
+        }
+
+        /// <summary>A soft dark patch on the ground. Without it the van seems to float.</summary>
+        private static void BuildContactShadow(Transform van)
+        {
+            GameObject shadow = SceneParts.Decoration(PrimitiveType.Quad, "Contact Shadow", van,
+                new Vector3(0f, ContactShadowHeight, 0f), new Vector3(3.2f, 4.7f, 1f),
+                SceneParts.Load<Material>("Assets/Materials/VanShadow.mat"));
+            shadow.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            shadow.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
         }
 
         /// <summary>Places next to the van: the driver's door on the left, the other door, and behind it.</summary>

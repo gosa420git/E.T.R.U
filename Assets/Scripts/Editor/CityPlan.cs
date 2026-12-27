@@ -61,14 +61,32 @@ namespace Etru.EditorTools
         public static readonly Vector2 OfficeFront = new(-8f, OfficeStreet + RoadHalfWidth + SidewalkWidth);
         public static readonly Vector2 PostFront = new(-94f, RoadHalfWidth + SidewalkWidth);
 
-        /// <summary>Places without grey houses. The later locations of the game stand there.</summary>
+        /// <summary>Their fronts look to the south, like the office and the post office.</summary>
+        public static readonly Vector2[] Kiosks = { new(-56f, 10.4f), new(57f, OfficeStreet + 10.4f) };
+        public static readonly Vector2[] ToiletCabins = { new(-20.4f, OfficeStreet + 9.4f), new(-79.7f, 9.4f) };
+
+        /// <summary>Places without houses. The later locations of the game stand there.</summary>
         public static readonly (Vector2 centre, float radius)[] FreeLots =
         {
             (OfficeFront + Vector2.up * 8f, 15f),
             (PostFront + Vector2.up * 8f, 17f),
             (new Vector2(107f, 20f), 15f),   // Pub
             (new Vector2(229f, 60f), 18f),   // House
-            (new Vector2(-105f, -90f), 18f)  // Theatre
+            (new Vector2(-105f, -90f), 18f), // Theatre
+            (Kiosks[0], 3f), (Kiosks[1], 3f),
+            (ToiletCabins[0], 1.5f), (ToiletCabins[1], 1.5f)
+        };
+
+        /// <summary>Zebra crossings around the corners on the way to the post office: the middle and the way of the cars.</summary>
+        public static readonly (Vector2 centre, Vector2 way)[] Crossings =
+        {
+            (new Vector2(WestStreet, -13f), Vector2.up), (new Vector2(WestStreet, 13f), Vector2.up),
+            (new Vector2(WestStreet + 13f, 0f), Vector2.right),
+            (new Vector2(WestStreet, OfficeStreet + 13f), Vector2.up),
+            (new Vector2(WestStreet + 13f, OfficeStreet), Vector2.right),
+            (new Vector2(EastStreet, -13f), Vector2.up), (new Vector2(EastStreet, 13f), Vector2.up),
+            (new Vector2(EastStreet - 13f, 0f), Vector2.right), (new Vector2(EastStreet + 13f, 0f), Vector2.right),
+            (new Vector2(EastStreet - 13f, OfficeStreet), Vector2.right)
         };
 
         /// <summary>Distance from a point to the middle of the nearest road.</summary>
@@ -100,6 +118,22 @@ namespace Etru.EditorTools
             }
 
             return nearest;
+        }
+
+        public static bool IsOnIsland(Vector2 point)
+        {
+            bool isInside = false;
+            for (int i = 0; i < Shore.Length; i++)
+            {
+                Vector2 a = Shore[i];
+                Vector2 b = Shore[(i + 1) % Shore.Length];
+                if (a.y > point.y != b.y > point.y && point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x)
+                {
+                    isInside = !isInside;
+                }
+            }
+
+            return isInside;
         }
 
         public static IEnumerable<(Vector2 from, Vector2 to)> Segments(Vector2[] road)

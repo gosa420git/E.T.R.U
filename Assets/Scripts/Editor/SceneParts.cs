@@ -39,18 +39,6 @@ namespace Etru.EditorTools
             return true;
         }
 
-        public static void Sun()
-        {
-            var light = new GameObject("Sun", typeof(Light)).GetComponent<Light>();
-            light.type = LightType.Directional;
-            light.intensity = 0.7f;
-            light.shadows = LightShadows.Soft;
-            light.transform.rotation = Quaternion.Euler(62f, -28f, 0f);
-
-            RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.46f, 0.48f, 0.53f);
-        }
-
         public static T Load<T>(string path) where T : UnityEngine.Object
         {
             var asset = AssetDatabase.LoadAssetAtPath<T>(path);

@@ -1,0 +1,147 @@
+"""The office of E.T.R.U and the post office from outside. Their origin is on the doorstep, as in CityBuilder.cs."""
+from .kit import ball, box, join, lathe, reset, rounded, tube
+from .town import Face, awning, blob, colour, cooler, door, finish, flat_roof, glass, glow, rod, solid, walls, window
+
+CREAM, TEAL, ORANGE, BLUE, YELLOW = "f7efdd", "2f7f79", "e2703a", "2c5d96", "f0b440"
+
+
+def build(models_folder):
+    reset()
+    finish([join("Office", _office()), join("Post Office", _post_office())])
+
+
+def _faces(width, depth):
+    middle = (0, depth / 2)
+    return middle, Face("front", depth / 2, middle), [Face(s, width / 2, middle) for s in ("left", "right")]
+
+
+def _entrance(front, leaf):
+    """The same blue door as inside, 1.8 m wide and 2.4 m high."""
+    frame = colour(CREAM)
+    parts = [front.box(x, 1.25, (0.18, 2.6, 0.16), frame) for x in (-1.0, 1.0)]
+    parts.append(front.box(0, 2.5, (2.18, 0.2, 0.16), frame))
+    for x in (-0.45, 0.45):
+        parts.append(front.box(x, 1.2, (0.88, 2.4, 0.07), leaf))
+        parts.append(front.box(x, 1.65, (0.6, 1.1, 0.02), glass(), 0.07))
+        parts.append(front.box(x, 0.5, (0.6, 0.6, 0.03), leaf, 0.07))
+        parts.append(front.box(x * 0.22, 1.1, (0.05, 0.5, 0.08), colour(YELLOW), 0.07))
+    return parts
+
+
+def _office():
+    w, d, h = 20, 14, 8
+    middle, front, flanks = _faces(w, d)
+    frame, teal, orange = colour(CREAM), colour(TEAL), colour(ORANGE)
+    parts = walls(w, d, h, colour("f3e4c8"), teal, 2.95, middle)
+    parts += flat_roof(w, d, h, orange, middle)
+    parts += _entrance(front, colour(BLUE))
+    parts.append(front.box(0, 2.78, (3.0, 0.16, 1.1), orange))
+    # The frame around the sign.
+    parts.append(front.box(0, 4.2, (8.5, 2.5, 0.04), colour("2b2b2b")))
+    # The garage of the van.
+    parts.append(front.box(-6.2, 1.5, (5.0, 3.0, 0.14), frame))
+    for k in range(7):
+        parts.append(front.box(-6.2, 0.2 + k * 0.385, (4.5, 0.35, 0.06), orange if k % 2 == 0 else colour("c95c2b"), 0.14))
+    parts.append(front.box(-6.2, 0.55, (0.9, 0.1, 0.06), colour("2b2b2b"), 0.2))
+    parts.append(front.box(5.6, 1.65, (5.0, 1.9, 0.1), frame))
+    parts.append(front.box(5.6, 1.65, (4.7, 1.6, 0.02), glass(), 0.1))
+    for k in (-1.2, 0, 1.2):
+        parts.append(front.box(5.6 + k, 1.65, (0.08, 1.6, 0.05), frame, 0.1))
+    for x in (-7.4, 7.4):
+        parts += window(front, x, 5.1, frame, 1.7, 1.7, colour(TEAL), colour("e4553a"))
+    for x in (-3, 0, 3):
+        parts += window(front, x, 6.6, frame, 1.7, 0.9)
+    for flank in flanks:
+        for x in (-4, 0, 4):
+            parts += window(flank, x, 5.3, frame, 1.6, 1.6, plain=True)
+        parts += cooler(flank, 2, 3.7)
+    back = Face("back", d / 2, middle)
+    for x in (-6, -2, 2, 6):
+        parts += window(back, x, 5.3, frame, 1.6, 1.6, plain=True)
+    for x in (-8.9, 8.9):
+        # Warning lights, because this is an emergency service.
+        parts.append(rod((x, h + 0.45, 0.6), 0.34, 0.2, colour("2b2b2b"), 14))
+        parts.append(lathe((x, h + 0.62, 0.6), rounded(0.27, 0.5, 0.12, 3), glow(), 14))
+    return parts + _giant_toilet(0, h + 0.3, 3.4)
+
+
+def _giant_toilet(x, y, z):
+    """The pride of the company. It stands on the roof and looks at the street."""
+    white, seat, chrome = colour("fbf8f0"), colour("ffffff"), colour("c3ccd0")
+    parts = [box((x, y + 0.15, z + 0.3), (4.4, 0.3, 4.6), colour(TEAL), 0.05, 2)]
+    y += 0.3
+    foot = [(0, 0), (0.85, 0), (0.9, 0.12), (0.62, 0.5), (0.6, 0.9), (0.95, 1.35), (1.25, 1.75), (1.3, 1.95), (1.12, 1.98),
+            (0.95, 1.7), (0.5, 1.3), (0, 1.2)]
+    parts.append(lathe((x, y, z - 0.35), foot, white, 28, (1, 1.28)))
+    ring = [(1.0, 1.98), (1.34, 1.98), (1.38, 2.06), (1.34, 2.14), (1.0, 2.14), (0.96, 2.06), (1.0, 1.98)]
+    parts.append(lathe((x, y, z - 0.35), ring, seat, 28, (1, 1.28)))
+    parts.append(lathe((x, y + 1.55, z - 0.35), [(0, 0), (0.85, 0.02)], colour("6fc0d8"), 24, (1, 1.28)))
+    parts.append(lathe((x, y + 3.5, z + 1.16), [(0, 0), (1.25, 0), (1.36, 0.06), (1.36, 0.12), (1.25, 0.18), (0, 0.18)], seat, 28,
+                       (1, 1.22), tilt=-82))
+    parts.append(box((x, y + 1.1, z + 1.35), (1.2, 2.2, 1.0), white, 0.15, 2))
+    parts.append(box((x, y + 3.0, z + 1.85), (2.7, 2.0, 0.95), white, 0.16, 3))
+    parts.append(box((x, y + 4.06, z + 1.85), (2.9, 0.22, 1.12), white, 0.08, 2))
+    parts.append(lathe((x, y + 4.15, z + 1.85), rounded(0.3, 0.12, 0.04, 2), chrome, 18))
+    return parts
+
+
+def _post_office():
+    w, d, h = 26, 14, 9
+    middle, front, flanks = _faces(w, d)
+    frame, blue, yellow = colour(CREAM), colour(BLUE), colour(YELLOW)
+    parts = walls(w, d, h, colour("f3e4c8"), blue, 1.0, middle)
+    parts += flat_roof(w, d, h, blue, middle)
+    parts += _entrance(front, blue)
+    parts += awning(front, 0, 3.15, 4.4, yellow, blue, 1.5, 0.4)
+    parts.append(front.box(0, 4.6, (10.5, 3.0, 0.04), blue))
+    for side in (-1, 1):
+        # Pillars split the front into bays with tall windows.
+        for x in (5.6, 9.2, 12.75):
+            parts.append(front.box(side * x, 4.4, (0.55, 8.8, 0.26), frame))
+            parts.append(front.box(side * x, 0.3, (0.75, 0.6, 0.36), frame))
+            parts.append(front.box(side * x, 8.2, (0.75, 0.3, 0.36), yellow))
+        for x in (7.4, 11.0):
+            parts += window(front, side * x, 2.75, frame, 2.0, 2.7)
+            parts.append(front.box(side * x, 4.45, (2.5, 0.2, 0.24), yellow))
+            parts += window(front, side * x, 6.4, frame, 1.8, 1.9, None, colour("e4553a"))
+        parts += window(front, side * 3.1, 1.75, frame, 1.5, 1.7)
+        parts += _letter_box(front, side * 4.5)
+    for x in (-3, 0, 3):
+        parts += window(front, x, 7.2, frame, 1.7, 1.2)
+    # The gable with the clock.
+    gable = [(-4.2, h + 0.4), (4.2, h + 0.4), (4.2, h + 1.0), (0, h + 3.2), (-4.2, h + 1.0)]
+    points = [front.at(a, u, out) for out in (0.3, -0.6) for a, u in gable]
+    parts.append(solid(points, [(0, 1, 2, 3, 4), (9, 8, 7, 6, 5)] + [(i, (i + 1) % 5, (i + 1) % 5 + 5, i + 5) for i in range(5)],
+                       frame))
+    for side in (-1, 1):
+        parts.append(solid([front.at(side * a, u, o) for o in (0.45, -0.7) for a, u in
+                            ((0, h + 3.45), (4.55, h + 1.07), (4.55, h + 0.87), (0, h + 3.2))],
+                           [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], blue))
+    clock = front.at(0, h + 1.75, 0.3)
+    parts.append(lathe(clock, rounded(0.85, 0.12, 0.04, 2), yellow, 28, tilt=-90))
+    parts.append(lathe(front.at(0, h + 1.75, 0.36), rounded(0.72, 0.1, 0.03, 2), colour("fffdf5"), 28, tilt=-90))
+    parts.append(front.box(0, h + 1.98, (0.09, 0.5, 0.03), colour("2b2b2b"), 0.47))
+    parts.append(front.box(0.17, h + 1.75, (0.4, 0.08, 0.03), colour("2b2b2b"), 0.47))
+    # The flag.
+    pole = (9.5, h, 1.2)
+    parts.append(rod(pole, 0.07, 5.2, colour("d8d3c6"), 8))
+    parts.append(ball((9.5, h + 5.25, 1.2), (0.14, 0.14, 0.14), yellow, 10))
+    for k in range(4):
+        parts.append(box((9.95 + k * 0.62, h + 4.4 - 0.05 * k, 1.2 + (0.1 if k % 2 else -0.1)), (0.7, 1.4, 0.05), yellow, 0,
+                         turn=18 if k % 2 else -18))
+    for flank in flanks:
+        for x in (-4.6, 0, 4.6):
+            parts += window(flank, x, 2.75, frame, 1.8, 2.2, plain=True)
+            parts += window(flank, x, 6.4, frame, 1.6, 1.7, plain=True)
+    back = Face("back", d / 2, middle)
+    for x in (-9, -4.5, 0, 4.5, 9):
+        parts += window(back, x, 6.4, frame, 1.6, 1.7, plain=True)
+    return parts
+
+
+def _letter_box(front, x):
+    red = colour("d8412f")
+    return [front.box(x, 0.45, (0.12, 0.9, 0.12), colour("2b2b2b"), 0.3),
+            front.box(x, 1.2, (0.55, 0.75, 0.42), red, 0.15, 0.05),
+            front.box(x, 1.42, (0.4, 0.06, 0.02), colour("2b2b2b"), 0.57),
+            front.box(x, 1.15, (0.34, 0.22, 0.02), colour(YELLOW), 0.57)]

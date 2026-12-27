@@ -3,17 +3,20 @@ using UnityEngine;
 
 namespace Etru.EditorTools
 {
-    /// <summary>Grey-box island: ground, roads, sea wall, locked bridges and simple houses.</summary>
+    /// <summary>The island: ground, roads, sea wall, locked bridges and houses along the streets.</summary>
     internal static class IslandBuilder
     {
         // Everything is flat for the wheels. Only the drawing has small steps, so nothing flickers.
         private const float GroundHeight = -0.06f;
-        private const float SidewalkHeight = -0.03f;
+        private const float MeadowHeight = -0.045f;
+        public const float SidewalkHeight = -0.03f;
+        private const float KerbHeight = -0.015f;
         private const float PaintHeight = 0.02f;
         private const float SeaHeight = -2.5f;
 
         private const float DashLength = 3f;
         private const float DashGap = 6f;
+        private const float KerbWidth = 0.22f;
         private const float HouseGap = 5f;
         private const int HouseSeed = 7;
 
@@ -24,7 +27,7 @@ namespace Etru.EditorTools
             BuildRoads(island);
             BuildSeaWall(island);
             BuildBridges(island);
-            BuildHouses(island);
+            StreetBuilder.Build(island, BuildHouses(island));
             return island;
         }
 
@@ -36,6 +39,8 @@ namespace Etru.EditorTools
             grass.Fan(CityPlan.Shore);
             grass.Build("Grass", island, GroundHeight, Material("Grass"));
 
+            BuildMeadows(island);
+
             GameObject floor = SceneParts.Child("Floor", island, Vector3.down * 0.5f, typeof(BoxCollider));
             floor.GetComponent<BoxCollider>().size = new Vector3(1000f, 1f, 800f);
 
@@ -43,8 +48,27 @@ namespace Etru.EditorTools
                 new Vector3(0f, SeaHeight - 0.5f, 0f), new Vector3(2400f, 1f, 2400f), Material("Sea"));
         }
 
+        /// <summary>Darker spots, so that the grass is not one big flat colour.</summary>
+        private static void BuildMeadows(Transform island)
+        {
+            var random = new System.Random(HouseSeed);
+            var meadow = new FlatMesh();
+            for (int i = 0; i < 220; i++)
+            {
+                var place = new Vector2(SceneRandom.Range(random, -340f, 250f), SceneRandom.Range(random, -190f, 200f));
+                float radius = SceneRandom.Range(random, 3f, 11f);
+                if (CityPlan.IsOnIsland(place) && CityPlan.DistanceToShore(place) > radius + 1f)
+                {
+                    meadow.Disc(place, radius);
+                }
+            }
+
+            meadow.Build("Meadows", island, MeadowHeight, Material("Meadow"));
+        }
+
         private static void BuildRoads(Transform island)
         {
+            var kerb = new FlatMesh();
             var sidewalk = new FlatMesh();
             var asphalt = new FlatMesh();
             var paint = new FlatMesh();
@@ -55,6 +79,7 @@ namespace Etru.EditorTools
                 foreach ((Vector2 from, Vector2 to) in CityPlan.Segments(road))
                 {
                     sidewalk.Strip(from, to, outer);
+                    kerb.Strip(from, to, CityPlan.RoadHalfWidth + KerbWidth);
                     asphalt.Strip(from, to, CityPlan.RoadHalfWidth);
                     AddDashes(paint, road, from, to);
                 }
@@ -62,12 +87,14 @@ namespace Etru.EditorTools
                 foreach (Vector2 corner in road)
                 {
                     sidewalk.Disc(corner, outer);
+                    kerb.Disc(corner, CityPlan.RoadHalfWidth + KerbWidth);
                     asphalt.Disc(corner, CityPlan.RoadHalfWidth);
                 }
             }
 
             const float roundabout = CityPlan.RoundaboutRadius + CityPlan.RoadHalfWidth;
             sidewalk.Disc(CityPlan.Roundabout, roundabout + CityPlan.SidewalkWidth);
+            kerb.Disc(CityPlan.Roundabout, roundabout + KerbWidth);
             asphalt.Disc(CityPlan.Roundabout, roundabout);
 
             foreach ((Vector2 start, Vector2 end) in CityPlan.Bridges)
@@ -75,7 +102,13 @@ namespace Etru.EditorTools
                 asphalt.Strip(start, end, CityPlan.RoadHalfWidth);
             }
 
+            foreach ((Vector2 centre, Vector2 way) in CityPlan.Crossings)
+            {
+                AddCrossing(paint, centre, way);
+            }
+
             sidewalk.Build("Sidewalks", island, SidewalkHeight, Material("Sidewalk"));
+            kerb.Build("Kerbs", island, KerbHeight, Material("Kerb"));
             asphalt.Build("Roads", island, 0f, Material("Asphalt"));
             paint.Build("Road Paint", island, PaintHeight, Material("RoadPaint"));
 
@@ -96,6 +129,18 @@ namespace Etru.EditorTools
                 {
                     paint.Strip(from + way * at, from + way * (at + DashLength), 0.09f);
                 }
+            }
+        }
+
+        private static void AddCrossing(FlatMesh paint, Vector2 centre, Vector2 way)
+        {
+            var side = new Vector2(way.y, -way.x);
+            const float stripe = 0.3f;
+            const float halfLength = 1.4f;
+            for (float at = -CityPlan.RoadHalfWidth + 0.7f; at < CityPlan.RoadHalfWidth; at += stripe * 4f)
+            {
+                Vector2 middle = centre + side * at;
+                paint.Strip(middle - way * halfLength, middle + way * halfLength, stripe);
             }
         }
 
@@ -139,46 +184,55 @@ namespace Etru.EditorTools
             }
         }
 
-        /// <summary>Rows of boxes along the roads. The same seed always gives the same city.</summary>
-        private static void BuildHouses(Transform island)
+        /// <summary>Rows of houses along the roads. The same seed always gives the same city.</summary>
+        /// <returns>The ground that is taken now.</returns>
+        private static List<(Vector2 centre, float radius)> BuildHouses(Transform island)
         {
             Transform houses = SceneParts.Child("Houses", island, Vector3.zero).transform;
             var random = new System.Random(HouseSeed);
             var taken = new List<(Vector2 centre, float radius)>(CityPlan.FreeLots);
-            Material[] walls = { Material("HouseLight"), Material("HouseMid"), Material("HouseDark") };
-            Material roof = Material("HouseRoof");
+            int last = -1;
 
             foreach (Vector2[] road in CityPlan.Roads)
             {
                 foreach ((Vector2 from, Vector2 to) in CityPlan.Segments(road))
                 {
                     Vector2 way = (to - from).normalized;
-                    var side = new Vector2(way.y, -way.x);
                     float length = Vector2.Distance(from, to);
                     foreach (float direction in new[] { -1f, 1f })
                     {
+                        Vector2 side = new Vector2(way.y, -way.x) * direction;
+                        int kind = NextKind(random, last);
                         for (float at = 0f; at < length;)
                         {
-                            float width = Range(random, 11f, 18f);
-                            float depth = Range(random, 10f, 14f);
-                            float height = Range(random, 5f, 13f);
-                            Material wall = walls[random.Next(walls.Length)];
+                            TownModels.House house = TownModels.Kinds[kind];
                             float edge = CityPlan.RoadHalfWidth + CityPlan.SidewalkWidth + 1f;
-                            Vector2 centre = from + way * (at + width * 0.5f) + side * (direction * (edge + depth * 0.5f));
-                            float radius = new Vector2(width, depth).magnitude * 0.5f;
-                            if (!IsFree(centre, radius, depth, taken))
+                            Vector2 centre = from + way * (at + house.Size.x * 0.5f) + side * (edge + house.Size.z * 0.5f);
+                            float radius = new Vector2(house.Size.x, house.Size.z).magnitude * 0.5f;
+                            if (!IsFree(centre, radius, house.Size.z, taken))
                             {
                                 at += 3f;
                                 continue;
                             }
 
-                            taken.Add((centre, width * 0.5f));
-                            AddHouse(houses, centre, way, new Vector3(width, height, depth), wall, roof);
-                            at += width + HouseGap;
+                            taken.Add((centre, house.Size.x * 0.5f));
+                            AddHouse(houses, centre, side, house, random.Next(2) == 0 ? "A" : "B");
+                            at += house.Size.x + HouseGap;
+                            last = kind;
+                            kind = NextKind(random, last);
                         }
                     }
                 }
             }
+
+            return taken;
+        }
+
+        /// <summary>Two neighbours never look the same.</summary>
+        private static int NextKind(System.Random random, int last)
+        {
+            int kind = random.Next(TownModels.Kinds.Length);
+            return kind == last ? (kind + 1) % TownModels.Kinds.Length : kind;
         }
 
         private static bool IsFree(Vector2 centre, float radius, float depth, List<(Vector2 centre, float radius)> taken)
@@ -203,19 +257,12 @@ namespace Etru.EditorTools
         }
 
         private static void AddHouse(
-            Transform parent, Vector2 centre, Vector2 way, Vector3 size, Material wall, Material roof)
+            Transform parent, Vector2 centre, Vector2 side, TownModels.House house, string colours)
         {
-            Transform house = SceneParts.Child("House", parent, ToWorld(centre)).transform;
-            // The width of the house runs along the road.
-            house.localRotation = Quaternion.LookRotation(new Vector3(-way.y, 0f, way.x));
-            SceneParts.Primitive(PrimitiveType.Cube, "Walls", house,
-                new Vector3(0f, size.y * 0.5f - 0.1f, 0f), size, wall);
-            SceneParts.Decoration(PrimitiveType.Cube, "Roof", house,
-                new Vector3(0f, size.y, 0f), new Vector3(size.x + 0.6f, 0.4f, size.z + 0.6f), roof);
+            GameObject model = TownModels.Place(TownModels.Houses, house.Name + colours, parent,
+                ToWorld(centre, GroundHeight), StreetBuilder.FacingRoad(side));
+            TownModels.Block(model, Vector3.up * (house.Size.y * 0.5f), house.Size);
         }
-
-        private static float Range(System.Random random, float min, float max) =>
-            Mathf.Lerp(min, max, (float)random.NextDouble());
 
         private static Material Material(string name) => SceneParts.Load<Material>($"Assets/Materials/{name}.mat");
     }

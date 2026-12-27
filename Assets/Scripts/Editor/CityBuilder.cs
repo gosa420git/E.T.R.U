@@ -15,13 +15,11 @@ namespace Etru.EditorTools
     {
         public const string ScenePath = "Assets/Scenes/City.unity";
 
-        private const float ViewDistance = 700f;
         private const float DrivingWest = 270f;
-        private static readonly Color Sky = new(0.66f, 0.8f, 0.9f);
 
         public static void Build()
         {
-            SceneParts.Sun();
+            CityLightBuilder.Build();
             Transform island = IslandBuilder.Build();
             BuildOffice(island);
             Interactable postDoor = BuildPostOffice(island);
@@ -42,7 +40,7 @@ namespace Etru.EditorTools
 
             Walker walker = FirstPersonBuilder.BuildWalker(
                 IslandBuilder.ToWorld(officeFront + new Vector2(1.5f, -0.6f)), 190f);
-            ShowOutdoors(walker.GetComponentInChildren<Camera>(), 0.1f);
+            CityLightBuilder.ShowOutdoors(walker.GetComponentInChildren<Camera>(), 0.1f);
 
             var missionObject = new GameObject("City Mission");
             FirstPersonPlay play = FirstPersonBuilder.BuildPlay(missionObject, systems, walker);
@@ -79,7 +77,7 @@ namespace Etru.EditorTools
             viewObject.tag = "MainCamera";
             var view = viewObject.GetComponent<Camera>();
             view.fieldOfView = 62f;
-            ShowOutdoors(view, 0.2f);
+            CityLightBuilder.ShowOutdoors(view, 0.2f);
             viewObject.SetActive(false);
 
             var chase = mission.AddComponent<ChaseCamera>();
@@ -99,39 +97,32 @@ namespace Etru.EditorTools
             return ride;
         }
 
-        private static void ShowOutdoors(Camera camera, float nearest)
-        {
-            camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = Sky;
-            camera.nearClipPlane = nearest;
-            camera.farClipPlane = ViewDistance;
-        }
-
         private static void BuildOffice(Transform island)
         {
-            Transform office = BuildHouse("Office", island, CityPlan.OfficeFront, new Vector3(20f, 8f, 14f), "HouseLight");
+            Transform office = BuildHouse("Office", island, CityPlan.OfficeFront, new Vector3(20f, 8f, 14f));
             SceneParts.Sign("SignOffice", office, new Vector3(0f, 4.2f, -0.05f), 0f, new Vector2(8f, 2f));
         }
 
         private static Interactable BuildPostOffice(Transform island)
         {
-            Transform post = BuildHouse("Post Office", island, CityPlan.PostFront, new Vector3(26f, 9f, 14f), "HouseMid");
+            Transform post = BuildHouse("Post Office", island, CityPlan.PostFront, new Vector3(26f, 9f, 14f));
             SceneParts.Sign("SignPost", post, new Vector3(0f, 4.6f, -0.05f), 0f, new Vector2(10f, 2.5f));
             return FirstPersonBuilder.MakeInteractable(
                 SceneParts.FindDeep(post, "Door").gameObject, "use.postDoor", isAvailable: false);
         }
 
-        /// <summary>A house with a door in the middle of its south side. Its origin is on the doorstep.</summary>
-        private static Transform BuildHouse(string name, Transform island, Vector2 front, Vector3 size, string material)
+        /// <summary>A building with a door in the middle of its south side. Its origin is on the doorstep.</summary>
+        /// <param name="size">Its walls, as in Tools/Models/etru_models/landmarks.py.</param>
+        private static Transform BuildHouse(string name, Transform island, Vector2 front, Vector3 size)
         {
             Transform house = SceneParts.Child(name, island, IslandBuilder.ToWorld(front)).transform;
-            SceneParts.Primitive(PrimitiveType.Cube, "Walls", house,
-                new Vector3(0f, size.y * 0.5f - 0.1f, size.z * 0.5f), size, LoadMaterial(material));
-            SceneParts.Decoration(PrimitiveType.Cube, "Roof", house,
-                new Vector3(0f, size.y, size.z * 0.5f), new Vector3(size.x + 0.8f, 0.5f, size.z + 0.8f),
-                LoadMaterial("HouseRoof"));
-            SceneParts.Primitive(PrimitiveType.Cube, "Door", house,
-                new Vector3(0f, 1.2f, 0f), new Vector3(1.8f, 2.4f, 0.12f), LoadMaterial("DoorBlue"));
+            GameObject model = TownModels.Place(
+                TownModels.Landmarks, name, house, Vector3.up * IslandBuilder.SidewalkHeight, Quaternion.identity);
+            TownModels.Block(model, new Vector3(0f, size.y * 0.5f, size.z * 0.5f), size);
+
+            // The door that is seen belongs to the model. This one only answers to the player.
+            GameObject door = SceneParts.Child("Door", house, new Vector3(0f, 1.2f, -0.03f), typeof(BoxCollider));
+            door.GetComponent<BoxCollider>().size = new Vector3(1.8f, 2.4f, 0.24f);
             return house;
         }
 

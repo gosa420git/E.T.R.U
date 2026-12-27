@@ -43,6 +43,9 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | `wc_posta.glb` | Toilet of the post office: tiled walls, window, lamp, sink, mirror, hand dryer, radiator, paper holder, brush, plunger, bin, shelf, pipes, wet floor sign | 27 December 2026 |
 | `sala_poste.glb` | Hall of the post office: counter with glass, letter shelves, parcels, queue posts, bench, mailbox, notice board, plant, clock, lamps, entrance | 27 December 2026 |
 | `kancelarija.glb` | Office: desk, chair, cabinet, coat rack with the work jacket, water cooler, plunger rack, city map, rug, window with blinds | 27 December 2026 |
+| `kuce.glb` | Six kinds of houses in two colours each: cottage, family house, shop, flats, town house, bakery | 27 December 2026 |
+| `zgrade.glb` | The office of E.T.R.U with the giant toilet on its roof and the post office, from outside | 27 December 2026 |
+| `ulica.glb` | Trees, bush, street lamp, bench, bin, hydrant, kiosk, toilet cabin, cloud | 27 December 2026 |
 | `telefon.glb` | Phone. The handset is a separate part | 27 December 2026 |
 | `vrata.glb` | Door leaf with handles. The origin is at the hinge | 27 December 2026 |
 
@@ -55,5 +58,6 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | `sign_post.png` | Post office sign | Claude Code (Python script), 27 December 2026 |
 | `sign_exit.png` | Exit sign | Claude Code (Python script), 27 December 2026 |
 | `poster_etru.png` | E.T.R.U poster in the office | Claude Code (Python script), 27 December 2026 |
+| `van_shadow.png` | Soft shadow under the van | Claude Code (Python script), 27 December 2026 |
 | `sign_office.png` | Sign on the E.T.R.U office in the city | Claude Code (Python script), 27 December 2026 |
 | `sign_soon.png` | Board in front of the locked bridges | Claude Code (Python script), 27 December 2026 |

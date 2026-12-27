@@ -28,7 +28,13 @@ namespace Etru.EditorTools
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = new Color(0.76f, 0.73f, 0.69f);
 
-            var volume = new GameObject("Room Look", typeof(Volume)).GetComponent<Volume>();
+            BuildLook("Room Look");
+        }
+
+        /// <summary>Glow and colours for the whole scene. Only cameras with UseLook show it.</summary>
+        public static void BuildLook(string name)
+        {
+            var volume = new GameObject(name, typeof(Volume)).GetComponent<Volume>();
             volume.isGlobal = true;
             volume.sharedProfile = SceneParts.Load<VolumeProfile>(LookPath);
         }

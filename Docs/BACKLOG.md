@@ -14,7 +14,6 @@ Ideas the author asked for that are not built yet.
 
 - Toilet paper wipes up misses after the cleaning, goes into the toilet and has to be flushed.
 - Voices, phone ringing and other sounds from ElevenLabs. The lines are already in `Assets/Data/Dialogues`.
-- Real interiors instead of grey boxes.
 
 ## City and driving, next step
 
@@ -22,4 +21,3 @@ Ideas the author asked for that are not built yet.
 - The drive to the raft with a timer and a leaking bladder.
 - Pub, house, raft, theatre and the boardwalk. Their lots are still empty (`CityPlan.FreeLots`).
 - Engine, brakes and crash sounds.
-- Real houses and streets instead of grey boxes.
