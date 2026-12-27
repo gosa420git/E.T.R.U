@@ -4,31 +4,42 @@ using UnityEngine;
 namespace Etru.Cleaning
 {
     /// <summary>
-    /// Dirt values (0-1) at points on a surface. The area is the number of points with visible dirt,
-    /// so progress always matches what the player sees, and nothing disappears without being washed.
+    /// Dirt values (0-1) at the points of a grid that lies on a surface. The area is the number of
+    /// points with dirt a player can see. Traces too faint or too small to see never stay behind,
+    /// and everything else disappears only where it was washed.
     /// </summary>
     public sealed class DirtGrid
     {
+        // The corner of a solid patch has three dirty neighbours. With fewer it is a loose crumb.
+        private const int MinDirtyNeighbours = 3;
+
         private readonly Vector3[] _points;
         private readonly float[] _dirt;
+        private readonly int _columns;
+        private readonly int _rows;
         private readonly float _visibleThreshold;
 
-        public DirtGrid(Vector3[] points, float[] dirt, float visibleThreshold)
+        /// <param name="columns">Length of one row. The points are stored row by row.</param>
+        public DirtGrid(Vector3[] points, float[] dirt, int columns, float visibleThreshold)
         {
             if (points.Length != dirt.Length)
             {
                 throw new ArgumentException("Every point needs exactly one dirt value.");
             }
 
-            _points = points;
-            _dirt = dirt;
-            _visibleThreshold = visibleThreshold;
-
-            foreach (float value in dirt)
+            if (columns < 1 || points.Length % columns != 0)
             {
-                InitialArea += IsVisible(value) ? 1 : 0;
+                throw new ArgumentException("The points have to fill whole rows.");
             }
 
+            _points = points;
+            _dirt = dirt;
+            _columns = columns;
+            _rows = points.Length / columns;
+            _visibleThreshold = visibleThreshold;
+
+            RemoveCrumbs();
+            InitialArea = CountVisible();
             RemainingArea = InitialArea;
         }
 
@@ -41,33 +52,89 @@ namespace Etru.Cleaning
         public bool Clean(Vector3 centre, float radius, float amount)
         {
             float sqrRadius = radius * radius;
-            int remaining = 0;
             bool changed = false;
+            bool uncovered = false;
 
             for (int i = 0; i < _dirt.Length; i++)
             {
-                float dirt = _dirt[i];
-                if (dirt <= 0f)
+                if (_dirt[i] <= 0f)
                 {
                     continue;
                 }
 
                 float sqrDistance = (_points[i] - centre).sqrMagnitude;
-                if (sqrDistance < sqrRadius)
+                if (sqrDistance >= sqrRadius)
                 {
-                    float falloff = 1f - sqrDistance / sqrRadius;
-                    dirt = Math.Max(0f, dirt - amount * falloff);
-                    _dirt[i] = dirt;
-                    changed = true;
+                    continue;
                 }
 
-                remaining += IsVisible(dirt) ? 1 : 0;
+                float dirt = _dirt[i] - amount * (1f - sqrDistance / sqrRadius);
+                bool isVisible = dirt > _visibleThreshold;
+                _dirt[i] = isVisible ? dirt : 0f;
+                changed = true;
+                uncovered |= !isVisible;
             }
 
-            RemainingArea = remaining;
+            if (uncovered)
+            {
+                RemoveCrumbs();
+                RemainingArea = CountVisible();
+            }
+
             return changed;
         }
 
-        private bool IsVisible(float dirt) => dirt > _visibleThreshold;
+        /// <summary>Removing one crumb can leave another one alone, so it repeats until nothing changes.</summary>
+        private void RemoveCrumbs()
+        {
+            bool removed;
+            do
+            {
+                removed = false;
+                for (int i = 0; i < _dirt.Length; i++)
+                {
+                    if (IsVisible(i) && CountDirtyNeighbours(i) < MinDirtyNeighbours)
+                    {
+                        _dirt[i] = 0f;
+                        removed = true;
+                    }
+                }
+            }
+            while (removed);
+        }
+
+        private int CountDirtyNeighbours(int index)
+        {
+            int row = index / _columns;
+            int column = index % _columns;
+            int count = 0;
+
+            for (int r = Math.Max(0, row - 1); r <= Math.Min(_rows - 1, row + 1); r++)
+            {
+                for (int c = Math.Max(0, column - 1); c <= Math.Min(_columns - 1, column + 1); c++)
+                {
+                    int neighbour = r * _columns + c;
+                    if (neighbour != index && IsVisible(neighbour))
+                    {
+                        count++;
+                    }
+                }
+            }
+
+            return count;
+        }
+
+        private int CountVisible()
+        {
+            int count = 0;
+            for (int i = 0; i < _dirt.Length; i++)
+            {
+                count += IsVisible(i) ? 1 : 0;
+            }
+
+            return count;
+        }
+
+        private bool IsVisible(int index) => _dirt[index] > _visibleThreshold;
     }
 }

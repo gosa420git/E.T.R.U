@@ -10,8 +10,8 @@ namespace Etru.Cleaning
     [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
     public sealed class Stain : MonoBehaviour
     {
-        // Where the DirtOverlay shader stops drawing: _Threshold minus _EdgeSoftness.
-        private const float VisibleThreshold = 0.25f;
+        // The same value as _Threshold of the DirtOverlay shader, where dirt is half see-through.
+        private const float VisibleThreshold = 0.3f;
         private const float SurfaceOffset = 0.002f;
         private const float ProjectionDistance = 1f;
 
@@ -77,7 +77,7 @@ namespace Etru.Cleaning
                 }
             }
 
-            _dirt = new DirtGrid(points, dirt, VisibleThreshold);
+            _dirt = new DirtGrid(points, dirt, columns, VisibleThreshold);
             _colors = new Color[count];
             _mesh = new Mesh { name = "Stain" };
             _mesh.MarkDynamic();
