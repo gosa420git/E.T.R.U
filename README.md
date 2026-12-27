@@ -16,7 +16,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 |---|---|
 | Hold left click | Start the stream: keep the cursor in the moving circle until it runs |
 | Release left click | The stream dies down slowly. |
-| Mouse without left click | Pull back to step closer to the toilet, push forward to step away |
+| Mouse without left click | Push forward to step closer to the toilet, pull back to step away |
 | Mouse | Aim |
 | Left + right click | Squeeze (hold it in) |
 | P | Pause |

@@ -148,7 +148,12 @@ namespace Etru.Cleaning
                     break;
                 default:
                     aim.Tick(new Vector2(mouseDelta.x, 0f), Flow.Kick);
-                    approach.Move(mouseDelta.y);
+                    // Pulling back while holding it in must not walk him away from the toilet.
+                    if (!Squeeze.IsSqueezing)
+                    {
+                        approach.Move(mouseDelta.y);
+                    }
+
                     break;
             }
         }
