@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba727ea595054ca5a7e2e1b47a70d657, type: 3}
   m_Name: RouteSettings
   m_EditorClassIdentifier: 
-  parkingRadius: 6
+  parkingRadius: 8
   bobHeight: 0.25
   bobFrequency: 0.7
   spinSpeed: 90
