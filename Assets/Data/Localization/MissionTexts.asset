@@ -41,8 +41,8 @@ MonoBehaviour:
     serbian: "javi se na telefon"
     english: "answer the phone"
   - key: objective.leave
-    serbian: "iza\u0111i kroz vrata i idi u po\u0161tu"
-    english: "leave through the door and go to the post office"
+    serbian: "iza\u0111i i idi u po\u0161tu"
+    english: "go to the post office"
   - key: objective.toilet
     serbian: "na\u0111i WC na kraju sale"
     english: "find the toilet at the end of the hall"

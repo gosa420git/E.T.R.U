@@ -4,8 +4,12 @@
         <ui:VisualElement name="walking" class="screen hidden" picking-mode="Ignore">
             <ui:VisualElement name="crosshair" class="crosshair" />
             <ui:Label name="objective" class="objective hidden" />
-            <ui:Label name="ring" class="ring" />
-            <ui:Label name="prompt" class="prompt hidden" />
+            <ui:VisualElement class="row row--ring" picking-mode="Ignore">
+                <ui:Label name="ring" class="ring" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row row--prompt" picking-mode="Ignore">
+                <ui:Label name="prompt" class="prompt hidden" />
+            </ui:VisualElement>
             <ui:VisualElement name="subtitle" class="subtitle hidden">
                 <ui:Label name="speaker" class="speaker" />
                 <ui:Label name="line" class="line" />

@@ -14,8 +14,12 @@
         </ui:VisualElement>
         <ui:Label name="squeeze-label" class="squeeze" />
         <ui:Label name="time-label" class="time" />
-        <ui:Label name="pressure-label" class="pressure hidden" />
-        <ui:Label name="prompt-label" class="prompt" />
+        <ui:VisualElement class="row row--pressure" picking-mode="Ignore">
+            <ui:Label name="pressure-label" class="pressure hidden" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row row--prompt" picking-mode="Ignore">
+            <ui:Label name="prompt-label" class="prompt" />
+        </ui:VisualElement>
         <ui:VisualElement name="start-hold" class="start-hold" picking-mode="Ignore">
             <ui:VisualElement name="start-circle" class="start-circle" />
             <ui:VisualElement name="start-cursor" class="start-cursor" />
@@ -23,7 +27,9 @@
                 <ui:VisualElement name="start-fill" class="start-fill" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Label name="hint-label" class="hint" />
+        <ui:VisualElement class="row row--hint" picking-mode="Ignore">
+            <ui:Label name="hint-label" class="hint" />
+        </ui:VisualElement>
         <ui:VisualElement name="overlay" class="overlay">
             <ui:Label name="overlay-title" class="overlay-title" />
             <ui:Label name="overlay-body" class="overlay-body" />

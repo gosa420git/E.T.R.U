@@ -32,20 +32,30 @@
     position: absolute;
     left: 40px;
     top: 36px;
-    max-width: 760px;
     padding: 14px 22px;
-    white-space: normal;
     font-size: 32px;
     -unity-font-style: bold;
     background-color: rgba(20, 24, 30, 0.7);
     border-radius: 14px;
 }
 
-.ring {
+/* Keeps a label in the middle of the screen however long its text gets. */
+.row {
     position: absolute;
-    left: 50%;
+    left: 0;
+    right: 0;
+    align-items: center;
+}
+
+.row--ring {
     top: 180px;
-    translate: -50% 0;
+}
+
+.row--prompt {
+    top: 58%;
+}
+
+.ring {
     font-size: 84px;
     -unity-font-style: bold;
     color: rgb(247, 209, 58);
@@ -53,10 +63,6 @@
 }
 
 .prompt {
-    position: absolute;
-    left: 50%;
-    top: 58%;
-    translate: -50% 0;
     padding: 10px 24px;
     font-size: 34px;
     -unity-font-style: bold;
