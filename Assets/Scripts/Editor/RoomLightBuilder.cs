@@ -26,7 +26,7 @@ namespace Etru.EditorTools
             sun.transform.rotation = Quaternion.LookRotation(SunDirection);
 
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.82f, 0.79f, 0.74f);
+            RenderSettings.ambientLight = new Color(0.76f, 0.73f, 0.69f);
 
             var volume = new GameObject("Room Look", typeof(Volume)).GetComponent<Volume>();
             volume.isGlobal = true;

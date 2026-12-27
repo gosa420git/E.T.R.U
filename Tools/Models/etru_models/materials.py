@@ -104,3 +104,43 @@ def porcelain():
 
 def wood():
     return material("WarmWood", "b0703a", 0.45)
+
+
+def planks(name, colours, boards=7, size=512, seed=5):
+    """Wooden floor boards. The texture covers one metre, and the boards run along its up direction."""
+    existing = bpy.data.materials.get(name)
+    if existing:
+        return existing
+    rng = np.random.default_rng(seed)
+    axis = (np.arange(size) + 0.5) / size
+    x, y = np.meshgrid(axis * boards, axis)
+    board = x.astype(int)
+    start = rng.uniform(0, 1, boards)[board]
+    along = (y + start) % 1
+    edge = np.minimum(np.minimum(x % 1, 1 - x % 1) / boards, np.minimum(along, 1 - along)) * size
+    inside = np.clip((edge - 1.2) / 1.5, 0, 1)[..., None]
+
+    palette = np.array([[int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)] for c in colours])
+    tone = palette[rng.integers(0, len(colours), boards)][board]
+    phase = rng.uniform(0, 6.28, boards)[board]
+    # Whole periods along the board, so that the texture repeats without a seam.
+    wave = np.sin((x % 1) * 22 + 2.2 * np.sin(_turns(y, 1) + phase) + 0.8 * np.sin(_turns(y, 3) + phase * 2))
+    grain = 1 + 0.045 * wave[..., None]
+    colour = tone * grain * (0.45 + 0.55 * inside)
+
+    result = material(name, "ffffff", 0.42)
+    nodes = result.node_tree.nodes
+    image = _image(nodes, name + "_colour", colour, "sRGB")
+    result.node_tree.links.new(image.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
+    return result
+
+
+def _turns(values, periods):
+    return values * 2 * np.pi * periods
+
+
+def clear_glass():
+    result = material("ClearGlass", "cfe8ea", 0.05)
+    result.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.2
+    result.surface_render_method = "BLENDED"
+    return result

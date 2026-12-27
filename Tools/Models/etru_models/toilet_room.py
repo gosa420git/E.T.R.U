@@ -3,13 +3,13 @@ import math
 
 import bpy
 
-from . import light
-from .kit import ball, box, group, join, lathe, panel, reset, rounded, to_blender, tube
-from .materials import brass, chrome, material, paint, plastic, porcelain, tiles, wood
+from . import light, room
+from .kit import ball, box, group, join, lathe, reset, rounded, tube
+from .materials import chrome, material, paint, plastic, porcelain, tiles, wood
+from .props import globe_lamp, pedal_bin, radiator
 
 # Inner faces of the walls. ToiletRoomBuilder has the matching colliders.
 LEFT, RIGHT, FRONT, BACK, TOP = -1.45, 1.45, -2.4, 0.5, 2.6
-TILE_TOP = 1.4
 DOOR_WIDTH, DOOR_HEIGHT = 0.95, 2.1
 # z from, z to, y from, y to. The sun shines in through it.
 WINDOW = (-1.45, -0.65, 1.5, 2.2)
@@ -58,121 +58,35 @@ def _floor_tiles():
     return tiles("FloorTiles", ["f0ece0", "93adb8"], 4, "b9b6ab", roughness=0.25, seed=3)
 
 
-def _trim():
-    return material("TrimTeal", "1f6f72", 0.18)
-
-
-def _plaster():
-    return paint("CreamPlaster", "f3e4c8")
-
-
-def _white():
-    return material("WhitePaint", "f5f0e4", 0.4)
-
-
 def _walls():
     width, depth = RIGHT - LEFT, BACK - FRONT
-    yield join("Floor", [
-        panel((LEFT, 0, FRONT), (width, 0, 0), (0, 0, depth), _floor_tiles(), cell=0.05)])
-    yield join("Ceiling", [
-        panel((LEFT, TOP, BACK), (width, 0, 0), (0, 0, -depth), _white(), cell=0.15)])
+    yield room.floor(LEFT, RIGHT, FRONT, BACK, _floor_tiles())
+    yield room.ceiling(LEFT, RIGHT, FRONT, BACK, TOP)
 
     door = ((width - DOOR_WIDTH) / 2, (width + DOOR_WIDTH) / 2, -1, DOOR_HEIGHT)
     window = (WINDOW[0] - FRONT, WINDOW[1] - FRONT, WINDOW[2], WINDOW[3])
-    # Name, lower left corner seen from inside, direction to the right, length, openings.
-    walls = [
-        ("Wall Back", (LEFT, 0, BACK), (1, 0, 0), width, []),
-        ("Wall Right", (RIGHT, 0, BACK), (0, 0, -1), depth, []),
-        ("Wall Left", (LEFT, 0, FRONT), (0, 0, 1), depth, [window]),
-        ("Wall Front", (RIGHT, 0, FRONT), (-1, 0, 0), width, [door]),
-    ]
-    for name, corner, right, length, holes in walls:
-        yield _wall(name, corner, right, length, holes)
-
-    yield _door_frame()
-    yield _window()
-
-
-def _wall(name, corner, right, length, holes):
-    across = tuple(length * r for r in right)
-    inward = (-right[2], 0, right[0])
-    lower = [(a, b, low, min(high, TILE_TOP)) for a, b, low, high in holes if low < TILE_TOP]
-    upper = [(a, b, low - TILE_TOP, high - TILE_TOP) for a, b, low, high in holes if high > TILE_TOP]
-    parts = [
-        panel(corner, across, (0, TILE_TOP, 0), _wall_tiles(), cell=0.08, holes=lower),
-        panel((corner[0], TILE_TOP, corner[2]), across, (0, TOP - TILE_TOP, 0), _plaster(), cell=0.1, holes=upper),
-    ]
-    for start, end in _between_doors(length, holes):
-        middle, run = (start + end) / 2, end - start
-        for height, thick, tall in ((0.05, 0.03, 0.1), (TILE_TOP, 0.036, 0.055)):
-            # In short pieces, so that the baked light can change along them.
-            pieces = max(1, round(run / 0.25))
-            for k in range(pieces):
-                at = start + run * (k + 0.5) / pieces
-                centre = [corner[i] + right[i] * at - inward[i] * thick / 2 for i in range(3)]
-                size = [abs(right[i]) * run / pieces + abs(inward[i]) * thick for i in range(3)]
-                parts.append(box((centre[0], height, centre[2]), (size[0], tall, size[2]), _trim(), 0.01, 2))
-    return join(name, parts)
-
-
-def _between_doors(length, holes):
-    start = 0
-    for left, right, low, _ in holes:
-        if low <= 0:
-            yield start, left
-            start = right
-    yield start, length
-
-
-def _door_frame():
-    half, face = DOOR_WIDTH / 2, FRONT - 0.045
-    return join("Door Frame", [
-        *(box((side * (half + 0.045), DOOR_HEIGHT / 2, face), (0.11, DOOR_HEIGHT, 0.15), _white(), 0.015)
-          for side in (-1, 1)),
-        box((0, DOOR_HEIGHT + 0.05, face), (DOOR_WIDTH + 0.2, 0.1, 0.15), _white(), 0.015),
-    ])
-
-
-def _window():
-    z0, z1, y0, y1 = WINDOW
-    middle, high = (z0 + z1) / 2, (y0 + y1) / 2
-    width, height = z1 - z0, y1 - y0
-    frame, glass = _white(), material("BrightGlass", "fff4d8", 0.4, glow="ffe9b8", glow_strength=1.6)
-    x = LEFT - 0.05
-    return join("Window", [
-        box((x - 0.045, high, middle), (0.01, height, width), glass, 0),
-        *(box((x + 0.01, high, z), (0.13, height + 0.12, 0.07), frame, 0.015) for z in (z0, z1)),
-        *(box((x + 0.01, y, middle), (0.13, 0.07, width + 0.12), frame, 0.015) for y in (y0, y1)),
-        box((x - 0.02, high, middle), (0.05, height, 0.035), frame, 0.01),
-        box((x - 0.02, high + 0.08, middle), (0.05, 0.035, width), frame, 0.01),
-        box((x + 0.075, y0 - 0.045, middle), (0.18, 0.035, width + 0.22), frame, 0.014),
-    ])
+    yield room.wall("Wall Back", (LEFT, 0, BACK), (1, 0, 0), width, TOP, _wall_tiles())
+    yield room.wall("Wall Right", (RIGHT, 0, BACK), (0, 0, -1), depth, TOP, _wall_tiles())
+    yield room.wall("Wall Left", (LEFT, 0, FRONT), (0, 0, 1), depth, TOP, _wall_tiles(), [window])
+    yield room.wall("Wall Front", (RIGHT, 0, FRONT), (-1, 0, 0), width, TOP, _wall_tiles(), [door])
+    yield room.door_frame(FRONT - 0.045, DOOR_WIDTH, DOOR_HEIGHT)
+    yield room.left_window(LEFT, WINDOW)
 
 
 def _furniture():
-    yield _lamp()
+    yield globe_lamp(*LAMP)
     yield _sink()
     yield _mirror()
     yield _dryer()
-    yield _radiator()
+    yield radiator(LEFT, -1.05)
     yield _paper()
     yield _brush()
     yield _plunger()
-    yield _bin()
+    yield pedal_bin(1.1, -0.95)
     yield _shelf()
     yield _pipes()
     yield _wet_floor_sign()
     yield _drain()
-
-
-def _lamp():
-    x, y, z = LAMP
-    glow = material("LampGlow", "fff1d0", 0.4, glow="ffdf9e", glow_strength=3.0)
-    return join("Lamp", [
-        lathe((x, y + 0.12, z), [(0, 0.06), (0.13, 0.06), (0.14, 0.045), (0.13, 0.0), (0.09, -0.02), (0, -0.02)],
-              brass()),
-        ball((x, y, z), (0.17, 0.12, 0.17), glow),
-    ])
 
 
 def _sink():
@@ -211,22 +125,10 @@ def _mirror():
 def _dryer():
     x, y, z = RIGHT, 1.2, -2.12
     return join("Hand Dryer", [
-        box((x - 0.09, y, z), (0.18, 0.28, 0.27), _white(), 0.05, 5),
+        box((x - 0.09, y, z), (0.18, 0.28, 0.27), room.white(), 0.05, 5),
         lathe((x - 0.11, y - 0.19, z), rounded(0.042, 0.07, 0.012), chrome()),
         lathe((x - 0.176, y + 0.03, z), rounded(0.035, 0.022, 0.009), plastic("ButtonOrange", "f07b22"), roll=90),
     ])
-
-
-def _radiator():
-    x, z, ribs = LEFT + 0.1, -1.05, 9
-    cream = material("Radiator", "f1e7d0", 0.35)
-    pitch = 0.085
-    parts = [box((x, 0.42, z + (i - (ribs - 1) / 2) * pitch), (0.1, 0.56, 0.068), cream, 0.03, 4) for i in range(ribs)]
-    end = ribs * pitch / 2
-    parts += [tube([(x, y, z - end), (x, y, z + end)], 0.02, cream) for y in (0.2, 0.64)]
-    parts.append(tube([(x, 0.2, z + end - 0.02), (x, 0.2, z + end + 0.07), (x, 0.0, z + end + 0.07)], 0.014, chrome()))
-    parts.append(lathe((x, 0.64, z + end), rounded(0.028, 0.05, 0.01), plastic("ButtonOrange", "f07b22"), tilt=-90))
-    return join("Radiator", parts)
 
 
 def _paper():
@@ -266,19 +168,6 @@ def _plunger():
     ])
 
 
-def _bin():
-    x, z = 1.1, -0.95
-    steel = material("BinSteel", "cfd6da", 0.32, 0.7)
-    dark = plastic("DarkPlastic", "2c3338")
-    return join("Bin", [
-        lathe((x, 0, z), rounded(0.142, 0.03, 0.01), dark),
-        lathe((x, 0.028, z), rounded(0.138, 0.33, 0.012), steel, 36),
-        lathe((x, 0.355, z), [(0, 0), (0.144, 0), (0.146, 0.012), (0.138, 0.034), (0.1, 0.058), (0.05, 0.068),
-                              (0, 0.07)], dark, 36),
-        box((x - 0.165, 0.025, z), (0.09, 0.014, 0.07), dark, 0.006),
-    ])
-
-
 def _shelf():
     y, z = 1.42, BACK - 0.09
     leaf, pot = material("CactusGreen", "4f9a4b", 0.6), material("Terracotta", "cf6a3c", 0.7)
@@ -295,8 +184,8 @@ def _shelf():
     # Air freshener.
     parts += [
         lathe((0.08, y + 0.016, z), rounded(0.034, 0.15, 0.01), plastic("CanGreen", "7cc242")),
-        lathe((0.08, y + 0.06, z), rounded(0.0348, 0.055, 0.002), _white()),
-        lathe((0.08, y + 0.164, z), [(0, 0), (0.03, 0), (0.03, 0.025), (0.014, 0.05), (0, 0.052)], _white()),
+        lathe((0.08, y + 0.06, z), rounded(0.0348, 0.055, 0.002), room.white()),
+        lathe((0.08, y + 0.164, z), [(0, 0), (0.03, 0), (0.03, 0.025), (0.014, 0.05), (0, 0.052)], room.white()),
     ]
     # Cactus.
     parts += [

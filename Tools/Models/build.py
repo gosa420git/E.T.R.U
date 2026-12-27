@@ -1,7 +1,9 @@
 """Builds the room models. Run it from any folder:
 
     pip install bpy==5.3.1
-    python Tools/Models/build.py [toilet_room] [door]
+    python Tools/Models/build.py [toilet_room] [post_hall] [office] [door] [phone]
+
+Add --draft for a fast, grainy bake while working on a shape.
 """
 import importlib
 import pathlib
@@ -9,11 +11,21 @@ import sys
 
 import bpy
 
-MODELS = {"toilet_room": "wc_posta.glb", "door": "vrata.glb"}
+from etru_models import light
+
+MODELS = {
+    "toilet_room": "wc_posta.glb",
+    "post_hall": "sala_poste.glb",
+    "office": "kancelarija.glb",
+    "door": "vrata.glb",
+    "phone": "telefon.glb",
+}
 FOLDER = pathlib.Path(__file__).resolve().parents[2] / "Assets/Art/Models"
 
 
-def main(names):
+def main(arguments):
+    names = [a for a in arguments if a != "--draft"]
+    light.draft = "--draft" in arguments
     for name in names or MODELS:
         importlib.import_module(f"etru_models.{name}").build(FOLDER)
         bpy.ops.export_scene.gltf(

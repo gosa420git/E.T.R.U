@@ -5,7 +5,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 
 **Play it in the browser:** https://goskez-games.itch.io/etru (press L for English)
 
-**Status:** the first mission, the post office, is playable from the phone call to the inspector's report. Rooms are grey boxes and there is no sound yet.
+**Status:** the first mission, the post office, is playable from the phone call to the inspector's report. The office and the post office are furnished, the clerk is a placeholder and there is no sound yet.
 
 ## Run it
 

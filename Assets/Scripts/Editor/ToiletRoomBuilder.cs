@@ -1,26 +1,20 @@
 using Etru.Cleaning;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace Etru.EditorTools
 {
     /// <summary>
     /// The tiled room around a toilet at the origin. Everything in it costs points when it gets wet.
-    /// What the player sees is one model; plain boxes behind it stop him and cast the shadows of the walls.
+    /// Its look comes from one model.
     /// </summary>
     internal static class ToiletRoomBuilder
     {
         public const float Size = 3f;
-        private const string ModelPath = "Assets/Art/Models/wc_posta.glb";
-        private const float WallHeight = 2.6f;
-        private const float WallThickness = 0.1f;
         // The room is centred a little in front of the toilet, so its tank is near the back wall.
         private const float CentreZ = -0.95f;
 
         // The same numbers as in Tools/Models/etru_models/toilet_room.py.
-        private static readonly Vector2 WindowZ = new(-1.45f, -0.65f);
-        private static readonly Vector2 WindowY = new(1.5f, 2.2f);
+        private static readonly RoomModelBuilder.Window Window = new(-1.45f, -0.65f, 1.5f, 2.2f);
 
         /// <summary>Middle of the front wall, where the door is.</summary>
         public const float FrontZ = CentreZ - Size * 0.5f;
@@ -32,8 +26,8 @@ namespace Etru.EditorTools
             BuildCollision(room, doorWidth, doorHeight);
             BuildModel(room);
             RoomLightBuilder.Lamp(room, new Vector3(0f, 2.1f, CentreZ), 3.4f, 1.2f);
-            RoomLightBuilder.Reflections(room, new Vector3(0f, WallHeight * 0.5f, CentreZ),
-                new Vector3(Size, WallHeight, Size));
+            RoomLightBuilder.Reflections(room, new Vector3(0f, RoomModelBuilder.WallHeight * 0.5f, CentreZ),
+                new Vector3(Size, RoomModelBuilder.WallHeight, Size));
         }
 
         public static void AddTiles(GameObject part) =>
@@ -51,60 +45,32 @@ namespace Etru.EditorTools
 
         private static void BuildModel(Transform room)
         {
-            var model = (GameObject)PrefabUtility.InstantiatePrefab(SceneParts.Load<GameObject>(ModelPath), room);
-            model.name = "Model";
-            MakeSprayable(SceneParts.FindDeep(model.transform, "Props"));
+            Transform model = RoomModelBuilder.PlaceRoom("wc_posta", room);
+            MakeSprayable(SceneParts.FindDeep(model, "Props"));
             // These two stand out of the flat walls. The boxes below cover the rest of the shell.
-            MakeSprayable(SceneParts.FindDeep(model.transform, "Window"));
-            MakeSprayable(SceneParts.FindDeep(model.transform, "Door Frame"));
-
-            // The boxes cast the shadows of the walls, and the bright window must not stop the sun.
-            foreach (MeshRenderer part in SceneParts.FindDeep(model.transform, "Shell")
-                .GetComponentsInChildren<MeshRenderer>())
-            {
-                part.shadowCastingMode = ShadowCastingMode.Off;
-            }
+            MakeSprayable(SceneParts.FindDeep(model, "Window"));
+            MakeSprayable(SceneParts.FindDeep(model, "Door Frame"));
         }
 
         private static void BuildCollision(Transform room, float doorWidth, float doorHeight)
         {
-            // Never seen from the front, because only its shadow is drawn.
-            var material = SceneParts.Load<Material>("Assets/Materials/GreyWall.mat");
+            Material material = RoomModelBuilder.WallMaterial;
+            var centre = new Vector3(0f, 0f, CentreZ);
+            var size = new Vector2(Size, Size);
             const float half = Size * 0.5f;
 
-            AddWall(SceneParts.Floor("Floor", room, new Vector3(0f, 0f, CentreZ), new Vector2(Size, Size), material));
-            AddWall(SceneParts.WallX("Wall Back", room, new Vector3(0f, 0f, CentreZ + half), Size, material));
-            AddWall(SceneParts.WallZ("Wall Right", room, new Vector3(half, 0f, CentreZ), Size, material));
-            AddWall(SceneParts.Primitive(PrimitiveType.Cube, "Ceiling", room,
-                new Vector3(0f, WallHeight + WallThickness * 0.5f, CentreZ),
-                new Vector3(Size + WallThickness, WallThickness, Size + WallThickness), material));
+            AddWall(SceneParts.Floor("Floor", room, centre, size, material));
+            AddWall(SceneParts.WallX("Wall Back", room, centre + Vector3.forward * half, Size, material));
+            AddWall(SceneParts.WallZ("Wall Right", room, centre + Vector3.right * half, Size, material));
+            AddTiles(RoomModelBuilder.Ceiling(room, centre, size));
+            RoomModelBuilder.WindowWall(room, -half, FrontZ, CentreZ + half, AddTiles, Window);
             foreach (GameObject part in SceneParts.WallWithDoor(
                 "Wall Front", room, new Vector3(0f, 0f, FrontZ), Size, doorWidth, doorHeight, material))
             {
                 AddWall(part);
             }
-
-            BuildWindowWall(room, -half, material);
         }
 
-        private static void BuildWindowWall(Transform room, float x, Material material)
-        {
-            void Part(string name, float fromZ, float toZ, float fromY, float toY) =>
-                AddWall(SceneParts.Primitive(PrimitiveType.Cube, name, room,
-                    new Vector3(x, (fromY + toY) * 0.5f, (fromZ + toZ) * 0.5f),
-                    new Vector3(WallThickness, toY - fromY, toZ - fromZ), material));
-
-            const float backZ = CentreZ + Size * 0.5f;
-            Part("Wall Left Front", FrontZ, WindowZ.x, 0f, WallHeight);
-            Part("Wall Left Back", WindowZ.y, backZ, 0f, WallHeight);
-            Part("Wall Left Below", WindowZ.x, WindowZ.y, 0f, WindowY.x);
-            Part("Wall Left Above", WindowZ.x, WindowZ.y, WindowY.y, WallHeight);
-        }
-
-        private static void AddWall(GameObject part)
-        {
-            AddTiles(part);
-            part.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.ShadowsOnly;
-        }
+        private static void AddWall(GameObject part) => AddTiles(RoomModelBuilder.Hide(part));
     }
 }

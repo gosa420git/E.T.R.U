@@ -2,12 +2,11 @@ using Etru.Mission;
 using Etru.Mission.Report;
 using Etru.UI;
 using Etru.Walking;
-using UnityEditor;
 using UnityEngine;
 
 namespace Etru.EditorTools
 {
-    /// <summary>The post office: a grey-box hall with counters, and the toilet behind the door at its end.</summary>
+    /// <summary>The post office: a hall with a counter, and the toilet behind the door at its end.</summary>
     internal static class PostOfficeBuilder
     {
         public const string ScenePath = "Assets/Scenes/PostOffice.unity";
@@ -23,7 +22,7 @@ namespace Etru.EditorTools
             RoomLightBuilder.Build();
             ToiletRoomBuilder.Build(DoorWidth, DoorHeight);
             Transform hall = BuildHall();
-            Interactable clerk = BuildCounter(hall);
+            Interactable clerk = BuildClerk(hall);
             SwingDoor door = BuildToiletDoor(hall);
 
             SceneSystems systems = SceneSystems.Build(MissionScenes.MissionTexts, MissionScenes.CleaningTexts);
@@ -62,72 +61,74 @@ namespace Etru.EditorTools
 
         private static Transform BuildHall()
         {
-            var walls = SceneParts.Load<Material>("Assets/Materials/GreyWall.mat");
-            var ceiling = SceneParts.Load<Material>("Assets/Materials/Ceiling.mat");
             Transform hall = new GameObject("Hall").transform;
-            var centre = new Vector3(0f, 0f, HallCentreZ);
-            const float half = HallWidth * 0.5f;
+            RoomModelBuilder.PlaceRoom("sala_poste", hall);
+            BuildCollision(hall);
 
-            SceneParts.Floor("Floor", hall, centre, new Vector2(HallWidth, HallDepth),
-                SceneParts.Load<Material>("Assets/Materials/HallFloor.mat"));
-            SceneParts.Ceiling(hall, centre, new Vector2(HallWidth, HallDepth), ceiling);
-            SceneParts.WallX("Wall Entrance", hall, centre + Vector3.back * (HallDepth * 0.5f), HallWidth, walls);
-            SceneParts.WallZ("Wall Left", hall, centre + Vector3.left * half, HallDepth, walls);
-            SceneParts.WallZ("Wall Right", hall, centre + Vector3.right * half, HallDepth, walls);
+            RoomLightBuilder.Lamp(hall, new Vector3(-0.6f, 1.9f, HallCentreZ - 1.6f), 5.5f, 1.6f);
+            RoomLightBuilder.Lamp(hall, new Vector3(-0.6f, 1.9f, HallCentreZ + 1.6f), 5.5f, 1.6f);
+            RoomLightBuilder.Reflections(hall, new Vector3(0f, RoomModelBuilder.WallHeight * 0.5f, HallCentreZ),
+                new Vector3(HallWidth, RoomModelBuilder.WallHeight, HallDepth));
+
+            SceneParts.Sign("SignToilet", hall,
+                new Vector3(0f, DoorHeight + 0.32f, ToiletRoomBuilder.FrontZ - 0.06f), 0f, new Vector2(0.7f, 0.35f));
+            SceneParts.Sign("SignPost", hall,
+                new Vector3(HallWidth * 0.5f - 0.06f, 2.12f, HallCentreZ), 90f, new Vector2(2.4f, 0.6f));
+            return hall;
+        }
+
+        /// <summary>The same places as in Tools/Models/etru_models/post_hall.py.</summary>
+        private static void BuildCollision(Transform hall)
+        {
+            Material material = RoomModelBuilder.WallMaterial;
+            var centre = new Vector3(0f, 0f, HallCentreZ);
+            var size = new Vector2(HallWidth, HallDepth);
+            const float halfWidth = HallWidth * 0.5f;
+            const float halfDepth = HallDepth * 0.5f;
+
+            RoomModelBuilder.Hide(SceneParts.Floor("Floor", hall, centre, size, material));
+            RoomModelBuilder.Hide(SceneParts.WallX(
+                "Wall Entrance", hall, centre + Vector3.back * halfDepth, HallWidth, material));
+            RoomModelBuilder.Hide(SceneParts.WallZ(
+                "Wall Right", hall, centre + Vector3.right * halfWidth, HallDepth, material));
+            RoomModelBuilder.Ceiling(hall, centre, size);
+            RoomModelBuilder.WindowWall(hall, -halfWidth, HallCentreZ - halfDepth, ToiletRoomBuilder.FrontZ, _ => { },
+                new RoomModelBuilder.Window(-9f, -7.7f, 1f, 2.2f), new RoomModelBuilder.Window(-5.2f, -3.9f, 1f, 2.2f));
 
             // The wall of the toilet room is narrower than the hall, so the rest is filled up on both sides.
             const float side = (HallWidth - ToiletRoomBuilder.Size) * 0.5f;
             const float sideX = (ToiletRoomBuilder.Size + side) * 0.5f;
-            SceneParts.WallX("Wall End Left", hall, new Vector3(-sideX, 0f, ToiletRoomBuilder.FrontZ), side, walls);
-            SceneParts.WallX("Wall End Right", hall, new Vector3(sideX, 0f, ToiletRoomBuilder.FrontZ), side, walls);
-
-            // The toilet room brings its own inner side of this wall.
-            foreach (GameObject part in SceneParts.WallWithDoor("Wall End Middle", hall,
-                new Vector3(0f, 0f, ToiletRoomBuilder.FrontZ - 0.005f), ToiletRoomBuilder.Size, DoorWidth, DoorHeight,
-                walls))
+            foreach (float x in new[] { -sideX, sideX })
             {
-                Object.DestroyImmediate(part.GetComponent<Collider>());
+                RoomModelBuilder.Hide(SceneParts.WallX(
+                    "Wall End", hall, new Vector3(x, 0f, ToiletRoomBuilder.FrontZ), side, material));
             }
 
-            SceneParts.Sign("SignToilet", hall,
-                new Vector3(0f, DoorHeight + 0.24f, ToiletRoomBuilder.FrontZ - 0.06f), 0f, new Vector2(0.7f, 0.35f));
-            SceneParts.Sign("SignPost", hall,
-                new Vector3(half - 0.06f, 2.1f, HallCentreZ), 90f, new Vector2(2.4f, 0.6f));
-
-            BuildQueue(hall);
-            return hall;
-        }
-
-        /// <summary>Posts that keep people in line. Nobody is in line today.</summary>
-        private static void BuildQueue(Transform hall)
-        {
-            var metal = SceneParts.Load<Material>("Assets/Materials/DarkMetal.mat");
-            var red = SceneParts.Load<Material>("Assets/Materials/PhoneRed.mat");
-            for (int i = 0; i < 3; i++)
+            Transform blockers = SceneParts.Child("Blockers", hall, Vector3.zero).transform;
+            for (int i = -1; i <= 1; i++)
             {
-                float z = HallCentreZ - 1.5f + i * 1.5f;
-                SceneParts.Primitive(PrimitiveType.Cylinder, "Post", hall,
-                    new Vector3(0.95f, 0.45f, z), new Vector3(0.08f, 0.45f, 0.08f), metal);
-                if (i > 0)
-                {
-                    SceneParts.Primitive(PrimitiveType.Cube, "Rope", hall,
-                        new Vector3(0.95f, 0.82f, z - 0.75f), new Vector3(0.03f, 0.05f, 1.42f), red);
-                }
+                RoomModelBuilder.Blocker("Queue Post", blockers,
+                    new Vector3(0.95f, 0.45f, HallCentreZ + i * 1.5f), new Vector3(0.2f, 0.9f, 0.2f));
             }
 
-            SceneParts.Primitive(PrimitiveType.Cube, "Bench", hall,
-                new Vector3(-3f, 0.24f, HallCentreZ), new Vector3(0.5f, 0.48f, 2.4f),
-                SceneParts.Load<Material>("Assets/Materials/Wood.mat"));
+            RoomModelBuilder.Blocker("Rope", blockers,
+                new Vector3(0.95f, 0.7f, HallCentreZ), new Vector3(0.05f, 0.3f, 3f));
+            RoomModelBuilder.Blocker("Bench", blockers,
+                new Vector3(-3f, 0.24f, HallCentreZ), new Vector3(0.5f, 0.48f, 2.4f));
+            RoomModelBuilder.Blocker("Mailbox", blockers,
+                new Vector3(-2.35f, 0.6f, -10.16f), new Vector3(0.5f, 1.2f, 0.45f));
+            RoomModelBuilder.Blocker("Plant", blockers,
+                new Vector3(-3.05f, 0.5f, -2.95f), new Vector3(0.45f, 1f, 0.45f));
+            RoomModelBuilder.Blocker("Bin", blockers,
+                new Vector3(1.35f, 0.2f, -2.85f), new Vector3(0.32f, 0.4f, 0.32f));
+            RoomModelBuilder.Blocker("Counter", blockers,
+                new Vector3(2.1f, 0.55f, HallCentreZ), new Vector3(0.56f, 1.1f, 4f));
         }
 
-        /// <summary>The counter with a placeholder for the clerk.</summary>
-        private static Interactable BuildCounter(Transform hall)
+        /// <summary>The placeholder for the clerk. She stands behind the gap in the glass.</summary>
+        private static Interactable BuildClerk(Transform hall)
         {
-            SceneParts.Primitive(PrimitiveType.Cube, "Counter", hall,
-                new Vector3(2.1f, 0.55f, HallCentreZ), new Vector3(0.5f, 1.1f, 4f),
-                SceneParts.Load<Material>("Assets/Materials/Wood.mat"));
-
-            GameObject clerk = SceneParts.Child("Clerk", hall, new Vector3(2.8f, 0f, HallCentreZ - 0.4f));
+            GameObject clerk = SceneParts.Child("Clerk", hall, new Vector3(2.75f, 0f, HallCentreZ - 0.4f));
             SceneParts.Primitive(PrimitiveType.Capsule, "Body", clerk.transform,
                 new Vector3(0f, 0.8f, 0f), new Vector3(0.45f, 0.75f, 0.45f),
                 SceneParts.Load<Material>("Assets/Materials/DoorBlue.mat"));
@@ -142,8 +143,7 @@ namespace Etru.EditorTools
             GameObject hinge = SceneParts.Child("Toilet Door", hall,
                 new Vector3(-DoorWidth * 0.5f, 0f, ToiletRoomBuilder.FrontZ), typeof(SwingDoor));
             // The model has its origin at the hinge. From the inside it is a part of the wall.
-            PrefabUtility.InstantiatePrefab(
-                SceneParts.Load<GameObject>("Assets/Art/Models/vrata.glb"), hinge.transform);
+            RoomModelBuilder.Place("vrata", hinge.transform);
             ToiletRoomBuilder.MakeSprayable(hinge.transform);
 
             var door = hinge.GetComponent<SwingDoor>();

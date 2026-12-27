@@ -41,6 +41,9 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | File | What it is | Made on |
 |---|---|---|
 | `wc_posta.glb` | Toilet of the post office: tiled walls, window, lamp, sink, mirror, hand dryer, radiator, paper holder, brush, plunger, bin, shelf, pipes, wet floor sign | 27 December 2026 |
+| `sala_poste.glb` | Hall of the post office: counter with glass, letter shelves, parcels, queue posts, bench, mailbox, notice board, plant, clock, lamps, entrance | 27 December 2026 |
+| `kancelarija.glb` | Office: desk, chair, cabinet, coat rack with the work jacket, water cooler, plunger rack, city map, rug, window with blinds | 27 December 2026 |
+| `telefon.glb` | Phone. The handset is a separate part | 27 December 2026 |
 | `vrata.glb` | Door leaf with handles. The origin is at the hinge | 27 December 2026 |
 
 ## Textures (`Assets/Art/Textures/`)

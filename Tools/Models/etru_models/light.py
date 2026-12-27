@@ -5,6 +5,7 @@ import numpy as np
 from .kit import to_blender
 
 LAYER = "Light"
+draft = False
 
 
 def lamp(position, power, radius=0.15, colour=(1.0, 0.86, 0.68)):
@@ -26,14 +27,14 @@ def sky(colour, strength):
     bpy.context.scene.world = world
 
 
-def bake(models, samples=256, darkest=0.15, bright=95, contrast=1.1, corner_reach=0.35):
+def bake(models, samples=256, darkest=0.2, bright=70, contrast=1.1, corner_reach=0.35, tint_share=0.35):
     """Writes the light that falls on each vertex, together with the shadow of corners and contacts.
 
     It is scaled so that the `bright` percentile becomes 1, because the lights of the game add the rest.
     """
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = samples
+    scene.cycles.samples = 16 if draft else samples
     scene.cycles.use_denoising = False
     scene.cycles.max_bounces = 4
     scene.render.bake.target = "VERTEX_COLORS"
@@ -58,9 +59,12 @@ def bake(models, samples=256, darkest=0.15, bright=95, contrast=1.1, corner_reac
     brightness = np.concatenate([light.mean(1) for light in lights])
     scale = 1 / np.percentile(brightness[brightness > 0.01], bright)
     for model, light, corner in zip(models, lights, corners):
-        shade = np.clip(light * scale, 0, 1) ** contrast * corner
+        level = light.mean(1, keepdims=True)
+        # Only a hint of the lamp colour, so that tiles keep their own colour in bright and dark places.
+        tint = 1 + (light / np.maximum(level, 1e-4) - 1) * tint_share
+        shade = np.clip(level * scale, 0, 1) ** contrast * corner * tint
         value = np.ones((len(shade), 4), np.float32)
-        value[:, :3] = darkest + (1 - darkest) * shade
+        value[:, :3] = np.clip(darkest + (1 - darkest) * shade, 0, 1)
         model.data.color_attributes[LAYER].data.foreach_set("color", value.ravel())
 
 
