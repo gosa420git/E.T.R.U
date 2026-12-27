@@ -19,9 +19,9 @@ namespace Etru.Cleaning
         private float _pendingMl;
         private int _nextToReuse;
 
-        public void Add(Vector3 point, Vector3 normal, float ml)
+        public void Add(StreamHit hit)
         {
-            _pendingMl += ml;
+            _pendingMl += hit.Ml;
             if (_pendingMl < settings.MlPerDrip)
             {
                 return;
@@ -29,12 +29,22 @@ namespace Etru.Cleaning
 
             _pendingMl = 0f;
             float length = Random.Range(settings.Length.x, settings.Length.y);
-            TakeDrip().Begin(point, normal, DirectionFrom(point), length, settings.Width);
+            TakeDrip().Begin(
+                hit.Surface.transform, hit.Point, hit.Normal, DirectionFrom(hit.Point), length, settings.Width);
         }
 
         /// <summary>Lets liquid run over an edge: down the side below it, or straight to the floor.</summary>
-        public void Spill(SplatEdge edge) =>
-            TakeDrip().Begin(edge.Point, edge.Normal, edge.Outward, settings.Length.y, settings.Width);
+        public void Spill(Transform source, SplatEdge edge) =>
+            TakeDrip().Begin(source, edge.Point, edge.Normal, edge.Outward, settings.Length.y, settings.Width);
+
+        /// <summary>A part that moves shakes off its drips. They reach other parts, so they cannot move along.</summary>
+        public void RemoveFrom(Transform source)
+        {
+            foreach (Drip drip in _drips)
+            {
+                drip.RemoveFrom(source);
+            }
+        }
 
         /// <summary>Across the rim, either into the bowl or over its outer edge.</summary>
         private Vector3 DirectionFrom(Vector3 point)
@@ -52,7 +62,7 @@ namespace Etru.Cleaning
                 if (drip.IsMoving && drip.Tick(settings.Speed, Time.deltaTime, out RaycastHit landing)
                     && LeavesMark(landing))
                 {
-                    splats.Paint(landing.point, landing.normal, 0f, out _);
+                    splats.Paint(landing.collider, landing.point, landing.normal, 0f, out _);
                 }
             }
         }

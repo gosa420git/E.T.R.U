@@ -5,6 +5,7 @@ namespace Etru.Cleaning
     {
         public float TilesMl { get; private set; }
         public float RimMl { get; private set; }
+        public float CoverMl { get; private set; }
 
         public void Add(SurfaceKind kind, float ml)
         {
@@ -15,6 +16,9 @@ namespace Etru.Cleaning
                     break;
                 case SurfaceKind.Rim:
                     RimMl += ml;
+                    break;
+                case SurfaceKind.Cover:
+                    CoverMl += ml;
                     break;
             }
         }

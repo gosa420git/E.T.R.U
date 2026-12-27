@@ -13,14 +13,10 @@ namespace Etru.Cleaning
         [SerializeField, Min(0.001f)] private float maxRadius = 0.075f;
         [SerializeField, Min(0f)] private float growthPerMl = 0.0025f;
 
-        [Tooltip("Surfaces a splat can lie on.")]
-        [SerializeField] private LayerMask surfaceMask = Physics.DefaultRaycastLayers;
-
         public int MaxSplats => maxSplats;
         public float MergeDistance => mergeDistance;
         public float StartRadius => startRadius;
         public float MaxRadius => maxRadius;
         public float GrowthPerMl => growthPerMl;
-        public LayerMask SurfaceMask => surfaceMask;
     }
 }

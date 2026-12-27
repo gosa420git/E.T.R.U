@@ -25,6 +25,7 @@ namespace Etru.Cleaning
         [SerializeField] private StainGroup stains;
         [SerializeField] private SplatPainter splats;
         [SerializeField] private DripPainter drips;
+        [SerializeField] private ToiletCovers covers;
 
         private readonly MissTracker _misses = new();
         private bool _waitForSprayRelease;
@@ -43,10 +44,13 @@ namespace Etru.Cleaning
 
         /// <summary>The stream is getting weak: the bladder is nearly empty or the job is done.</summary>
         public bool IsPressureLow => IsClean || Bladder.Fill <= bladderSettings.LowFill;
+
+        /// <summary>The stream runs onto a lid that nobody lifted.</summary>
+        public bool IsSprayingClosedLid => Flow.IsRunning && covers.IsLidDown;
         public float CleanedFraction => stains.CleanedFraction;
 
         public CleaningScore Score =>
-            new(rules.Score, stains.CleanedFraction, _misses.TilesMl, _misses.RimMl);
+            new(rules.Score, stains.CleanedFraction, _misses);
 
         private void Awake()
         {
@@ -109,6 +113,12 @@ namespace Etru.Cleaning
                 return;
             }
 
+            if (input.LiftPressed)
+            {
+                covers.LiftNext();
+            }
+
+            covers.Tick(deltaTime);
             Countdown.Tick(deltaTime);
             UpdateStream(deltaTime);
             CheckFinish();
@@ -172,14 +182,14 @@ namespace Etru.Cleaning
 
             stains.Clean(hit.Point, hit.Ml, rules.DoneAtCleaned);
             _misses.Add(hit.Kind, hit.Ml);
-            if (hit.Kind != SurfaceKind.Bowl && splats.Paint(hit.Point, hit.Normal, hit.Ml, out SplatEdge edge))
+            if (hit.Kind != SurfaceKind.Bowl && splats.Paint(hit.Surface, hit.Point, hit.Normal, hit.Ml, out SplatEdge edge))
             {
-                drips.Spill(edge);
+                drips.Spill(hit.Surface.transform, edge);
             }
 
-            if (hit.Kind == SurfaceKind.Rim)
+            if (hit.Kind is SurfaceKind.Rim or SurfaceKind.Cover)
             {
-                drips.Add(hit.Point, hit.Normal, hit.Ml);
+                drips.Add(hit);
             }
         }
 

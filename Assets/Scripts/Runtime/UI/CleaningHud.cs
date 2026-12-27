@@ -84,7 +84,8 @@ namespace Etru.UI
             _cleanedFill.style.width = Length.Percent(cleaned * 100f);
             _bladderLabel.text = localizer.Format("hud.bladder", Mathf.CeilToInt(bladder.CurrentMl));
             _cleanedLabel.text = localizer.Format("hud.cleaned", Mathf.FloorToInt(cleaned * 100f));
-            _penaltyLabel.text = localizer.Format("hud.penalty", score.TilePenalty, score.RimPenalty);
+            _penaltyLabel.text = localizer.Format(
+                "hud.penalty", score.TilePenalty, score.RimPenalty, score.CoverPenalty);
             RefreshSqueeze(session.Squeeze);
             RefreshTime(session.Countdown);
             RefreshPrompt();
@@ -127,6 +128,7 @@ namespace Etru.UI
             StreamPhase.Off => "prompt.start",
             StreamPhase.Starting => "prompt.circle",
             _ when session.IsClean => "prompt.clean",
+            _ when session.IsSprayingClosedLid => "prompt.lid",
             StreamPhase.Closing => "prompt.closing",
             _ when flow.IsBursting => "prompt.burst",
             _ => null
@@ -164,7 +166,7 @@ namespace Etru.UI
                     CleaningScore score = session.Score;
                     _title.text = localizer.Format("finish.title", score.Total);
                     _body.text = localizer.Get(FinishKey(session.FinishReason)) + "\n\n" + localizer.Format(
-                        "finish.body", score.Cleaned, score.TilePenalty, score.RimPenalty);
+                        "finish.body", score.Cleaned, score.TilePenalty, score.RimPenalty, score.CoverPenalty);
                     break;
             }
         }

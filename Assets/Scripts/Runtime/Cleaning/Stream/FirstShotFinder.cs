@@ -108,9 +108,10 @@ namespace Etru.Cleaning
             && Hits(shot, new Vector2(0f, margin), target)
             && Hits(shot, new Vector2(0f, -margin), target);
 
+        /// <summary>A seat that is down hides the rim, so it counts as one.</summary>
         private bool Hits(FirstShot shot, Vector2 offset, SurfaceKind target) =>
             _emitter.TryPredict(_aim.DirectionAt(shot.Turn + offset), _pressure() * shot.Power, out SurfaceKind kind)
-            && kind == target;
+            && (kind == target || (target == SurfaceKind.Rim && kind == SurfaceKind.Cover));
 
         private float Between(Vector2 range) => Mathf.Lerp(range.x, range.y, (float)_random.NextDouble());
     }

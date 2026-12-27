@@ -2,8 +2,10 @@
 
 Ideas the author asked for that are not built yet.
 
-## Seat and lid
+## Hint for the last stains
 
-- The player can lift the toilet seat and the lid.
-- On some levels they start closed. If the player does not lift them first, the first stream dirties the lid or the seat.
-- The model is ready for it: `Seat` and `Lid` in `wc_solja_v1.glb` are separate parts that turn around the hinge. The prototype scene lifts the seat in `CleaningPrototypeBuilder`.
+- A button that highlights the dirt that is still left. Offered to the author, not decided yet.
+
+## Seat and lid, next step
+
+- Lifting works (key E). `ToiletSettings` says how a level starts. The levels still have to use different starts.

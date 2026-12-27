@@ -44,13 +44,14 @@ namespace Etru.EditorTools
 
             // Loaded first, so a missing asset stops the build before anything is created.
             var toiletModel = SceneParts.Load<GameObject>(ToiletPath);
+            var toiletSettings = SceneParts.Load<ToiletSettings>("Assets/Data/Cleaning/ToiletSettings.asset");
 
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             BuildLight();
             BuildRoom();
-            Collider bowl = BuildToilet(toiletModel);
+            Collider bowl = BuildToilet(toiletModel, toiletSettings, out ToiletCovers covers);
             StainGroup stains = BuildStains(bowl);
-            BuildGame(stains);
+            BuildGame(stains, covers);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
@@ -98,7 +99,7 @@ namespace Etru.EditorTools
         private static void AddSurface(GameObject part) =>
             SceneParts.Assign(part.AddComponent<SpraySurface>(), ("kind", SurfaceKind.Tiles));
 
-        private static Collider BuildToilet(GameObject model)
+        private static Collider BuildToilet(GameObject model, ToiletSettings settings, out ToiletCovers covers)
         {
             var toilet = (GameObject)PrefabUtility.InstantiatePrefab(model);
             toilet.name = "Toilet";
@@ -115,14 +116,14 @@ namespace Etru.EditorTools
                 * toilet.transform.rotation;
             toilet.transform.position += Vector3.down * BoundsOf(bowl).min.y;
 
-            // Gordan is a professional: the seat goes up.
-            seat.rotation = Quaternion.AngleAxis(83f, Vector3.Cross(Vector3.back, Vector3.up)) * seat.rotation;
+            // The model has an open lid, and ToiletCovers expects both parts closed.
+            lid.rotation = Quaternion.AngleAxis(-settings.LidOpenAngle, Vector3.right) * lid.rotation;
 
             foreach (MeshFilter part in toilet.GetComponentsInChildren<MeshFilter>())
             {
                 part.gameObject.AddComponent<MeshCollider>().sharedMesh = part.sharedMesh;
                 SurfaceKind kind = part.transform == bowl ? SurfaceKind.Bowl
-                    : part.transform == seat ? SurfaceKind.Rim
+                    : part.transform == seat || part.transform == lid ? SurfaceKind.Cover
                     : SurfaceKind.Neutral;
                 SpraySurface surface = part.transform == bowl
                     ? part.gameObject.AddComponent<BowlSurface>()
@@ -131,6 +132,9 @@ namespace Etru.EditorTools
             }
 
             SceneParts.Assign(bowl.GetComponent<BowlSurface>(), ("drain", Drain));
+
+            covers = toilet.AddComponent<ToiletCovers>();
+            SceneParts.Assign(covers, ("settings", settings), ("lid", lid), ("seat", seat));
 
             BuildWater(toilet.transform);
             return bowl.GetComponent<Collider>();
@@ -172,7 +176,7 @@ namespace Etru.EditorTools
                 ("seed", seed));
         }
 
-        private static void BuildGame(StainGroup stains)
+        private static void BuildGame(StainGroup stains, ToiletCovers covers)
         {
             var flowSettings = SceneParts.Load<FlowSettings>("Assets/Data/Cleaning/FlowSettings.asset");
             var streamSettings = SceneParts.Load<StreamSettings>("Assets/Data/Cleaning/StreamSettings.asset");
@@ -220,6 +224,7 @@ namespace Etru.EditorTools
                 ("splats", splats),
                 ("material", splatMaterial),
                 ("drain", Drain));
+            SceneParts.Assign(covers, ("drips", drips));
 
             var game = new GameObject("Cleaning Session");
             var input = game.AddComponent<CleaningInput>();
@@ -242,7 +247,8 @@ namespace Etru.EditorTools
                 ("emitter", emitter),
                 ("stains", stains),
                 ("splats", splats),
-                ("drips", drips));
+                ("drips", drips),
+                ("covers", covers));
 
             BuildHud(session, input, localizer);
         }

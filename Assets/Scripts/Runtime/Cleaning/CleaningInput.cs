@@ -16,6 +16,7 @@ namespace Etru.Cleaning
         private InputAction _look;
         private InputAction _spray;
         private InputAction _squeeze;
+        private InputAction _lift;
         private InputAction _pause;
         private InputAction _restart;
         private InputAction _language;
@@ -23,6 +24,7 @@ namespace Etru.Cleaning
         public bool SprayHeld => _spray.IsPressed();
         public bool SqueezeHeld => _spray.IsPressed() && _squeeze.IsPressed();
         public bool ClickPressed => _spray.WasPressedThisFrame();
+        public bool LiftPressed => _lift.WasPressedThisFrame();
         public bool PausePressed => _pause.WasPressedThisFrame();
         public bool RestartPressed => _restart.WasPressedThisFrame();
         public bool LanguagePressed => _language.WasPressedThisFrame();
@@ -34,6 +36,7 @@ namespace Etru.Cleaning
             _look = _map.FindAction("Look", throwIfNotFound: true);
             _spray = _map.FindAction("Spray", throwIfNotFound: true);
             _squeeze = _map.FindAction("Squeeze", throwIfNotFound: true);
+            _lift = _map.FindAction("Lift", throwIfNotFound: true);
             _pause = _map.FindAction("Pause", throwIfNotFound: true);
             _restart = _map.FindAction("Restart", throwIfNotFound: true);
             _language = _map.FindAction("Language", throwIfNotFound: true);

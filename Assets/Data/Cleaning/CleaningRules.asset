@@ -18,3 +18,4 @@ MonoBehaviour:
     pointsForFullClean: 100
     tilePenaltyPerMl: 0.4
     rimPenaltyPerMl: 0.2
+    coverPenaltyPerMl: 0.2

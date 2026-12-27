@@ -19,6 +19,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 | Mouse without left click | Push forward to step closer to the toilet, pull back to step away |
 | Mouse | Aim |
 | Left + right click | Squeeze (hold it in) |
+| E | Lift the lid, then the seat |
 | P | Pause |
 | R | Restart |
 | L | Serbian / English |
@@ -34,7 +35,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 | `Assets/Data` | All tuning numbers and texts as ScriptableObjects |
 | `Assets/Tests/EditMode` | Tests for the rules |
 
-`CleaningSession` owns the only game loop. It reads input and drives the other parts in a fixed order. Rules such as `StreamFlow`, `StartHold`, `Countdown`, `Bladder`, `DirtGrid`, `CleaningScore` and `SqueezeTracker` are plain C# classes, so they are tested without a scene.
+`CleaningSession` owns the only game loop. It reads input and drives the other parts in a fixed order. Rules such as `StreamFlow`, `StartHold`, `CoverStack`, `Countdown`, `Bladder`, `DirtGrid`, `CleaningScore` and `SqueezeTracker` are plain C# classes, so they are tested without a scene.
 
 ## AI tools
 

@@ -18,6 +18,7 @@ namespace Etru.Cleaning
         private readonly Vector3[] _normals = new Vector3[MaxPoints * VerticesPerPoint];
         private readonly LayerMask _mask;
 
+        private Transform _source;
         private Vector3 _point;
         private Vector3 _normal;
         private Vector3 _direction;
@@ -39,8 +40,9 @@ namespace Etru.Cleaning
 
         public bool IsMoving { get; private set; }
 
-        public void Begin(Vector3 point, Vector3 normal, Vector3 flatDirection, float length, float width)
+        public void Begin(Transform source, Vector3 point, Vector3 normal, Vector3 flatDirection, float length, float width)
         {
+            _source = source;
             _point = point;
             _normal = normal;
             _direction = flatDirection;
@@ -51,6 +53,21 @@ namespace Etru.Cleaning
             IsMoving = true;
             TurnDownhill();
             AddPoint();
+            Upload();
+        }
+
+        /// <summary>Wipes the drip away if it began on this part.</summary>
+        public void RemoveFrom(Transform source)
+        {
+            if (_source != source)
+            {
+                return;
+            }
+
+            _source = null;
+            IsMoving = false;
+            // All corners in one point draw nothing.
+            System.Array.Clear(_vertices, 0, _vertices.Length);
             Upload();
         }
 

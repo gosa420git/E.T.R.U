@@ -11,7 +11,10 @@ namespace Etru.Cleaning
         /// <summary>Costs points.</summary>
         Tiles = 2,
 
-        /// <summary>Leaves a mark but costs nothing (tank, lid).</summary>
-        Neutral = 3
+        /// <summary>Leaves a mark but costs nothing (tank).</summary>
+        Neutral = 3,
+
+        /// <summary>The seat and the lid. Costs points.</summary>
+        Cover = 4
     }
 }

@@ -24,7 +24,7 @@ namespace Etru.Cleaning
                 return false;
             }
 
-            streamHit = new StreamHit(hit.point, hit.normal, KindOf(hit), ml);
+            streamHit = new StreamHit(hit.collider, hit.point, hit.normal, KindOf(hit), ml);
             return true;
         }
 

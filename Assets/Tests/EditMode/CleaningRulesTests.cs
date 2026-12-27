@@ -9,24 +9,35 @@ namespace Etru.Tests
         {
             pointsForFullClean = 100,
             tilePenaltyPerMl = 0.5f,
-            rimPenaltyPerMl = 0.2f
+            rimPenaltyPerMl = 0.2f,
+            coverPenaltyPerMl = 0.1f
         };
 
-        [Test]
-        public void Score_SubtractsTilesAndRim()
+        private static CleaningScore Score(float cleaned, float tiles = 0f, float rim = 0f, float cover = 0f)
         {
-            var score = new CleaningScore(Rules, cleanedFraction: 1f, tileMl: 20f, rimMl: 50f);
+            var misses = new MissTracker();
+            misses.Add(SurfaceKind.Tiles, tiles);
+            misses.Add(SurfaceKind.Rim, rim);
+            misses.Add(SurfaceKind.Cover, cover);
+            return new CleaningScore(Rules, cleaned, misses);
+        }
+
+        [Test]
+        public void Score_SubtractsEveryKindOfMiss()
+        {
+            CleaningScore score = Score(1f, tiles: 20f, rim: 50f, cover: 100f);
 
             Assert.That(score.TilePenalty, Is.EqualTo(10));
             Assert.That(score.RimPenalty, Is.EqualTo(10));
-            Assert.That(score.Total, Is.EqualTo(80));
+            Assert.That(score.CoverPenalty, Is.EqualTo(10));
+            Assert.That(score.Total, Is.EqualTo(70));
         }
 
         [Test]
         public void Score_IsFullOnlyWhenNothingIsLeft()
         {
-            Assert.That(new CleaningScore(Rules, 0.999f, 0f, 0f).Total, Is.EqualTo(99));
-            Assert.That(new CleaningScore(Rules, 1f, 0f, 0f).Total, Is.EqualTo(100));
+            Assert.That(Score(0.999f).Total, Is.EqualTo(99));
+            Assert.That(Score(1f).Total, Is.EqualTo(100));
         }
 
         [TestCase(true, true, false, false, FinishReason.None)]
@@ -46,14 +57,14 @@ namespace Etru.Tests
         [Test]
         public void Score_LosesAPointForEvenASmallMiss()
         {
-            Assert.That(new CleaningScore(Rules, 1f, 0f, 0.3f).Total, Is.EqualTo(99));
-            Assert.That(new CleaningScore(Rules, 1f, 0.3f, 0f).Total, Is.EqualTo(99));
+            Assert.That(Score(1f, rim: 0.3f).Total, Is.EqualTo(99));
+            Assert.That(Score(1f, tiles: 0.3f).Total, Is.EqualTo(99));
         }
 
         [Test]
         public void Score_NeverDropsBelowZero()
         {
-            Assert.That(new CleaningScore(Rules, 0.1f, 500f, 0f).Total, Is.Zero);
+            Assert.That(Score(0.1f, tiles: 500f).Total, Is.Zero);
         }
 
         [Test]
