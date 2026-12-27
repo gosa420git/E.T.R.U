@@ -32,6 +32,7 @@ namespace Etru.EditorTools
 
             Walker walker = FirstPersonBuilder.BuildWalker(
                 new Vector3(0f, 0f, HallCentreZ - HallDepth * 0.5f + 0.8f), 0f);
+            RoomLightBuilder.UseLook(walker.GetComponentInChildren<Camera>());
             var missionObject = new GameObject("Post Office Mission");
             FirstPersonPlay play = FirstPersonBuilder.BuildPlay(missionObject, systems, walker);
             var mission = missionObject.AddComponent<PostOfficeMission>();

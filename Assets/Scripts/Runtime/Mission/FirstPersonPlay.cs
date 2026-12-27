@@ -41,6 +41,15 @@ namespace Etru.Mission
         /// <summary>Localization key of what to do next, or null.</summary>
         public string ObjectiveKey { get; set; }
 
+        /// <summary>Localization key of what the use key does when he looks at nothing, or null.</summary>
+        public string HintKey { get; set; }
+
+        /// <summary>Localization key of what the use key does right now, or null.</summary>
+        public string PromptKey => Focus != null ? Focus.PromptKey : HintKey;
+
+        /// <summary>Off while something else, such as the van, carries him. Pause and dialogues go on.</summary>
+        public bool IsOnFoot { get; set; } = true;
+
         /// <summary>Off while Gordan has to stand still. He can always look around.</summary>
         public bool CanWalk { get; set; } = true;
 
@@ -115,6 +124,12 @@ namespace Etru.Mission
             }
 
             Dialogue.Tick(deltaTime);
+            if (!IsOnFoot)
+            {
+                Focus = null;
+                return;
+            }
+
             walker.Tick(CanWalk ? input.Move : Vector2.zero, input.ReadLook(deltaTime), deltaTime);
 
             Focus = CanWalk ? _probe.Find(walker.Eyes) : null;

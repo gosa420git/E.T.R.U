@@ -55,3 +55,5 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | `sign_post.png` | Post office sign | Claude Code (Python script), 27 December 2026 |
 | `sign_exit.png` | Exit sign | Claude Code (Python script), 27 December 2026 |
 | `poster_etru.png` | E.T.R.U poster in the office | Claude Code (Python script), 27 December 2026 |
+| `sign_office.png` | Sign on the E.T.R.U office in the city | Claude Code (Python script), 27 December 2026 |
+| `sign_soon.png` | Board in front of the locked bridges | Claude Code (Python script), 27 December 2026 |

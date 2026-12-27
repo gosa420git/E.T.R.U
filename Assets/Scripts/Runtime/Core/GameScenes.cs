@@ -6,6 +6,7 @@ namespace Etru.Core
     public static class GameScenes
     {
         public const string Office = "Office";
+        public const string City = "City";
         public const string PostOffice = "PostOffice";
 
         /// <summary>Loads a scene and keeps the mouse, so play goes on without another click.</summary>

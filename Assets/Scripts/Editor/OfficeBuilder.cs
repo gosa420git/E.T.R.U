@@ -28,6 +28,7 @@ namespace Etru.EditorTools
 
             SceneSystems systems = SceneSystems.Build(MissionScenes.MissionTexts, MissionScenes.CleaningTexts);
             Walker walker = FirstPersonBuilder.BuildWalker(new Vector3(0f, 0f, -0.9f), 0f);
+            RoomLightBuilder.UseLook(walker.GetComponentInChildren<Camera>());
 
             var missionObject = new GameObject("Office Mission");
             FirstPersonPlay play = FirstPersonBuilder.BuildPlay(missionObject, systems, walker);

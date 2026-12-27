@@ -2,7 +2,6 @@ using Etru.Cleaning;
 using Etru.Dialogues;
 using Etru.Localization;
 using Etru.Mission;
-using Etru.Walking;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -39,7 +38,7 @@ namespace Etru.UI
 
         private PlayState? _shownState;
         private string _shownObjective;
-        private Interactable _shownFocus;
+        private string _shownPrompt;
         private string _shownLine;
 
         private void OnEnable()
@@ -82,10 +81,12 @@ namespace Etru.UI
                 RefreshObjective();
             }
 
-            if (play.Focus != _shownFocus)
+            if (play.PromptKey != _shownPrompt)
             {
-                RefreshFocus();
+                RefreshPrompt();
             }
+
+            _crosshair.EnableInClassList(HiddenClass, !play.IsOnFoot);
 
             if (play.Dialogue.Current?.textKey != _shownLine)
             {
@@ -97,7 +98,7 @@ namespace Etru.UI
         {
             RefreshState();
             RefreshObjective();
-            RefreshFocus();
+            RefreshPrompt();
             RefreshLine();
         }
 
@@ -117,11 +118,11 @@ namespace Etru.UI
             Show(_objective, _shownObjective, "objective.format");
         }
 
-        private void RefreshFocus()
+        private void RefreshPrompt()
         {
-            _shownFocus = play.Focus;
-            _crosshair.EnableInClassList(FocusClass, _shownFocus != null);
-            Show(_prompt, _shownFocus == null ? null : _shownFocus.PromptKey, "use.format");
+            _shownPrompt = play.PromptKey;
+            _crosshair.EnableInClassList(FocusClass, play.Focus != null);
+            Show(_prompt, _shownPrompt, "use.format");
         }
 
         private void RefreshLine()

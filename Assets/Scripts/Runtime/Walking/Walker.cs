@@ -30,6 +30,14 @@ namespace Etru.Walking
             _body.SimpleMove(_motion.Velocity);
         }
 
+        /// <summary>Puts him somewhere else, looking straight ahead. Only while his object is switched off.</summary>
+        public void StandAt(Vector3 position, float yaw)
+        {
+            _motion = new WalkMotion(settings.Rules, yaw);
+            transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+            Eyes.localRotation = Quaternion.identity;
+        }
+
         /// <summary>Starts a smooth move to the place and the view of another player object.</summary>
         public StepUp StepUpTo(Transform place, Camera view)
         {

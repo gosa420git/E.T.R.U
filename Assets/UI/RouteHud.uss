@@ -1,0 +1,55 @@
+.route {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: rgb(255, 255, 255);
+}
+
+.goal {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 32px;
+    align-items: center;
+}
+
+.arrow {
+    width: 56px;
+    height: 64px;
+    color: rgb(247, 209, 58);
+}
+
+.distance {
+    margin-top: 8px;
+    padding: 4px 16px;
+    font-size: 30px;
+    -unity-font-style: bold;
+    background-color: rgba(20, 24, 30, 0.7);
+    border-radius: 12px;
+}
+
+/* On the right, because subtitles use the middle of the lower edge. */
+.dashboard {
+    position: absolute;
+    right: 40px;
+    top: 36px;
+    padding: 14px 22px;
+    align-items: flex-end;
+    background-color: rgba(20, 24, 30, 0.7);
+    border-radius: 14px;
+}
+
+.speed {
+    font-size: 48px;
+    -unity-font-style: bold;
+}
+
+.keys {
+    font-size: 24px;
+}
+
+.hidden {
+    display: none;
+}

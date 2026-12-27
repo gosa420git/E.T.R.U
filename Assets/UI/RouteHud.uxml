@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="RouteHud.uss" />
+    <ui:VisualElement name="route" class="route hidden" picking-mode="Ignore">
+        <ui:VisualElement class="goal" picking-mode="Ignore">
+            <ui:VisualElement name="arrow" class="arrow" />
+            <ui:Label name="distance" class="distance" />
+        </ui:VisualElement>
+        <ui:VisualElement name="dashboard" class="dashboard hidden" picking-mode="Ignore">
+            <ui:Label name="speed" class="speed" />
+            <ui:Label name="keys" class="keys" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
