@@ -43,7 +43,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 |---|---|
 | Claude Code | All C# code, shader, scene builder, tests |
 | Claude | Game plan, design help, model texture and mesh processing |
-| ChatGPT | Concept art |
+| GPT Image 2.5 (in Tripo) | Concept images of Gordan, the toilet and the van |
 | Tripo | 3D models |
 
 Planned features are in [Docs/BACKLOG.md](Docs/BACKLOG.md).
