@@ -16,6 +16,6 @@ MonoBehaviour:
     clean: {r: 0.45, g: 0.68, b: 0.8, a: 1}
     yellow: {r: 0.95, g: 0.78, b: 0.15, a: 1}
     brown: {r: 0.36, g: 0.2, b: 0.08, a: 1}
-    mlForFullYellow: 120
+    mlForFullYellow: 60
     maxYellow: 0.9
     maxBrown: 0.5

@@ -25,7 +25,7 @@ namespace Etru.Cleaning
             clean = new Color(0.45f, 0.68f, 0.8f),
             yellow = new Color(0.95f, 0.78f, 0.15f),
             brown = new Color(0.36f, 0.2f, 0.08f),
-            mlForFullYellow = 120f,
+            mlForFullYellow = 60f,
             maxYellow = 0.9f,
             maxBrown = 0.5f
         };
