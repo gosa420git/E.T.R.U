@@ -89,6 +89,8 @@ namespace Etru.EditorTools
                 SceneParts.Load<Material>("Assets/Materials/Water.mat"));
             Object.DestroyImmediate(water.GetComponent<Collider>());
             water.transform.SetParent(toilet, worldPositionStays: true);
+            SceneParts.Assign(water.AddComponent<BowlWater>(),
+                ("settings", SceneParts.Load<WaterSettings>("Assets/Data/Cleaning/WaterSettings.asset")));
         }
 
         private static StainGroup BuildStains(Collider bowl)
@@ -178,7 +180,8 @@ namespace Etru.EditorTools
                 ("stains", stains),
                 ("splats", splats),
                 ("drips", drips),
-                ("covers", covers));
+                ("covers", covers),
+                ("water", toilet.GetComponentInChildren<BowlWater>()));
 
             var hud = SceneParts.Hud<CleaningHud>("Cleaning HUD", root, "Assets/UI/CleaningHud.uxml", 0,
                 ("session", session), ("input", systems.Input), ("localizer", systems.Localizer));

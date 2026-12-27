@@ -26,6 +26,7 @@ namespace Etru.Cleaning
         [SerializeField] private SplatPainter splats;
         [SerializeField] private DripPainter drips;
         [SerializeField] private ToiletCovers covers;
+        [SerializeField] private BowlWater water;
 
         private readonly MissTracker _misses = new();
         private bool _waitForSprayRelease;
@@ -193,6 +194,7 @@ namespace Etru.Cleaning
 
             stains.Clean(hit.Point, hit.Ml, rules.DoneAtCleaned);
             _misses.Add(hit.Kind, hit.Ml);
+            water.Show(_misses.BowlMl, stains.CleanedFraction);
             if (hit.Kind != SurfaceKind.Bowl && splats.Paint(hit.Surface, hit.Point, hit.Normal, hit.Ml, out SplatEdge edge))
             {
                 drips.Spill(hit.Surface.transform, edge);

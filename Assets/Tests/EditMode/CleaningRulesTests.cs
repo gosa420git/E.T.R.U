@@ -79,6 +79,7 @@ namespace Etru.Tests
 
             Assert.That(misses.TilesMl, Is.EqualTo(3f));
             Assert.That(misses.RimMl, Is.EqualTo(2f));
+            Assert.That(misses.BowlMl, Is.EqualTo(10f));
         }
 
         [Test]
