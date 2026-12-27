@@ -51,7 +51,10 @@ namespace Etru.Cleaning
         private void Awake()
         {
             Bladder = new Bladder(bladderSettings.CapacityMl, bladderSettings.StartMl);
-            Flow = new StreamFlow(flowSettings.Flow, flowSettings.Start, new System.Random());
+            var random = new System.Random();
+            var firstShots = new FirstShotFinder(
+                aim, emitter, flowSettings.Flow, () => bladderSettings.PressureAt(Bladder.Fill), random);
+            Flow = new StreamFlow(flowSettings.Flow, flowSettings.Start, firstShots, random);
             Countdown = new Countdown(rules.TimeLimitSeconds);
         }
 

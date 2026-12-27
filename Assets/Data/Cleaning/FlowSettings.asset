@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: FlowSettings
   m_EditorClassIdentifier: 
   start:
-    seconds: 2.2
-    requiredShare: 0.5
+    seconds: 2.5
+    orangeShare: 0.3
+    greenShare: 0.65
+    outsidePenalty: 1
     circleRadius: 0.055
     circleRange: 0.17
     circleFrequency: 0.45
@@ -23,9 +25,9 @@ MonoBehaviour:
     riseSeconds: 0.25
     closingSeconds: 1.8
     burstSeconds: 1.3
-    burstYaw: {x: 5, y: 36}
-    burstPitch: {x: -8, y: 14}
-    burstPower: {x: 0.8, y: 1.5}
+    burstYaw: {x: 0, y: 45}
+    burstPitch: {x: -25, y: 35}
+    burstPower: {x: 0.8, y: 1.4}
   approachPerPixel: 0.0012
   maxApproach: 0.42
   maxRetreat: 0.35

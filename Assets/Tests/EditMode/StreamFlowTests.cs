@@ -11,10 +11,25 @@ namespace Etru.Tests
         // A circle that never moves makes the result depend only on the mouse.
         private static StartHoldRules StillCircle => new()
         {
-            seconds = 1f, requiredShare = 0.5f, circleRadius = 0.1f, cursorPerPixel = 0.01f
+            seconds = 1f, orangeShare = 0.3f, greenShare = 0.65f, outsidePenalty = 1,
+            circleRadius = 0.1f, cursorPerPixel = 0.01f
         };
 
-        private static StreamFlow CreateFlow() => new(FlowRules.Default, StillCircle, new System.Random(1));
+        private static readonly FirstShot Miss = new(new Vector2(30f, 10f), 1.2f);
+
+        private sealed class FakeShots : IFirstShotFinder
+        {
+            public StartGrade? Asked { get; private set; }
+
+            public FirstShot Find(StartGrade grade)
+            {
+                Asked = grade;
+                return grade == StartGrade.Green ? FirstShot.Straight : Miss;
+            }
+        }
+
+        private static StreamFlow CreateFlow(FakeShots shots = null) =>
+            new(FlowRules.Default, StillCircle, shots ?? new FakeShots(), new System.Random(1));
 
         private static void Run(StreamFlow flow, bool wants, float seconds, bool hasLiquid = true)
         {
@@ -24,44 +39,59 @@ namespace Etru.Tests
             }
         }
 
-        private static StartHoldResult Follow(float outsideFrom, float outsideTo)
+        /// <summary>Plays the whole challenge with the cursor outside between two moments.</summary>
+        private static StartGrade Follow(float outsideFrom, float outsideTo)
         {
             var hold = new StartHold(StillCircle);
             hold.Begin(Vector2.zero);
             bool isOut = false;
-            var result = StartHoldResult.Running;
-            for (int i = 0; i < 100 && result == StartHoldResult.Running; i++)
+            bool isDone = false;
+            for (int i = 0; i < 100 && !isDone; i++)
             {
                 float time = i * Step;
                 bool shouldBeOut = time >= outsideFrom && time < outsideTo;
                 float move = shouldBeOut == isOut ? 0f : shouldBeOut ? 30f : -30f;
                 isOut = shouldBeOut;
-                result = hold.Tick(new Vector2(move, 0f), Step);
+                isDone = hold.Tick(new Vector2(move, 0f), Step);
             }
 
-            return result;
+            return hold.Grade;
         }
 
-        [Test]
-        public void Start_Passes_WhenInsideMostOfTheTimeAndAtTheEnd() =>
-            Assert.That(Follow(0.2f, 0.5f), Is.EqualTo(StartHoldResult.Passed));
+        [TestCase(5f, 5f, StartGrade.Green)]
+        [TestCase(0.2f, 0.4f, StartGrade.Green)]
+        [TestCase(0.1f, 0.6f, StartGrade.Orange)]
+        [TestCase(0f, 0.85f, StartGrade.Red)]
+        public void Start_ColourGrowsWithTotalTimeInside(float outsideFrom, float outsideTo, StartGrade expected) =>
+            Assert.That(Follow(outsideFrom, outsideTo), Is.EqualTo(expected));
+
+        [TestCase(0.85f, StartGrade.Orange)]
+        [TestCase(0.45f, StartGrade.Red)]
+        [TestCase(0.1f, StartGrade.Red)]
+        public void Start_LosesOneColour_WhenOutsideAtTheEnd(float outsideFrom, StartGrade expected) =>
+            Assert.That(Follow(outsideFrom, 5f), Is.EqualTo(expected));
 
         [Test]
-        public void Start_Fails_WhenOutsideTooLong() =>
-            Assert.That(Follow(0.1f, 0.8f), Is.EqualTo(StartHoldResult.Failed));
+        public void Start_IsRedAtFirst()
+        {
+            var hold = new StartHold(StillCircle);
+            hold.Begin(Vector2.zero);
 
-        [Test]
-        public void Start_Fails_WhenOutsideInTheLastMoment() =>
-            Assert.That(Follow(0.85f, 5f), Is.EqualTo(StartHoldResult.Failed));
+            Assert.That(hold.Grade, Is.EqualTo(StartGrade.Red));
+        }
 
         [Test]
         public void GoodStart_FlowsWithoutBurst()
         {
-            StreamFlow flow = CreateFlow();
+            var shots = new FakeShots();
+            StreamFlow flow = CreateFlow(shots);
 
-            Run(flow, wants: true, seconds: 2f);
+            while (flow.Phase != StreamPhase.Flowing)
+            {
+                flow.Tick(true, true, Vector2.zero, Step);
+            }
 
-            Assert.That(flow.Phase, Is.EqualTo(StreamPhase.Flowing));
+            Assert.That(shots.Asked, Is.EqualTo(StartGrade.Green));
             Assert.That(flow.IsBursting, Is.False);
             Assert.That(flow.Power, Is.EqualTo(1f).Within(0.0001f));
         }
@@ -78,7 +108,8 @@ namespace Etru.Tests
             }
 
             Assert.That(flow.IsBursting, Is.True);
-            Assert.That(Mathf.Abs(flow.Kick.x), Is.GreaterThanOrEqualTo(FlowRules.Default.burstYaw.x));
+            Assert.That(flow.Kick, Is.EqualTo(Miss.Turn));
+            Assert.That(flow.Power, Is.EqualTo(Miss.Power).Within(0.0001f));
 
             Run(flow, wants: true, seconds: 2f);
 

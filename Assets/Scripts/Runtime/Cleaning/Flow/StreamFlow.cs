@@ -5,19 +5,20 @@ namespace Etru.Cleaning
 {
     /// <summary>
     /// Decides whether the stream runs and how strong it is. It cannot be switched like a tap:
-    /// a bad start gives a random burst, and a released button lets the stream die down slowly.
+    /// the first shot goes where the starting circle sends it, and a released button lets the stream die down slowly.
     /// </summary>
     public sealed class StreamFlow
     {
         private readonly FlowRules _rules;
+        private readonly IFirstShotFinder _firstShots;
         private readonly System.Random _random;
-        private Vector2 _burstTurn;
-        private float _burstPower = 1f;
+        private FirstShot _firstShot = FirstShot.Straight;
         private float _burstLeft;
 
-        public StreamFlow(FlowRules rules, StartHoldRules startRules, System.Random random)
+        public StreamFlow(FlowRules rules, StartHoldRules startRules, IFirstShotFinder firstShots, System.Random random)
         {
             _rules = rules;
+            _firstShots = firstShots;
             _random = random;
             Start = new StartHold(startRules);
         }
@@ -31,10 +32,10 @@ namespace Etru.Cleaning
         public bool IsBursting => _burstLeft > 0f;
 
         /// <summary>Strength including a burst, so it can go above 1.</summary>
-        public float Power => Strength * Mathf.Lerp(1f, _burstPower, BurstShare);
+        public float Power => Strength * Mathf.Lerp(1f, _firstShot.Power, BurstShare);
 
         /// <summary>Extra turn of the nozzle during a burst: yaw in X and pitch in Y, in degrees.</summary>
-        public Vector2 Kick => _burstTurn * BurstShare;
+        public Vector2 Kick => _firstShot.Turn * BurstShare;
 
         private float BurstShare => Mathf.SmoothStep(0f, 1f, _burstLeft / _rules.burstSeconds);
 
@@ -80,17 +81,18 @@ namespace Etru.Cleaning
                 return;
             }
 
-            StartHoldResult result = Start.Tick(mouseDelta, deltaTime);
-            if (result == StartHoldResult.Running)
+            if (Start.Tick(mouseDelta, deltaTime))
             {
-                return;
+                Shoot(Start.Grade);
             }
+        }
 
-            if (result == StartHoldResult.Failed)
-            {
-                Burst();
-            }
-
+        /// <summary>Starts at full strength, because a rising stream would first wet the floor and the rim.</summary>
+        private void Shoot(StartGrade grade)
+        {
+            _firstShot = _firstShots.Find(grade);
+            _burstLeft = grade == StartGrade.Green ? 0f : _rules.burstSeconds;
+            Strength = 1f;
             Phase = StreamPhase.Flowing;
         }
 
@@ -115,16 +117,6 @@ namespace Etru.Cleaning
             Phase = StreamPhase.Off;
             Strength = 0f;
             _burstLeft = 0f;
-        }
-
-        private void Burst()
-        {
-            float side = _random.Next(2) == 0 ? -1f : 1f;
-            _burstTurn = new Vector2(
-                side * Between(_rules.burstYaw.x, _rules.burstYaw.y),
-                Between(_rules.burstPitch.x, _rules.burstPitch.y));
-            _burstPower = Between(_rules.burstPower.x, _rules.burstPower.y);
-            _burstLeft = _rules.burstSeconds;
         }
 
         private float Between(float min, float max) => Mathf.Lerp(min, max, (float)_random.NextDouble());

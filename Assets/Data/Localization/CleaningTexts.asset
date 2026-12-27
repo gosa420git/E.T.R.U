@@ -56,8 +56,8 @@ MonoBehaviour:
     serbian: "Dr\u017ei levi klik da krene\u0161. Mi\u0161 napred: pri\u0111i, nazad: odmakni se"
     english: "Hold left click to start. Mouse forward: step closer, back: step away"
   - key: prompt.circle
-    serbian: "Dr\u017ei levi klik i ostani u krugu!"
-    english: "Keep holding and stay in the circle!"
+    serbian: "Dr\u017ei levi klik i prati krug dok ne pozeleni!"
+    english: "Keep holding and follow the circle until it turns green!"
   - key: prompt.burst
     serbian: "Omaklo se! Vrati mlaz u \u0161olju!"
     english: "It slipped! Get the stream back in the bowl!"

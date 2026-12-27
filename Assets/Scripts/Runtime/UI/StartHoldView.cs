@@ -8,7 +8,9 @@ namespace Etru.UI
     internal sealed class StartHoldView
     {
         private const string HiddenClass = "hidden";
-        private const string InsideClass = "start-circle--inside";
+        private const string OutsideClass = "start-circle--outside";
+        private const string OrangeClass = "start-circle--orange";
+        private const string GreenClass = "start-circle--green";
 
         private readonly VisualElement _screen;
         private readonly VisualElement _root;
@@ -40,7 +42,9 @@ namespace Etru.UI
             _circle.style.height = radius * 2f;
             _circle.style.left = -radius;
             _circle.style.top = -radius;
-            _circle.EnableInClassList(InsideClass, hold.IsInside);
+            _circle.EnableInClassList(OutsideClass, !hold.IsInside);
+            _circle.EnableInClassList(OrangeClass, hold.Grade == StartGrade.Orange);
+            _circle.EnableInClassList(GreenClass, hold.Grade == StartGrade.Green);
             _fill.style.width = Length.Percent(hold.Progress * 100f);
             Move(_circle, hold.Circle * height);
             Move(_cursor, hold.Cursor * height);

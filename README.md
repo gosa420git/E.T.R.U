@@ -14,7 +14,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 
 | Control | Action |
 |---|---|
-| Hold left click | Start the stream: keep the cursor in the moving circle until it runs |
+| Hold left click | Start the stream: keep the cursor in the moving circle. Red shoots at the tiles, orange at the rim, green into the bowl |
 | Release left click | The stream dies down slowly. |
 | Mouse without left click | Push forward to step closer to the toilet, pull back to step away |
 | Mouse | Aim |

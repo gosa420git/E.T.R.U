@@ -9,8 +9,12 @@ namespace Etru.Cleaning
     {
         [Tooltip("How long the player has to follow the circle, in seconds.")]
         [Min(0.1f)] public float seconds;
-        [Tooltip("Share of that time the cursor has to be inside the circle (0-1).")]
-        [Range(0f, 1f)] public float requiredShare;
+        [Tooltip("The circle turns orange after this share of the time inside it (0-1).")]
+        [Range(0f, 1f)] public float orangeShare;
+        [Tooltip("The circle turns green after this share of the time inside it (0-1).")]
+        [Range(0f, 1f)] public float greenShare;
+        [Tooltip("How many colours are lost if the cursor is outside at the very end.")]
+        [Range(0, 2)] public int outsidePenalty;
         [Min(0.005f)] public float circleRadius;
         [Tooltip("How far the circle wanders from the middle of the screen.")]
         [Min(0f)] public float circleRange;
@@ -21,8 +25,10 @@ namespace Etru.Cleaning
 
         public static StartHoldRules Default => new()
         {
-            seconds = 2.2f,
-            requiredShare = 0.5f,
+            seconds = 2.5f,
+            orangeShare = 0.3f,
+            greenShare = 0.65f,
+            outsidePenalty = 1,
             circleRadius = 0.055f,
             circleRange = 0.17f,
             circleFrequency = 0.45f,

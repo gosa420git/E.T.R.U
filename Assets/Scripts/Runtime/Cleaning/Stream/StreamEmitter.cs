@@ -15,7 +15,7 @@ namespace Etru.Cleaning
         /// <summary>Fires for one frame. Returns true if the stream reached a surface.</summary>
         public bool Fire(float pressure, float ml, out StreamHit streamHit)
         {
-            bool hasHit = Trace(settings.ExitSpeed * pressure, out int pointCount, out RaycastHit hit);
+            bool hasHit = Trace(transform.forward, settings.ExitSpeed * pressure, out int pointCount, out RaycastHit hit);
             view.Show(_path, pointCount, pressure, hasHit, hit.normal);
 
             if (!hasHit)
@@ -24,19 +24,29 @@ namespace Etru.Cleaning
                 return false;
             }
 
-            SurfaceKind kind = hit.collider.TryGetComponent(out SpraySurface surface)
-                ? surface.KindAt(hit.point, hit.normal)
-                : SurfaceKind.Neutral;
-            streamHit = new StreamHit(hit.point, hit.normal, kind, ml);
+            streamHit = new StreamHit(hit.point, hit.normal, KindOf(hit), ml);
             return true;
+        }
+
+        /// <summary>What a stream in this direction would hit. Nothing is drawn.</summary>
+        public bool TryPredict(Vector3 direction, float pressure, out SurfaceKind kind)
+        {
+            bool hasHit = Trace(direction, settings.ExitSpeed * pressure, out _, out RaycastHit hit);
+            kind = hasHit ? KindOf(hit) : SurfaceKind.Neutral;
+            return hasHit;
         }
 
         public void Stop() => view.Hide();
 
-        private bool Trace(float speed, out int pointCount, out RaycastHit hit)
+        private static SurfaceKind KindOf(RaycastHit hit) =>
+            hit.collider.TryGetComponent(out SpraySurface surface)
+                ? surface.KindAt(hit.point, hit.normal)
+                : SurfaceKind.Neutral;
+
+        private bool Trace(Vector3 direction, float speed, out int pointCount, out RaycastHit hit)
         {
             Vector3 position = transform.position;
-            Vector3 velocity = transform.forward * speed;
+            Vector3 velocity = direction * speed;
             _path[0] = position;
 
             for (int step = 1; step < _path.Length; step++)

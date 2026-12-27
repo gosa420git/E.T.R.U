@@ -124,13 +124,23 @@
     position: absolute;
     border-width: 6px;
     border-radius: 50%;
-    border-color: rgb(255, 122, 104);
-    background-color: rgba(255, 122, 104, 0.25);
+    border-color: rgb(226, 62, 48);
+    background-color: rgba(226, 62, 48, 0.35);
 }
 
-.start-circle--inside {
-    border-color: rgb(98, 201, 132);
-    background-color: rgba(98, 201, 132, 0.3);
+.start-circle--orange {
+    border-color: rgb(255, 150, 30);
+    background-color: rgba(255, 150, 30, 0.35);
+}
+
+.start-circle--green {
+    border-color: rgb(60, 190, 100);
+    background-color: rgba(60, 190, 100, 0.35);
+}
+
+/* Last, so it wins over the colours: an empty circle means the cursor is outside. */
+.start-circle--outside {
+    background-color: rgba(0, 0, 0, 0);
 }
 
 .start-cursor {
