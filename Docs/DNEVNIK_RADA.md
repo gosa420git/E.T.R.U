@@ -4,6 +4,12 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-28 – Modeli pešaka i policije na GitHubu (Goša iz GitHub Desktopa + Claude Duet)
+- Lokalni folder `D:\Projekti\etru\E.T.R.U` je sada pravi git repo povezan sa `origin/main` (rezerva starog stanja: `D:\Projekti\etru-copy`). Lokalne izmenjene verzije praćenih fajlova bile su starije od GitHuba, pa je uzeta verzija sa GitHuba (`git restore .`).
+- Commit `240cc6a` (Goša): 16 modela u `Assets/Art/Models` (8 pešaka, 6 policajaca, policijsko vozilo, nova `salterusa-3Dmodel.glb`) i 62 slike pogleda u `Docs/Design/Modeli`.
+- `Docs/ASSETS.md` dopunjen tim modelima.
+- Otvoreno: uporediti `salterusa-3Dmodel.glb` (nova) sa `salterusa.glb` (koju koriste scene) i odlučiti koja ostaje. Modeli pešaka i policije još nisu u scenama.
+
 ## 2026-12-28 – .gitignore dopunjen, dodat ovaj dnevnik (Claude Duet, sesija iz oblaka)
 - `.gitignore` je već postojao (od 26. 12.); dopunjen standardnim Unity stavkama: `ExportedObj/`, `.gradle/`, `*.pidb`, `*.booproj`, `*.svd`, `*.userprefs`, `*.unityproj`, `*.opendb`, `*.VC.db`, `*.apk`, `*.aab`, `*.app`, `*.unitypackage`, Crashlytics fajlovi, `sysinfo.txt` i slično. Ništa već praćeno nije postalo ignorisano.
 - Dodat `Docs/DNEVNIK_RADA.md` (ovaj fajl).
