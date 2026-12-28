@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="StatusHud.uss" />
+    <ui:VisualElement name="status" class="status" picking-mode="Ignore">
+        <ui:Label name="money" class="money" />
+        <ui:VisualElement class="bar" picking-mode="Ignore">
+            <ui:VisualElement name="bladder-fill" class="bar-fill" />
+        </ui:VisualElement>
+        <ui:Label name="bladder" class="bladder" />
+    </ui:VisualElement>
+</ui:UXML>

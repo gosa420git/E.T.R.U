@@ -12,15 +12,26 @@ namespace Etru.Tests
         public void TearDown() => Journey.Reset();
 
         [Test]
+        public void FirstScene_FillsTheBladder_OnlyOnce()
+        {
+            Journey.EnterScene("Office", 500f);
+            Journey.BladderMl = 120f;
+            Journey.EnterScene("City", 500f);
+
+            Assert.That(Journey.BladderMl, Is.EqualTo(120f));
+        }
+
+        [Test]
         public void Restart_BringsBackWhatHeHadAtTheDoor()
         {
+            Journey.EnterScene("PostOffice", 500f);
             Journey.Payday(900);
             Journey.BladderMl = 40f;
-            Journey.EnterScene("Pub");
+            Journey.EnterScene("Pub", 500f);
 
             Journey.Wallet.TrySpend(450);
             Journey.BladderMl = 270f;
-            Journey.EnterScene("Pub");
+            Journey.EnterScene("Pub", 500f);
 
             Assert.That(Journey.Wallet.Dinars, Is.EqualTo(900));
             Assert.That(Journey.BladderMl, Is.EqualTo(40f));
@@ -29,9 +40,9 @@ namespace Etru.Tests
         [Test]
         public void NextScene_KeepsWhatHeHasNow()
         {
-            Journey.EnterScene("PostOffice");
+            Journey.EnterScene("PostOffice", 500f);
             Journey.Payday(1400);
-            Journey.EnterScene("City");
+            Journey.EnterScene("City", 500f);
 
             Assert.That(Journey.Wallet.Dinars, Is.EqualTo(1400));
             Assert.That(Journey.HasBeenPaid, Is.True);

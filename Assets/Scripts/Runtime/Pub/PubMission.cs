@@ -55,11 +55,6 @@ namespace Etru.Pub
         /// <summary>Localization key of a short message, such as "not enough money", or null.</summary>
         public string MessageKey { get; private set; }
 
-        public int Dinars => Journey.Wallet.Dinars;
-        public float BladderMl => _bladder.CurrentMl;
-        public float CapacityMl => _bladder.CapacityMl;
-        public float ReadyFill => settings.ReadyFill;
-
         /// <summary>The beer that Gordan drinks right now, or null.</summary>
         public Drinking Drinking => _drinking;
 
@@ -99,10 +94,12 @@ namespace Etru.Pub
 
         private void Start()
         {
-            // Played on its own, for example with Play in this scene, he still has money for a few rounds.
+            // Played on its own, for example with Play in this scene, he comes in as if from a job:
+            // with money for a few rounds and an empty bladder.
             if (!Journey.HasBeenPaid && Journey.Wallet.Dinars == 0)
             {
                 Journey.Wallet.Earn(settings.TestDinars);
+                Journey.BladderMl = 0f;
             }
 
             _bladder = new Bladder(settings.CapacityMl, Journey.BladderMl);

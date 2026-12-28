@@ -95,7 +95,7 @@ namespace Etru.EditorTools
                 ("job", job),
                 ("arrival", FirstPersonBuilder.Dialogue("BossToiletArrival")));
 
-            FirstPersonBuilder.BuildHud(play, systems, "bossToilet.start");
+            FirstPersonBuilder.BuildHud(play, systems, "bossToilet.start", cleaning.Session);
         }
 
         /// <param name="onSurface">Gets each hidden wall, the floor and the ceiling.</param>

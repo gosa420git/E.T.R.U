@@ -19,6 +19,8 @@ namespace Etru.Mission
         [SerializeField] private MissionSettings missionSettings;
         [SerializeField] private WalkSettings walkSettings;
         [SerializeField] private DialogueSettings dialogueSettings;
+        [Tooltip("How full the bladder is when the game starts in this scene.")]
+        [SerializeField] private BladderSettings bladderSettings;
 
         [Header("Parts")]
         [SerializeField] private CleaningInput input;
@@ -58,7 +60,7 @@ namespace Etru.Mission
 
         private void Awake()
         {
-            Journey.EnterScene(gameObject.scene.name);
+            Journey.EnterScene(gameObject.scene.name, bladderSettings.StartMl);
             _probe = new InteractionProbe(walkSettings.Interaction, walker.transform);
             Fade = new Fade(missionSettings.FadeSeconds);
             Dialogue = new DialoguePlayer(dialogueSettings.Pace, localizer.Get);

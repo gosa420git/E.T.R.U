@@ -7,7 +7,8 @@ using UnityEngine.UIElements;
 namespace Etru.UI
 {
     /// <summary>
-    /// Money and bladder in the pub, the price of the beer that Gordan looks at, the ringing phone and short messages.
+    /// The price of the beer that Gordan looks at, his drinking, the ringing phone and short messages.
+    /// Money and bladder are on <see cref="StatusHud"/>.
     /// It only reads the game state and rebuilds a text when what it shows has changed.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
@@ -20,22 +21,15 @@ namespace Etru.UI
         [SerializeField] private Localizer localizer;
 
         private VisualElement _screen;
-        private VisualElement _bladderFill;
-        private VisualElement _bladderReady;
         private VisualElement _beer;
         private VisualElement _drink;
         private VisualElement _drinkFill;
-        private Label _money;
-        private Label _bladderTitle;
-        private Label _bladderText;
         private Label _ring;
         private Label _beerName;
         private Label _beerInfo;
         private Label _drinkText;
         private Label _message;
 
-        private int _shownDinars = -1;
-        private int _shownMl = -1;
         private string _shownBeer;
         private string _shownMessage;
         private bool _isRingShown;
@@ -45,14 +39,9 @@ namespace Etru.UI
         {
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             _screen = root.Q("pub");
-            _bladderFill = root.Q("bladder-fill");
-            _bladderReady = root.Q("bladder-ready");
             _beer = root.Q("beer");
             _drink = root.Q("drink");
             _drinkFill = root.Q("drink-fill");
-            _money = root.Q<Label>("money");
-            _bladderTitle = root.Q<Label>("bladder-title");
-            _bladderText = root.Q<Label>("bladder-text");
             _ring = root.Q<Label>("ring");
             _beerName = root.Q<Label>("beer-name");
             _beerInfo = root.Q<Label>("beer-info");
@@ -61,11 +50,7 @@ namespace Etru.UI
             localizer.LanguageChanged += RefreshTexts;
         }
 
-        private void Start()
-        {
-            _bladderReady.style.left = Length.Percent(mission.ReadyFill * 100f);
-            RefreshTexts();
-        }
+        private void Start() => RefreshTexts();
 
         private void OnDisable() => localizer.LanguageChanged -= RefreshTexts;
 
@@ -78,8 +63,6 @@ namespace Etru.UI
                 return;
             }
 
-            ShowMoney(mission.Dinars);
-            ShowBladder(Mathf.RoundToInt(mission.BladderMl));
             ShowBeer(mission.FocusedBeer);
             ShowDrinking(mission.Drinking);
             ShowMessage(mission.MessageKey);
@@ -94,11 +77,8 @@ namespace Etru.UI
 
         private void RefreshTexts()
         {
-            _shownDinars = -1;
-            _shownMl = -1;
             _shownBeer = null;
             _shownMessage = null;
-            _bladderTitle.text = localizer.Get("pub.bladder");
             _drinkText.text = localizer.Get("pub.drinking");
             _message.EnableInClassList(HiddenClass, true);
             RefreshRing();
@@ -107,27 +87,6 @@ namespace Etru.UI
         /// <summary>His own phone and the one of the pub sound different.</summary>
         private void RefreshRing() =>
             _ring.text = localizer.Get(mission.IsMobileCall ? "phone.mobileRing" : "phone.ring");
-
-        private void ShowMoney(int dinars)
-        {
-            if (dinars != _shownDinars)
-            {
-                _shownDinars = dinars;
-                _money.text = localizer.Format("pub.money", dinars);
-            }
-        }
-
-        private void ShowBladder(int ml)
-        {
-            if (ml == _shownMl)
-            {
-                return;
-            }
-
-            _shownMl = ml;
-            _bladderText.text = localizer.Format("pub.bladderMl", ml, Mathf.RoundToInt(mission.CapacityMl));
-            _bladderFill.style.width = Length.Percent(Mathf.Clamp01(ml / mission.CapacityMl) * 100f);
-        }
 
         private void ShowBeer(Beer? beer)
         {

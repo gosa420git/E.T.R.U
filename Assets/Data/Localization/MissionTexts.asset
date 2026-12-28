@@ -289,15 +289,12 @@ MonoBehaviour:
   - key: phone.mobileRing
     serbian: "BZZZ! BZZZ!"
     english: "BZZZ! BZZZ!"
-  - key: pub.money
+  - key: status.money
     serbian: "{0} din"
     english: "{0} din"
-  - key: pub.bladder
-    serbian: "Be\u0161ika"
-    english: "Bladder"
-  - key: pub.bladderMl
-    serbian: "{0} / {1} ml"
-    english: "{0} / {1} ml"
+  - key: status.bladder
+    serbian: "Be\u0161ika: {0} / {1} ml"
+    english: "Bladder: {0} / {1} ml"
   - key: pub.beerInfo
     serbian: "{0} din   |   +{1} ml u be\u0161iku"
     english: "{0} din   |   +{1} ml to the bladder"

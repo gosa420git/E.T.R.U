@@ -17,6 +17,7 @@ namespace Etru.Mission
             ToRaft = 2
         }
 
+        private static bool _hasStarted;
         private static string _entryScene;
         private static int _entryDinars;
         private static float _entryBladderMl;
@@ -30,9 +31,18 @@ namespace Etru.Mission
         /// <summary>He has been paid for a job at least once.</summary>
         public static bool HasBeenPaid { get; private set; }
 
-        /// <summary>Call it when a scene starts. A restart of the same scene brings back how he came in.</summary>
-        public static void EnterScene(string scene)
+        /// <summary>
+        /// Call it when a scene starts. The first scene of a game fills the bladder with startBladderMl.
+        /// A restart of the same scene brings back how he came in.
+        /// </summary>
+        public static void EnterScene(string scene, float startBladderMl)
         {
+            if (!_hasStarted)
+            {
+                _hasStarted = true;
+                BladderMl = startBladderMl;
+            }
+
             if (scene == _entryScene)
             {
                 Wallet = new Wallet(_entryDinars);
@@ -59,6 +69,7 @@ namespace Etru.Mission
             Wallet = new Wallet();
             BladderMl = 0f;
             HasBeenPaid = false;
+            _hasStarted = false;
             _entryScene = null;
             _entryDinars = 0;
             _entryBladderMl = 0f;

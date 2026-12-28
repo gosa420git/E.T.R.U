@@ -4,6 +4,14 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-28 – Stalni prikaz novca i bešike (Claude Duet, sesija iz oblaka)
+- Goša: potreban je stalni indikator za bešiku i za novac.
+- Novi `UI/StatusHud.cs` + `Assets/UI/StatusHud.uxml/.uss`: dole levo, uvek na ekranu u svim scenama sa Gordanom (kancelarija, grad peške i u vožnji, pošta, pab, gazdina šolja). Pokazuje novac (`status.money`) i bešiku kao traku i „Bešika: X / 500 ml“ (`status.bladder`), SR/EN. Pravi ga `FirstPersonBuilder.BuildHud`, pa ga svaka scena dobija sama.
+- Za vreme čišćenja traka prati bešiku koja se prazni (`CleaningSession`), inače `Journey.BladderMl`. Pošta i gazdina scena prosleđuju svoje čišćenje (`BuildHud(..., cleaning.Session)`).
+- `Journey.EnterScene(scene, startBladderMl)`: prva scena igre puni bešiku po `BladderSettings` (500 ml), da prikaz ne pokazuje 0 pre prvog posla. `FirstPersonPlay` dobio polje `bladderSettings`. Pab pokrenut sam i dalje daje 1200 din i praznu bešiku.
+- `PubHud` više nema svoj panel za novac i bešiku (to radi `StatusHud`); ostali su cena piva, pijenje, poruke i zvono. Ključevi `pub.money`/`pub.bladderMl` preimenovani u `status.money`/`status.bladder`, `pub.bladder` obrisan.
+- Test: `JourneyTests.FirstScene_FillsTheBladder_OnlyOnce`. Kod preveden sa zamenama za Unity, 24 testa prolaze; u Unityju nije pokretano.
+- Posle Pull-a: **E.T.R.U > 1. Create Mission Scenes** (sve scene dobijaju prikaz).
 ## 2026-12-28 – Telefon i na Gordanovom stolu (Claude Duet, sesija iz oblaka)
 - Goša je pojasnio skicu: gazdin sto ostaje kakav jeste i gde jeste, Gordanov sto je onaj u boji ispred desnog prozora (tako je već urađeno, prozor uz Gordanov sto postoji i bitan je za kasnije snimanje cut scena).
 - Na oba stola stoji telefon i zvone istovremeno. `OfficeBuilder.BuildPhones`: „Boss Phone“ na gazdinom stolu i „Gordan Phone“ na Gordanovom, okrenut ka njegovoj stolici. `OfficeMission` sada ima niz `phones`: svi počinju da zvone zajedno, Gordan se javlja na bilo koji, ostali utihnu (`Phone.StopRinging`), a slušalicu spušta onaj na koji se javio.

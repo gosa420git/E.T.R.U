@@ -1,3 +1,4 @@
+using Etru.Cleaning;
 using Etru.Dialogues;
 using Etru.Mission;
 using Etru.UI;
@@ -9,6 +10,8 @@ namespace Etru.EditorTools
     /// <summary>Gordan on foot and the display that belongs to him.</summary>
     internal static class FirstPersonBuilder
     {
+        private const string BladderSettingsPath = "Assets/Data/Cleaning/BladderSettings.asset";
+
         public static Walker BuildWalker(Vector3 position, float turn)
         {
             var player = new GameObject("Gordan On Foot", typeof(CharacterController), typeof(Walker));
@@ -47,15 +50,29 @@ namespace Etru.EditorTools
                 ("input", systems.Input),
                 ("pointerLock", systems.PointerLock),
                 ("localizer", systems.Localizer),
-                ("walker", walker));
+                ("walker", walker),
+                ("bladderSettings", SceneParts.Load<BladderSettings>(BladderSettingsPath)));
             return play;
         }
 
+        /// <summary>The display of a scene on foot, and the money and the bladder that are always on the screen.</summary>
         /// <param name="startKey">Prefix of the localization keys of the screen before the first click.</param>
-        public static MissionHud BuildHud(FirstPersonPlay play, SceneSystems systems, string startKey) =>
-            SceneParts.Hud<MissionHud>("Mission HUD", null, "Assets/UI/MissionHud.uxml", 1,
+        /// <param name="cleaning">The cleaning of the scene, if it has one. Its bladder is shown while it runs.</param>
+        public static MissionHud BuildHud(
+            FirstPersonPlay play, SceneSystems systems, string startKey, CleaningSession cleaning = null)
+        {
+            // Below the start and pause screens and the inspector's paper.
+            StatusHud status = SceneParts.Hud<StatusHud>("Status HUD", null, "Assets/UI/StatusHud.uxml", 0,
+                ("bladder", SceneParts.Load<BladderSettings>(BladderSettingsPath)), ("localizer", systems.Localizer));
+            if (cleaning != null)
+            {
+                SceneParts.Assign(status, ("cleaning", cleaning));
+            }
+
+            return SceneParts.Hud<MissionHud>("Mission HUD", null, "Assets/UI/MissionHud.uxml", 1,
                 ("play", play), ("input", systems.Input), ("localizer", systems.Localizer),
                 ("startTitleKey", startKey + ".title"), ("startBodyKey", startKey + ".body"));
+        }
 
         public static DialogueScript Dialogue(string name) => LoadDialogue<DialogueScript>(name);
 

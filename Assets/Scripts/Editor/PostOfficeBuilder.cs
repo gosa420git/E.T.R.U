@@ -44,7 +44,7 @@ namespace Etru.EditorTools
                 ("arrival", FirstPersonBuilder.Dialogue("PostArrival")),
                 ("clerkTalk", FirstPersonBuilder.Dialogue("PostClerk")));
 
-            FirstPersonBuilder.BuildHud(play, systems, "post.start");
+            FirstPersonBuilder.BuildHud(play, systems, "post.start", cleaning.Session);
         }
 
         private static Transform BuildHall()

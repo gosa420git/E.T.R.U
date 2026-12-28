@@ -71,7 +71,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 | `Assets/Scripts/Runtime/Dialogues` | Lines of a dialogue and how long they stay |
 | `Assets/Scripts/Runtime/Core` | Mouse lock, fades, scene names, shadow distance |
 | `Assets/Scripts/Runtime/Localization` | Serbian and English text |
-| `Assets/Scripts/Runtime/UI` | HUD (UI Toolkit). It only reads game state |
+| `Assets/Scripts/Runtime/UI` | HUD (UI Toolkit). It only reads game state. `StatusHud` keeps Gordan's money and bladder on the screen in every scene |
 | `Assets/Scripts/Editor` | Scene builders and web build |
 | `Assets/Data` | All tuning numbers and texts as ScriptableObjects |
 | `Assets/Tests/EditMode` | Tests for the rules |

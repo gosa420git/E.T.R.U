@@ -8,28 +8,6 @@
     font-size: 28px;
 }
 
-/* On the right, because the objective uses the upper left corner. */
-.status {
-    position: absolute;
-    right: 40px;
-    top: 36px;
-    width: 340px;
-    padding: 14px 22px 18px 22px;
-    background-color: rgba(20, 24, 30, 0.7);
-    border-radius: 14px;
-}
-
-.money {
-    font-size: 36px;
-    -unity-font-style: bold;
-    color: rgb(247, 209, 58);
-}
-
-.bladder-title {
-    margin-top: 8px;
-    font-size: 24px;
-}
-
 .bar {
     height: 22px;
     margin-top: 6px;
@@ -45,21 +23,6 @@
     bottom: 0;
     width: 0;
     background-color: rgb(247, 209, 58);
-}
-
-/* The line from which the bladder is ready for the next job. */
-.bar-ready {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background-color: rgb(255, 255, 255);
-}
-
-.bladder-text {
-    margin-top: 6px;
-    font-size: 24px;
-    -unity-text-align: middle-right;
 }
 
 .row {
