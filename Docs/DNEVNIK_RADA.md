@@ -4,6 +4,13 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-29 – Likovi dobili dubinu: fasete i senke u teksturi (Claude Duet, sesija iz oblaka)
+- Goša: Tripo likovi gledani spreda deluju ravno, ne vide se nos i obrazi, slike po kojima su pravljeni su oštrije. Proba na debelom panduru u dve verzije (glatko i fasete), Goša izabrao **fasete na sve**.
+- Uzrok: Tripo tekstura ima samo ravne boje bez senki, deo normala je bio izvrnut, a sobe imaju jako ravno ambijentalno svetlo (`RoomLightBuilder`, `AmbientMode.Flat` 0,76), pa se oblik gubi.
+- Nova skripta `Tools/Models/characters.py` (bpy 5.3.1): spaja delove, okreće normale napolje, fasetno senčenje (`--smooth` za glatko), peče dva sloja ambient occlusion u originalnu teksturu i blago je izoštrava; boje ostaju Tripo. Originali su u `Tools/Models/characters_source/`, skripta uvek kreće od njih (pokretanje: `python Tools/Models/characters.py [ime ...]`).
+- Obrađeno 16 likova u `Assets/Art/Models`: 8 pešaka, 6 pandura, `salterusa`, `gordan_flat_v9`. Policijski auto nije diran. Imena čvorova, materijala, veličina i orijentacija su ista, `.meta` fajlovi nisu menjani, pa scene ostaju povezane. Fajlovi su veći (oko 650 KB po liku, šalteruša 2 MB) jer fasete dupliraju temena.
+- Otvoreno: ravno ambijentalno svetlo u sobama nije menjano (moguća ispravka: Trilight ambijent, svetlije odozgo, tamnije odozdo); scene nisu ponovo pravljene ni gledane u Unityju (Unity ne postoji u oblaku).
+
 ## 2026-12-28 – Stalni prikaz novca i bešike (Claude Duet, sesija iz oblaka)
 - Goša: potreban je stalni indikator za bešiku i za novac.
 - Novi `UI/StatusHud.cs` + `Assets/UI/StatusHud.uxml/.uss`: dole levo, uvek na ekranu u svim scenama sa Gordanom (kancelarija, grad peške i u vožnji, pošta, pab, gazdina šolja). Pokazuje novac (`status.money`) i bešiku kao traku i „Bešika: X / 500 ml“ (`status.bladder`), SR/EN. Pravi ga `FirstPersonBuilder.BuildHud`, pa ga svaka scena dobija sama.

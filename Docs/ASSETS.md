@@ -19,6 +19,10 @@ Textures are embedded in each `.glb` file.
 - Concept: GPT Image 2.5, created in Tripo.
 - 3D model: Tripo.
 - Claude: cleaned up the texture with Python scripts (flat cartoon colours, face, eyes, eyelids, shirt, shoes). The red nose and the Tripo shoe shape were kept on purpose.
+- Claude Code: depth pass on 29 December 2026 (see above).
+
+### Depth pass on all Tripo characters (29 December 2026)
+Gordan, the clerk, the pedestrians and the police officers went through `Tools/Models/characters.py` (Claude Code, Blender's Python module bpy 5.3.1). It welds the parts Tripo split, turns the normals outward (Tripo had some inside out), shades the body faceted like the low-poly concept images, bakes two layers of ambient occlusion into the original texture (nose, eyes, chin, creases) and sharpens it a little. The colours and details of the Tripo texture stay. The untouched Tripo files are in `Tools/Models/characters_source/`, so the script always starts from them. The police car is not part of it.
 
 ### `wc_solja_v1.glb` — WC toilet
 - Concept: GPT Image 2.5, created in Tripo.
@@ -37,6 +41,7 @@ Textures are embedded in each `.glb` file.
 
 ### `salterusa.glb` — clerk of the post office
 - 3D model: Tripo, 28 December 2026 (original Tripo texture kept, 1024 px).
+- Claude Code: depth pass on 29 December 2026 (see above).
 - Orientation: looks along +Z, up is +Y, 1 unit tall. It has no skeleton.
 
 ### Pedestrians, police and the police car (`*-3Dmodel.glb`)
@@ -45,6 +50,7 @@ In the pub, `debeljko` is the bartender, and `deda` and `zena-kovrdzava` are gue
 Added on 28 December 2026. Concept views for each one (front, back, left, right) are in `Docs/Design/Modeli/`.
 - Concept: AI image model, created in Tripo.
 - 3D model: Tripo (original Tripo texture kept).
+- Claude Code: depth pass on 29 December 2026 for all of them except the police car (see above).
 
 | File | What it is |
 |---|---|
