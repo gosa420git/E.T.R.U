@@ -4,11 +4,18 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-28 – Obrisan duplikat šalteruše (Claude Duet, sesija iz oblaka)
+- Obrisani `Assets/Art/Models/salterusa-3Dmodel.glb` i njegov `.meta`, na Gošin zahtev.
+- Razlog: oblik i tekstura su bajt po bajt isti kao `salterusa.glb`; razlikuje se samo Tripo oznaka izvoza u JSON zaglavlju. Ništa u `Assets` nije koristilo GUID obrisanog fajla.
+- Scene i `PostOfficeBuilder.cs` i dalje koriste `salterusa.glb`. Slike pogleda `Docs/Design/Modeli/salterusa-*.png` ostaju.
+- `Docs/ASSETS.md`: uklonjen red za obrisani fajl (u tabeli sada 15 modela: 8 pešaka, 6 policajaca, policijsko vozilo).
+
 ## 2026-12-28 – Modeli pešaka i policije na GitHubu (Goša iz GitHub Desktopa + Claude Duet)
 - Lokalni folder `D:\Projekti\etru\E.T.R.U` je sada pravi git repo povezan sa `origin/main` (rezerva starog stanja: `D:\Projekti\etru-copy`). Lokalne izmenjene verzije praćenih fajlova bile su starije od GitHuba, pa je uzeta verzija sa GitHuba (`git restore .`).
 - Commit `240cc6a` (Goša): 16 modela u `Assets/Art/Models` (8 pešaka, 6 policajaca, policijsko vozilo, nova `salterusa-3Dmodel.glb`) i 62 slike pogleda u `Docs/Design/Modeli`.
 - `Docs/ASSETS.md` dopunjen tim modelima.
-- Otvoreno: uporediti `salterusa-3Dmodel.glb` (nova) sa `salterusa.glb` (koju koriste scene) i odlučiti koja ostaje. Modeli pešaka i policije još nisu u scenama.
+- ~~Otvoreno: uporediti `salterusa-3Dmodel.glb` (nova) sa `salterusa.glb` (koju koriste scene) i odlučiti koja ostaje.~~ Rešeno 28. 12.: isti model, duplikat obrisan (vidi unos iznad).
+- Otvoreno: modeli pešaka i policije još nisu u scenama.
 
 ## 2026-12-28 – .gitignore dopunjen, dodat ovaj dnevnik (Claude Duet, sesija iz oblaka)
 - `.gitignore` je već postojao (od 26. 12.); dopunjen standardnim Unity stavkama: `ExportedObj/`, `.gradle/`, `*.pidb`, `*.booproj`, `*.svd`, `*.userprefs`, `*.unityproj`, `*.opendb`, `*.VC.db`, `*.apk`, `*.aab`, `*.app`, `*.unitypackage`, Crashlytics fajlovi, `sysinfo.txt` i slično. Ništa već praćeno nije postalo ignorisano.
