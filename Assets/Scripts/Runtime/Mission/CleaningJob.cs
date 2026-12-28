@@ -9,7 +9,7 @@ namespace Etru.Mission
 {
     /// <summary>
     /// One toilet job inside a scene on foot: stepping up to the toilet, the cleaning, the inspector's paper
-    /// and the card after it. The mission of the scene decides when it starts and where Gordan goes after it.
+    /// with the pay, and the card after it. The mission of the scene decides when it starts and where Gordan goes after it.
     /// </summary>
     public sealed class CleaningJob : MonoBehaviour
     {
@@ -27,6 +27,8 @@ namespace Etru.Mission
         [Header("Settings")]
         [SerializeField] private MissionSettings missionSettings;
         [SerializeField] private ReportSettings reportSettings;
+        [Tooltip("Gordan gets money for this job. Cleaning up after the boss pays nothing.")]
+        [SerializeField] private bool isPaid = true;
 
         [Header("Texts")]
         [Tooltip("Localization key of the place written on the inspector's paper.")]
@@ -138,7 +140,11 @@ namespace Etru.Mission
 
             cleaningHud.SetActive(false);
             _stage = Stage.Report;
-            ReportReady?.Invoke(InspectionReport.Create(session.Score, session.FinishReason, reportSettings.Rules));
+            InspectionReport report = InspectionReport.Create(
+                session.Score, session.FinishReason, reportSettings.Rules, isPaid ? reportSettings.Wages : default);
+            Journey.Payday(report.Pay);
+            Journey.BladderMl = session.Bladder.CurrentMl;
+            ReportReady?.Invoke(report);
         }
 
         private void UpdateReport(float deltaTime)

@@ -15,3 +15,7 @@ MonoBehaviour:
   rules:
     passFrom: 60
     excellentFrom: 90
+  wages:
+    failed: 400
+    passed: 900
+    excellent: 1400

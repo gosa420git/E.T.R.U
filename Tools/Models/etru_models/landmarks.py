@@ -1,13 +1,14 @@
-"""The office of E.T.R.U and the post office from outside. Their origin is on the doorstep, as in CityBuilder.cs."""
+"""The office of E.T.R.U, the post office and the pub from outside. Their origin is on the doorstep, as in CityBuilder.cs."""
 from .kit import ball, box, join, lathe, reset, rounded, tube
 from .town import Face, awning, blob, colour, cooler, door, finish, flat_roof, glass, glow, rod, solid, walls, window
 
 CREAM, TEAL, ORANGE, BLUE, YELLOW = "f7efdd", "2f7f79", "e2703a", "2c5d96", "f0b440"
+GREEN, BRICK, OAK = "3d7a50", "c0623f", "7a4526"
 
 
 def build(models_folder):
     reset()
-    finish([join("Office", _office()), join("Post Office", _post_office())])
+    finish([join("Office", _office()), join("Post Office", _post_office()), join("Pub", _pub())])
 
 
 def _faces(width, depth):
@@ -145,3 +146,72 @@ def _letter_box(front, x):
             front.box(x, 1.2, (0.55, 0.75, 0.42), red, 0.15, 0.05),
             front.box(x, 1.42, (0.4, 0.06, 0.02), colour("2b2b2b"), 0.57),
             front.box(x, 1.15, (0.34, 0.22, 0.02), colour(YELLOW), 0.57)]
+
+
+def _pub():
+    """The pub "Kod pune bešike": a green wooden front with warm windows below and brick above."""
+    w, d, h = 16, 12, 7
+    middle, front, flanks = _faces(w, d)
+    frame, green, oak = colour(CREAM), colour(GREEN), colour(OAK)
+    parts = walls(w, d, h, colour(BRICK), green, 3.3, middle)
+    parts += flat_roof(w, d, h, green, middle)
+    parts += _entrance(front, oak)
+    # The frame around the sign.
+    parts.append(front.box(0, 4.2, (8.5, 2.5, 0.04), colour("2b2b2b")))
+    parts.append(front.box(0, 4.2, (8.9, 2.9, 0.03), colour(YELLOW)))
+    for side in (-1, 1):
+        parts += _pub_window(front, side * 4.6)
+        parts += awning(front, side * 4.6, 3.05, 4.2, green, frame, 1.2, 0.45)
+        for x in (2.3, 6.9):
+            parts += window(front, side * x, 5.6, frame, 1.3, 1.4, green, colour("e4553a"))
+        # Wooden pillars between the parts of the front.
+        for x in (1.55, 7.75):
+            parts.append(front.box(side * x, 1.65, (0.3, 3.3, 0.16), oak))
+        parts += _barrel(front.at(side * 1.95, 0, 0.55))
+    parts += _hanging_mug(front, 7.7)
+    for flank in flanks:
+        for x in (-3, 1.5):
+            parts += window(flank, x, 1.8, frame, 1.4, 1.4, plain=True)
+            parts += window(flank, x, 5.4, frame, 1.3, 1.4, plain=True)
+        parts += cooler(flank, 4.2, 4.0)
+    back = Face("back", d / 2, middle)
+    for x in (-5, 0, 5):
+        parts += window(back, x, 5.4, frame, 1.3, 1.4, plain=True)
+    return parts
+
+
+def _pub_window(front, x):
+    """A wide window with small panes. The warm light inside is painted on, so it shines in any weather."""
+    oak, warm = colour(OAK), glow()
+    width, height, y = 4.0, 1.7, 1.75
+    parts = [front.box(x, y, (width + 0.3, height + 0.3, 0.1), oak),
+             front.box(x, y, (width, height, 0.02), warm, 0.1),
+             front.box(x, y - height / 2 - 0.2, (width + 0.5, 0.12, 0.28), oak)]
+    for k in range(1, 4):
+        parts.append(front.box(x - width / 2 + width * k / 4, y, (0.06, height, 0.03), oak, 0.11))
+    parts.append(front.box(x, y + height * 0.2, (width, 0.06, 0.03), oak, 0.11))
+    return parts
+
+
+def _barrel(foot):
+    x, _, z = foot
+    oak, dark = colour(OAK), colour("2b2b2b")
+    parts = [lathe((x, 0, z), [(0, 0), (0.3, 0), (0.36, 0.45), (0.3, 0.9), (0, 0.9)], oak, 18)]
+    for y in (0.15, 0.75):
+        parts.append(lathe((x, y, z), [(0.33, 0), (0.33, 0.04)], dark, 18))
+    return parts
+
+
+def _hanging_mug(front, x):
+    """A beer mug on an iron arm, so the pub can be seen from far down the street."""
+    iron, glass_colour, foam = colour("2b2b2b"), colour("e9a830"), colour("fbf6e8")
+    arm = [front.at(x, 3.6, 0.0), front.at(x, 3.6, 1.2)]
+    parts = [rod(arm[0], 0.05, 0.1, iron, 8),
+             box(front.at(x, 3.6, 0.6), (0.06, 0.06, 1.2) if front.right[0] else (1.2, 0.06, 0.06), iron, 0)]
+    cup = front.at(x, 2.5, 1.1)
+    parts.append(lathe(cup, [(0, 0), (0.32, 0), (0.36, 0.7), (0, 0.7)], glass_colour, 18))
+    parts.append(lathe((cup[0], cup[1] + 0.7, cup[2]), [(0, 0), (0.38, 0), (0.42, 0.12), (0.25, 0.25), (0, 0.28)],
+                       foam, 18))
+    parts.append(blob((cup[0] + 0.45, cup[1] + 0.35, cup[2]), (0.12, 0.28, 0.08), glass_colour, 1, 0.05, 3))
+    parts.append(box((cup[0], 3.54, cup[2]), (0.03, 0.12, 0.03), iron, 0))
+    return parts

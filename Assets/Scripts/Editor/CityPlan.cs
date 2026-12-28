@@ -17,6 +17,7 @@ namespace Etru.EditorTools
         private const float WestStreet = -70f;
         private const float EastStreet = 72f;
         private const float OfficeStreet = -80f;
+        private const float SouthStreet = -124f;
 
         public static readonly Vector2[] Shore =
         {
@@ -40,7 +41,7 @@ namespace Etru.EditorTools
             new Vector2[]
             {
                 new(-298f, 104f), new(-293f, 60f), new(-240f, 0f), new(-183f, -60f), new(-145f, -108f),
-                new(WestStreet, -124f), new(EastStreet, -124f), new(122f, -98f), new(150f, -52f), new(162f, 0f)
+                new(WestStreet, SouthStreet), new(EastStreet, SouthStreet), new(122f, -98f), new(150f, -52f), new(162f, 0f)
             },
             // Ways to the bridges.
             new Vector2[] { new(-20f, 104f), new(-20f, 197f) },
@@ -60,6 +61,11 @@ namespace Etru.EditorTools
 
         public static readonly Vector2 OfficeFront = new(-8f, OfficeStreet + RoadHalfWidth + SidewalkWidth);
         public static readonly Vector2 PostFront = new(-94f, RoadHalfWidth + SidewalkWidth);
+        public static readonly Vector2 PubFront = new(107f, RoadHalfWidth + SidewalkWidth);
+
+        /// <summary>On the south part of the ring road, above the shore where the raft will lie.</summary>
+        public static readonly Vector2 RaftParking = new(50f, SouthStreet - LaneOffset);
+        public static readonly Vector2 RaftShore = new(56f, SouthStreet - RoadHalfWidth - SidewalkWidth - 4f);
 
         /// <summary>Their fronts look to the south, like the office and the post office.</summary>
         public static readonly Vector2[] Kiosks = { new(-56f, 10.4f), new(57f, OfficeStreet + 10.4f) };
@@ -73,6 +79,7 @@ namespace Etru.EditorTools
             (new Vector2(107f, 20f), 15f),   // Pub
             (new Vector2(229f, 60f), 18f),   // House
             (new Vector2(-105f, -90f), 18f), // Theatre
+            (new Vector2(56f, -152f), 14f),  // The way down to the raft
             (Kiosks[0], 3f), (Kiosks[1], 3f),
             (ToiletCabins[0], 1.5f), (ToiletCabins[1], 1.5f)
         };

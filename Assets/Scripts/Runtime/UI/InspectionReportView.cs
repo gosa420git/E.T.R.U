@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace Etru.UI
 {
-    /// <summary>The inspector's paper after a cleaning job, and the closing card behind it.</summary>
+    /// <summary>The inspector's paper after a cleaning job with the pay, and the closing card behind it.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class InspectionReportView : MonoBehaviour
     {
@@ -26,6 +26,7 @@ namespace Etru.UI
         private Label _title;
         private Label _place;
         private Label _total;
+        private Label _pay;
         private Label _stamp;
         private Label _remark;
         private Label _hint;
@@ -42,6 +43,7 @@ namespace Etru.UI
             _title = root.Q<Label>("title");
             _place = root.Q<Label>("place");
             _total = root.Q<Label>("total");
+            _pay = root.Q<Label>("pay");
             _stamp = root.Q<Label>("stamp");
             _remark = root.Q<Label>("remark");
             _hint = root.Q<Label>("hint");
@@ -94,6 +96,7 @@ namespace Etru.UI
             _title.text = localizer.Get("report.title");
             _place.text = localizer.Get(job.PlaceKey);
             _total.text = localizer.Format("report.total", _report.Total);
+            _pay.text = localizer.Format("report.pay", _report.Pay);
             _hint.text = localizer.Get("report.hint");
             _cardTitle.text = localizer.Get(job.CardTitleKey);
             _cardBody.text = localizer.Get(job.CardBodyKey);

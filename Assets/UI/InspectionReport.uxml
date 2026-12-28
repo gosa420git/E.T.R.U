@@ -5,7 +5,10 @@
             <ui:Label name="title" class="title" />
             <ui:Label name="place" class="place" />
             <ui:VisualElement name="rows" class="rows" />
-            <ui:Label name="total" class="total" />
+            <ui:VisualElement class="sum">
+                <ui:Label name="pay" class="pay" />
+                <ui:Label name="total" class="total" />
+            </ui:VisualElement>
             <ui:Label name="remark" class="remark" />
             <ui:Label name="stamp" class="stamp" />
             <ui:Label name="hint" class="hint" />

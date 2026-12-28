@@ -17,6 +17,7 @@ namespace Etru.EditorTools
             (OfficeBuilder.ScenePath, OfficeBuilder.Build),
             (CityBuilder.ScenePath, CityBuilder.Build),
             (PostOfficeBuilder.ScenePath, PostOfficeBuilder.Build),
+            (PubBuilder.ScenePath, PubBuilder.Build),
             // The morning before the theatre. The levels in between are not built yet.
             (OfficeBuilder.BossToiletScenePath, OfficeBuilder.BuildBossToilet)
         };
@@ -56,6 +57,16 @@ namespace Etru.EditorTools
             {
                 EditorSceneManager.OpenScene(OfficeBuilder.BossToiletScenePath);
                 EditorApplication.EnterPlaymode();
+            }
+        }
+
+        /// <summary>Only the pub, so the other scenes stay as they are.</summary>
+        [MenuItem("E.T.R.U/6. Create Pub Scene Only", priority = 6)]
+        public static void CreatePub()
+        {
+            if (SceneParts.CreateScene(PubBuilder.ScenePath, PubBuilder.Build))
+            {
+                PutIntoBuild();
             }
         }
 

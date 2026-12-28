@@ -15,6 +15,9 @@ namespace Etru.Mission
         private bool _isWaiting;
         private float _time;
 
+        /// <summary>When it rings and when it is quiet. A mobile phone rings in the same rhythm.</summary>
+        public RingPattern Pattern => settings.Pattern;
+
         /// <summary>It makes noise in this moment. Between two rings it is quiet.</summary>
         public bool IsRinging => _isWaiting && settings.Pattern.IsRingingAt(_time);
 

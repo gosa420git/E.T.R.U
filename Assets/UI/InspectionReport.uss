@@ -103,6 +103,20 @@
     -unity-text-align: middle-right;
 }
 
+/* The pay on the left, the points on the right. */
+.sum {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.pay {
+    flex-grow: 1;
+    font-size: 34px;
+    -unity-font-style: bold;
+    -unity-text-align: lower-left;
+    color: rgb(34, 130, 70);
+}
+
 .remark {
     margin-top: 10px;
     max-width: 520px;

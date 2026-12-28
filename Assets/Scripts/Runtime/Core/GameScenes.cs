@@ -8,6 +8,7 @@ namespace Etru.Core
         public const string Office = "Office";
         public const string City = "City";
         public const string PostOffice = "PostOffice";
+        public const string Pub = "Pub";
 
         /// <summary>The office on the morning before the theatre, with the boss's dirty toilet.</summary>
         public const string BossToilet = "BossToilet";

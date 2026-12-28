@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="PubHud.uss" />
+    <ui:VisualElement name="pub" class="pub hidden" picking-mode="Ignore">
+        <ui:VisualElement class="status" picking-mode="Ignore">
+            <ui:Label name="money" class="money" />
+            <ui:Label name="bladder-title" class="bladder-title" />
+            <ui:VisualElement class="bar" picking-mode="Ignore">
+                <ui:VisualElement name="bladder-fill" class="bar-fill" />
+                <ui:VisualElement name="bladder-ready" class="bar-ready" />
+            </ui:VisualElement>
+            <ui:Label name="bladder-text" class="bladder-text" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row row--ring" picking-mode="Ignore">
+            <ui:Label name="ring" class="ring hidden" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row row--beer" picking-mode="Ignore">
+            <ui:VisualElement name="beer" class="beer hidden" picking-mode="Ignore">
+                <ui:Label name="beer-name" class="beer-name" />
+                <ui:Label name="beer-info" class="beer-info" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="row row--message" picking-mode="Ignore">
+            <ui:VisualElement name="drink" class="drink hidden" picking-mode="Ignore">
+                <ui:Label name="drink-text" class="drink-text" />
+                <ui:VisualElement class="bar bar--drink" picking-mode="Ignore">
+                    <ui:VisualElement name="drink-fill" class="bar-fill bar-fill--drink" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="message" class="message hidden" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

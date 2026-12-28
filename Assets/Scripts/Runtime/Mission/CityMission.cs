@@ -1,6 +1,6 @@
 using System;
 using Etru.Core;
-using Etru.Dialogues;
+using Etru.Driving;
 using Etru.Mission.Ride;
 using Etru.Route;
 using Etru.Walking;
@@ -8,34 +8,47 @@ using UnityEngine;
 
 namespace Etru.Mission
 {
-    /// <summary>The way to a job: from the office door into the van, through the city and to the next door.</summary>
+    /// <summary>The way to the next place of the story: into the van, through the city and to the next door.</summary>
     public sealed class CityMission : MonoBehaviour
     {
         [SerializeField] private RouteSettings settings;
         [SerializeField] private FirstPersonPlay play;
         [SerializeField] private PointerLock pointerLock;
         [SerializeField] private VanRide ride;
-        [SerializeField] private Transform van;
+        [SerializeField] private Walker walker;
+        [SerializeField] private Van van;
         [SerializeField] private GoalMarker marker;
-        [SerializeField] private DialogueScript departure;
-        [SerializeField] private DialogueScript arrival;
 
-        [Header("Places")]
+        [Tooltip("The mark above the van.")]
         [SerializeField] private Transform vanMark;
-        [SerializeField] private Transform parking;
-        [SerializeField] private Transform doorMark;
-        [SerializeField] private Interactable door;
+        [Tooltip("One for each leg of the journey. Journey.Current picks one of them.")]
+        [SerializeField] private CityDestination[] destinations = Array.Empty<CityDestination>();
 
+        private CityDestination _destination;
         private Goal? _goal;
         private bool _hasDeparted;
         private bool _hasArrived;
         private bool _isLeaving;
 
+        private void Awake() => _destination = Pick(Journey.Current);
+
         private void OnEnable() => play.Used += OnUsed;
 
         private void OnDisable() => play.Used -= OnUsed;
 
-        private void Start() => UpdateGoal();
+        private void Start()
+        {
+            foreach (CityDestination destination in destinations)
+            {
+                if (destination.Door != null)
+                {
+                    destination.Door.IsAvailable = false;
+                }
+            }
+
+            PlaceAtStart();
+            UpdateGoal();
+        }
 
         private void Update()
         {
@@ -50,7 +63,7 @@ namespace Etru.Mission
             {
                 if (play.Fade.IsDark)
                 {
-                    GameScenes.Continue(GameScenes.PostOffice, pointerLock);
+                    Leave();
                 }
 
                 return;
@@ -59,9 +72,35 @@ namespace Etru.Mission
             UpdateGoal();
         }
 
+        private CityDestination Pick(Journey.Leg leg)
+        {
+            foreach (CityDestination destination in destinations)
+            {
+                if (destination.Leg == leg)
+                {
+                    return destination;
+                }
+            }
+
+            return destinations[0];
+        }
+
+        /// <summary>Gordan and the van start in front of the place he comes from.</summary>
+        private void PlaceAtStart()
+        {
+            Transform vanStart = _destination.VanStart;
+            van.PlaceAt(vanStart.position, vanStart.rotation);
+
+            // The body of the walker only follows a new position while it is switched off.
+            walker.gameObject.SetActive(false);
+            walker.StandAt(_destination.WalkerStart.position, _destination.WalkerStart.eulerAngles.y);
+            walker.gameObject.SetActive(true);
+        }
+
         private void UpdateGoal()
         {
-            bool isVanThere = RouteRules.Distance(van.position, parking.position) <= settings.ParkingRadius;
+            Transform parking = _destination.Parking;
+            bool isVanThere = RouteRules.Distance(van.transform.position, parking.position) <= settings.ParkingRadius;
             Goal goal = RouteRules.Next(ride.IsInVan, isVanThere);
             if (goal == _goal)
             {
@@ -69,13 +108,18 @@ namespace Etru.Mission
             }
 
             _goal = goal;
-            door.IsAvailable = goal == Goal.Enter;
+            Interactable door = _destination.Door;
+            if (door != null)
+            {
+                door.IsAvailable = goal == Goal.Enter;
+            }
+
             (string objective, Transform place) = goal switch
             {
                 Goal.GetIn => ("objective.van", vanMark),
-                Goal.Drive => ("objective.drive", parking),
+                Goal.Drive => (_destination.DriveKey, parking),
                 Goal.GetOut => ("objective.getOut", parking),
-                Goal.Enter => ("objective.postDoor", doorMark),
+                Goal.Enter => (_destination.EnterKey, _destination.transform),
                 _ => throw new ArgumentOutOfRangeException()
             };
             play.ObjectiveKey = objective;
@@ -89,23 +133,25 @@ namespace Etru.Mission
             if (goal == Goal.Drive && !_hasDeparted)
             {
                 _hasDeparted = true;
-                play.Dialogue.Play(departure.Lines);
+                play.Dialogue.Play(_destination.Departure.Lines);
             }
             else if (goal == Goal.Enter && !_hasArrived)
             {
                 _hasArrived = true;
-                play.Dialogue.Play(arrival.Lines);
+                play.Dialogue.Play(_destination.Arrival.Lines);
             }
         }
 
         private void OnUsed(Interactable thing)
         {
-            if (thing == door && !_isLeaving)
+            if (thing == _destination.Door && thing != null && !_isLeaving)
             {
                 _isLeaving = true;
                 play.CanWalk = false;
                 play.Fade.GoDark();
             }
         }
+
+        private void Leave() => GameScenes.Continue(_destination.Scene, pointerLock);
     }
 }

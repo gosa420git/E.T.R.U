@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 065cba17a3ad4c50b4edd19fa8bbe781, type: 3}
+  m_Name: PubSettings
+  m_EditorClassIdentifier: 
+  beers:
+  - nameKey: beer.light
+    price: 200
+    fillMl: 90
+  - nameKey: beer.bottled
+    price: 250
+    fillMl: 110
+  - nameKey: beer.draft
+    price: 300
+    fillMl: 140
+  - nameKey: beer.wheat
+    price: 380
+    fillMl: 180
+  - nameKey: beer.dark
+    price: 450
+    fillMl: 230
+  bladder: {fileID: 11400000, guid: 64e68701239939d6b9ef75f0aed8b9da, type: 2}
+  drinkSeconds: 3.5
+  readyFill: 0.8
+  fullFill: 0.97
+  beersBeforeCall: 1
+  callDelaySeconds: 2.5
+  mobileChance: 0.5
+  messageSeconds: 2.2
+  testDinars: 1200

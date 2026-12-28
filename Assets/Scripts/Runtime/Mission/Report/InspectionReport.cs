@@ -6,18 +6,23 @@ namespace Etru.Mission.Report
     /// <summary>What the outside inspector writes down after a job.</summary>
     public sealed class InspectionReport
     {
-        private InspectionReport(IReadOnlyList<ReportRow> rows, int total, Verdict verdict)
+        private InspectionReport(IReadOnlyList<ReportRow> rows, int total, Verdict verdict, int pay)
         {
             Rows = rows;
             Total = total;
             Verdict = verdict;
+            Pay = pay;
         }
 
         public IReadOnlyList<ReportRow> Rows { get; }
         public int Total { get; }
         public Verdict Verdict { get; }
 
-        public static InspectionReport Create(CleaningScore score, FinishReason reason, ReportRules rules)
+        /// <summary>Dinars that Gordan gets for the job.</summary>
+        public int Pay { get; }
+
+        public static InspectionReport Create(
+            CleaningScore score, FinishReason reason, ReportRules rules, WageRules wages = default)
         {
             var rows = new[]
             {
@@ -27,7 +32,8 @@ namespace Etru.Mission.Report
                 new ReportRow("report.cover", score.CoverPenalty == 0, -score.CoverPenalty),
                 new ReportRow("report.time", reason != FinishReason.OutOfTime, 0)
             };
-            return new InspectionReport(rows, score.Total, VerdictFor(score.Total, rules));
+            Verdict verdict = VerdictFor(score.Total, rules);
+            return new InspectionReport(rows, score.Total, verdict, wages.PayFor(verdict));
         }
 
         private static Verdict VerdictFor(int total, ReportRules rules)

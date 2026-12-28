@@ -2,7 +2,7 @@ using System;
 
 namespace Etru.Cleaning
 {
-    /// <summary>The ammunition: a tank that drains while the stream is on.</summary>
+    /// <summary>The ammunition: a tank that drains while the stream is on and fills up with beer.</summary>
     public sealed class Bladder
     {
         public Bladder(float capacityMl, float startMl)
@@ -27,6 +27,14 @@ namespace Etru.Cleaning
             float drained = Math.Clamp(requestedMl, 0f, CurrentMl);
             CurrentMl -= drained;
             return drained;
+        }
+
+        /// <summary>Adds up to the requested amount and returns what still fitted in.</summary>
+        public float Add(float requestedMl)
+        {
+            float added = Math.Clamp(requestedMl, 0f, CapacityMl - CurrentMl);
+            CurrentMl += added;
+            return added;
         }
     }
 }

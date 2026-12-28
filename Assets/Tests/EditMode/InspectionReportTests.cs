@@ -38,6 +38,16 @@ namespace Etru.Tests
         }
 
         [Test]
+        public void Pay_FollowsTheVerdict()
+        {
+            var misses = new MissTracker();
+            InspectionReport report = InspectionReport.Create(
+                new CleaningScore(ScoreRules.Default, 1f, misses), FinishReason.Clean, Rules, WageRules.Default);
+
+            Assert.That(report.Pay, Is.EqualTo(WageRules.Default.excellent));
+        }
+
+        [Test]
         public void OutOfTime_CrossesOutTimeAndCleaning()
         {
             InspectionReport report = Report(0.4f, 0f, FinishReason.OutOfTime);

@@ -31,6 +31,9 @@ namespace Etru.Mission
         /// <summary>The player used the thing he was looking at.</summary>
         public event Action<Interactable> Used;
 
+        /// <summary>The player pressed the use key while he looked at nothing and <see cref="HintKey"/> was set.</summary>
+        public event Action HintUsed;
+
         public PlayState State { get; private set; } = PlayState.WaitingForClick;
         public DialoguePlayer Dialogue { get; private set; }
         public Fade Fade { get; private set; }
@@ -55,6 +58,7 @@ namespace Etru.Mission
 
         private void Awake()
         {
+            Journey.EnterScene(gameObject.scene.name);
             _probe = new InteractionProbe(walkSettings.Interaction, walker.transform);
             Fade = new Fade(missionSettings.FadeSeconds);
             Dialogue = new DialoguePlayer(dialogueSettings.Pace, localizer.Get);
@@ -139,9 +143,18 @@ namespace Etru.Mission
             }
 
             Focus = _probe.Find(walker.Eyes, deltaTime);
-            if (Focus != null && input.InteractPressed)
+            if (!input.InteractPressed)
+            {
+                return;
+            }
+
+            if (Focus != null)
             {
                 Used?.Invoke(Focus);
+            }
+            else if (HintKey != null)
+            {
+                HintUsed?.Invoke();
             }
         }
 

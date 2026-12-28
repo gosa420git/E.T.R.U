@@ -1,0 +1,132 @@
+.pub {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: rgb(255, 255, 255);
+    font-size: 28px;
+}
+
+/* On the right, because the objective uses the upper left corner. */
+.status {
+    position: absolute;
+    right: 40px;
+    top: 36px;
+    width: 340px;
+    padding: 14px 22px 18px 22px;
+    background-color: rgba(20, 24, 30, 0.7);
+    border-radius: 14px;
+}
+
+.money {
+    font-size: 36px;
+    -unity-font-style: bold;
+    color: rgb(247, 209, 58);
+}
+
+.bladder-title {
+    margin-top: 8px;
+    font-size: 24px;
+}
+
+.bar {
+    height: 22px;
+    margin-top: 6px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background-color: rgb(247, 209, 58);
+}
+
+/* The line from which the bladder is ready for the next job. */
+.bar-ready {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: rgb(255, 255, 255);
+}
+
+.bladder-text {
+    margin-top: 6px;
+    font-size: 24px;
+    -unity-text-align: middle-right;
+}
+
+.row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    align-items: center;
+}
+
+.row--ring {
+    top: 180px;
+}
+
+.row--beer {
+    top: 38%;
+}
+
+.row--message {
+    top: 66%;
+}
+
+.ring {
+    font-size: 84px;
+    -unity-font-style: bold;
+    color: rgb(247, 209, 58);
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.9);
+}
+
+.beer {
+    padding: 10px 26px;
+    align-items: center;
+    background-color: rgba(20, 24, 30, 0.75);
+    border-radius: 14px;
+}
+
+.beer-name {
+    font-size: 34px;
+    -unity-font-style: bold;
+}
+
+.beer-info {
+    font-size: 28px;
+    color: rgb(247, 209, 58);
+}
+
+.drink {
+    width: 420px;
+    padding: 12px 24px 16px 24px;
+    align-items: stretch;
+    background-color: rgba(20, 24, 30, 0.75);
+    border-radius: 14px;
+}
+
+.drink-text {
+    font-size: 30px;
+    -unity-text-align: middle-center;
+}
+
+.message {
+    padding: 10px 24px;
+    font-size: 32px;
+    -unity-font-style: bold;
+    color: rgb(255, 120, 100);
+    background-color: rgba(20, 24, 30, 0.8);
+    border-radius: 14px;
+}
+
+.hidden {
+    display: none;
+}

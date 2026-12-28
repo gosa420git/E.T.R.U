@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Etru.Mission
 {
-    /// <summary>The first job: find the toilet at the end of the hall, clean it and get the inspector's paper.</summary>
+    /// <summary>The first job: find the toilet at the end of the hall, clean it, get the inspector's paper, then off to the pub.</summary>
     public sealed class PostOfficeMission : MonoBehaviour
     {
         [SerializeField] private FirstPersonPlay play;
@@ -42,7 +42,8 @@ namespace Etru.Mission
 
             if (job.IsDone)
             {
-                GameScenes.Continue(GameScenes.Office, pointerLock);
+                Journey.Current = Journey.Leg.ToPub;
+                GameScenes.Continue(GameScenes.City, pointerLock);
                 return;
             }
 

@@ -88,7 +88,7 @@ namespace Etru.EditorTools
             var missionObject = new GameObject("Boss Toilet Mission");
             FirstPersonPlay play = FirstPersonBuilder.BuildPlay(missionObject, systems, walker);
             CleaningJob job = CleaningJobBuilder.Build(missionObject, play, systems, walker, cleaning,
-                "report.place.bossToilet", "bossToilet.end");
+                "report.place.bossToilet", "bossToilet.end", isPaid: false);
             SceneParts.Assign(missionObject.AddComponent<BossToiletMission>(),
                 ("play", play),
                 ("pointerLock", systems.PointerLock),

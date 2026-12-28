@@ -116,8 +116,8 @@ MonoBehaviour:
     serbian: "Prvi posao je gotov"
     english: "First job done"
   - key: end.body
-    serbian: "Be\u0161ika je prazna. Slede\u0107a stanica: pub.\nPub sti\u017ee uskoro.\n\nKlikni za povratak u kancelariju.   |   R: ponovi \u010di\u0161\u0107enje"
-    english: "The bladder is empty. Next stop: the pub.\nThe pub is coming soon.\n\nClick to go back to the office.   |   R: clean again"
+    serbian: "Be\u0161ika je prazna, a d\u017eep pun. Slede\u0107a stanica: pab.\n\nKlikni da krene\u0161 u pab.   |   R: ponovi \u010di\u0161\u0107enje"
+    english: "The bladder is empty and the pocket is full. Next stop: the pub.\n\nClick to go to the pub.   |   R: clean again"
   - key: officeIntro.1
     serbian: "U ovom gradu svi seru, a niko ne pere \u0161olju za sobom."
     english: "In this city, everybody shits, and nobody cleans the toilet after."
@@ -208,3 +208,147 @@ MonoBehaviour:
   - key: cityArrival.1
     serbian: "Parkirano kao u ud\u017ebeniku. Idemo na posao."
     english: "Parked like in the textbook. Time to work."
+  - key: speaker.boss
+    serbian: "\u0160ef"
+    english: "Boss"
+  - key: speaker.bartender
+    serbian: "Konobar"
+    english: "Bartender"
+  - key: pub.start.title
+    serbian: "Pab \u201eKod pune be\u0161ike\u201c"
+    english: "The Full Bladder pub"
+  - key: pub.start.body
+    serbian: "Klikni da nastavi\u0161.\n\nWASD: hodanje   |   Mi\u0161: pogled   |   E: koristi   |   P: pauza"
+    english: "Click to continue.\n\nWASD: walk   |   Mouse: look   |   E: use   |   P: pause"
+  - key: objective.drivePub
+    serbian: "odvezi se do paba"
+    english: "drive to the pub"
+  - key: objective.pubDoor
+    serbian: "u\u0111i u pab"
+    english: "go into the pub"
+  - key: use.pubDoor
+    serbian: "u\u0111i u pab"
+    english: "go into the pub"
+  - key: objective.driveRaft
+    serbian: "odvezi se do splava na ju\u017enoj obali"
+    english: "drive to the raft on the south shore"
+  - key: objective.raftSoon
+    serbian: "splav sti\u017ee uskoro, ovde se igra zasad zavr\u0161ava"
+    english: "the raft is coming soon, for now the game ends here"
+  - key: objective.beer
+    serbian: "naru\u010di pivo na \u0161anku"
+    english: "order a beer at the bar"
+  - key: objective.answer
+    serbian: "javi se na telefon"
+    english: "answer the phone"
+  - key: objective.fillUp
+    serbian: "napuni be\u0161iku, pa kreni na splav"
+    english: "fill up your bladder, then go to the raft"
+  - key: objective.raft
+    serbian: "be\u0161ika je spremna, kreni na splav"
+    english: "your bladder is ready, go to the raft"
+  - key: use.beer.light
+    serbian: "popij svetlo pivo"
+    english: "drink a light beer"
+  - key: use.beer.bottled
+    serbian: "popij fla\u0161irano pivo"
+    english: "drink a bottled beer"
+  - key: use.beer.draft
+    serbian: "popij to\u010deno pivo"
+    english: "drink a draft beer"
+  - key: use.beer.wheat
+    serbian: "popij p\u0161eni\u010dno pivo"
+    english: "drink a wheat beer"
+  - key: use.beer.dark
+    serbian: "popij tamno pivo"
+    english: "drink a dark beer"
+  - key: beer.light
+    serbian: "Svetlo pivo"
+    english: "Light beer"
+  - key: beer.bottled
+    serbian: "Fla\u0161irano pivo"
+    english: "Bottled beer"
+  - key: beer.draft
+    serbian: "To\u010deno pivo"
+    english: "Draft beer"
+  - key: beer.wheat
+    serbian: "P\u0161eni\u010dno pivo"
+    english: "Wheat beer"
+  - key: beer.dark
+    serbian: "Tamno pivo"
+    english: "Dark beer"
+  - key: use.bartender
+    serbian: "popri\u010daj sa konobarom"
+    english: "talk to the bartender"
+  - key: use.leavePub
+    serbian: "kreni na splav"
+    english: "go to the raft"
+  - key: use.mobile
+    serbian: "javi se na mobilni"
+    english: "answer your mobile"
+  - key: phone.mobileRing
+    serbian: "BZZZ! BZZZ!"
+    english: "BZZZ! BZZZ!"
+  - key: pub.money
+    serbian: "{0} din"
+    english: "{0} din"
+  - key: pub.bladder
+    serbian: "Be\u0161ika"
+    english: "Bladder"
+  - key: pub.bladderMl
+    serbian: "{0} / {1} ml"
+    english: "{0} / {1} ml"
+  - key: pub.beerInfo
+    serbian: "{0} din   |   +{1} ml u be\u0161iku"
+    english: "{0} din   |   +{1} ml to the bladder"
+  - key: pub.drinking
+    serbian: "Glu, glu, glu..."
+    english: "Gulp, gulp, gulp..."
+  - key: pub.noMoney
+    serbian: "Nema\u0161 dovoljno para za ovo pivo."
+    english: "Not enough money for this beer."
+  - key: pub.full
+    serbian: "Be\u0161ika je puna. Ni kap vi\u0161e."
+    english: "The bladder is full. Not one more drop."
+  - key: report.pay
+    serbian: "Isplata: {0} din"
+    english: "Pay: {0} din"
+  - key: pubDeparture.1
+    serbian: "Posao zavr\u0161en, municija potro\u0161ena. Pab je niz ulicu, na istoku."
+    english: "Job done, ammo spent. The pub is down the street, to the east."
+  - key: pubArrival.1
+    serbian: "\u201eKod pune be\u0161ike\u201c. Jedina benzinska pumpa kojoj verujem."
+    english: "The Full Bladder. The only petrol station I trust."
+  - key: pubEntrance.1
+    serbian: "Za slede\u0107i posao treba mi pun rezervoar. Kre\u0107e to\u010denje."
+    english: "The next job needs a full tank. Time to refuel."
+  - key: pubBartender.1
+    serbian: "Izvoli, majstore. Sve \u0161to to\u010dimo je na \u0161anku, cene su na tabli."
+    english: "What'll it be, chief? Everything we pour is on the bar, the prices are on the board."
+  - key: pubBartender.2
+    serbian: "Daj ne\u0161to \u0161to brzo puni. Imam posla."
+    english: "Something that fills up fast. I've got work to do."
+  - key: pubBartender.3
+    serbian: "Skuplje pivo, manje tura. Br\u017ee si gotov."
+    english: "Dearer beer, fewer rounds. You're out of here quicker."
+  - key: pubCall.mobile
+    serbian: "Gde si ti? \u0160to nisi u kancelariji?"
+    english: "Where are you? Why aren't you at the office?"
+  - key: pubCall.landline
+    serbian: "Znao sam da si u pabu kad nisi u kancu."
+    english: "I knew you'd be at the pub if you're not at the office."
+  - key: pubCall.2
+    serbian: "Svratio sam samo da napunim be\u0161iku. Tek sam zavr\u0161io u po\u0161ti."
+    english: "I only stopped by to fill my bladder. I just finished at the post office."
+  - key: pubCall.3
+    serbian: "Ne zanima me. Odmah da si po\u0161ao na splav [IME SPLAVA]."
+    english: "I don't care. Get to the raft [RAFT NAME] right now."
+  - key: pubCall.4
+    serbian: "[PRIVREMENO] Da ne volim ovaj posao, odavno bih mu dao otkaz."
+    english: "[TEMPORARY] If I didn't love this job, I'd have quit on him long ago."
+  - key: raftDeparture.1
+    serbian: "Splav je na ju\u017enoj obali. Be\u0161ika puna, idemo."
+    english: "The raft is on the south shore. Bladder full, let's go."
+  - key: raftArrival.1
+    serbian: "Splav jo\u0161 nije usidren. Ovaj deo igre sti\u017ee uskoro."
+    english: "The raft isn't moored yet. This part of the game is coming soon."

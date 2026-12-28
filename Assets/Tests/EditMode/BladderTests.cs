@@ -25,6 +25,16 @@ namespace Etru.Tests
         }
 
         [Test]
+        public void Add_FillsUpToCapacity()
+        {
+            var bladder = new Bladder(500f, 450f);
+
+            Assert.That(bladder.Add(100f), Is.EqualTo(50f));
+            Assert.That(bladder.Fill, Is.EqualTo(1f));
+            Assert.That(bladder.Add(-20f), Is.EqualTo(0f));
+        }
+
+        [Test]
         public void Start_IsLimitedToCapacity()
         {
             Assert.That(new Bladder(500f, 900f).CurrentMl, Is.EqualTo(500f));

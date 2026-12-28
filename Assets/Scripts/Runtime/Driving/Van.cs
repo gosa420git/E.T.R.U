@@ -50,6 +50,15 @@ namespace Etru.Driving
             }
         }
 
+        /// <summary>Puts the parked van somewhere else, for example in front of the place where the story goes on.</summary>
+        public void PlaceAt(Vector3 position, Quaternion rotation)
+        {
+            Park();
+            transform.SetPositionAndRotation(position, rotation);
+            _body.position = position;
+            _body.rotation = rotation;
+        }
+
         public void Park()
         {
             Hold();

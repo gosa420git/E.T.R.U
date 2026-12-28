@@ -6,7 +6,10 @@ namespace Etru.Mission.Report
     public sealed class ReportSettings : ScriptableObject
     {
         [SerializeField] private ReportRules rules = ReportRules.Default;
+        [Tooltip("Dinars the job pays by the verdict.")]
+        [SerializeField] private WageRules wages = WageRules.Default;
 
         public ReportRules Rules => rules;
+        public WageRules Wages => wages;
     }
 }

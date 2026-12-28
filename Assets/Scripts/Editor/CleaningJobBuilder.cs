@@ -12,8 +12,9 @@ namespace Etru.EditorTools
         /// <param name="mission">The object of the scene's mission. The job is added to it.</param>
         /// <param name="placeKey">Localization key of the place written on the inspector's paper.</param>
         /// <param name="cardKey">Prefix of the localization keys of the card after the paper.</param>
+        /// <param name="isPaid">Gordan gets money for the job, by the inspector's verdict.</param>
         public static CleaningJob Build(GameObject mission, FirstPersonPlay play, SceneSystems systems, Walker walker,
-            CleaningRig cleaning, string placeKey, string cardKey)
+            CleaningRig cleaning, string placeKey, string cardKey, bool isPaid = true)
         {
             // The job switches it on when he stands at the toilet.
             cleaning.Root.SetActive(false);
@@ -22,6 +23,7 @@ namespace Etru.EditorTools
             SceneParts.Assign(job,
                 ("missionSettings", SceneParts.Load<MissionSettings>("Assets/Data/Mission/MissionSettings.asset")),
                 ("reportSettings", SceneParts.Load<ReportSettings>("Assets/Data/Mission/ReportSettings.asset")),
+                ("isPaid", isPaid),
                 ("placeKey", placeKey),
                 ("cardTitleKey", cardKey + ".title"),
                 ("cardBodyKey", cardKey + ".body"),
