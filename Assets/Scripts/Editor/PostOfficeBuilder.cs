@@ -16,6 +16,7 @@ namespace Etru.EditorTools
         private const float HallCentreZ = ToiletRoomBuilder.FrontZ - HallDepth * 0.5f;
         private const float DoorWidth = 0.95f;
         private const float DoorHeight = 2.1f;
+        private const float ClerkHeight = 1.8f;
 
         public static void Build()
         {
@@ -126,16 +127,16 @@ namespace Etru.EditorTools
                 new Vector3(2.1f, 0.55f, HallCentreZ), new Vector3(0.56f, 1.1f, 4f));
         }
 
-        /// <summary>The placeholder for the clerk. She stands behind the gap in the glass.</summary>
+        /// <summary>The clerk. She stands behind the gap in the glass and looks at the customers.</summary>
         private static Interactable BuildClerk(Transform hall)
         {
             GameObject clerk = SceneParts.Child("Clerk", hall, new Vector3(2.75f, 0f, HallCentreZ - 0.4f));
-            SceneParts.Primitive(PrimitiveType.Capsule, "Body", clerk.transform,
-                new Vector3(0f, 0.8f, 0f), new Vector3(0.45f, 0.75f, 0.45f),
-                SceneParts.Load<Material>("Assets/Materials/DoorBlue.mat"));
-            SceneParts.Primitive(PrimitiveType.Sphere, "Head", clerk.transform,
-                new Vector3(0f, 1.65f, 0f), Vector3.one * 0.28f,
-                SceneParts.Load<Material>("Assets/Materials/Skin.mat"));
+            Transform model = RoomModelBuilder.Place("salterusa", clerk.transform);
+            model.localRotation = Quaternion.Euler(0f, -90f, 0f) * model.localRotation;
+            // The model is one unit tall.
+            model.localScale *= ClerkHeight;
+            RoomModelBuilder.Blocker("Body", clerk.transform,
+                new Vector3(0f, ClerkHeight * 0.5f, 0f), new Vector3(0.6f, ClerkHeight, 0.9f));
             // Fills the gap in the glass, so that she can be talked to across the counter.
             RoomModelBuilder.Blocker("Talk Area", clerk.transform,
                 new Vector3(-0.65f, 1.4f, 0f), new Vector3(0.5f, 0.7f, 1f));

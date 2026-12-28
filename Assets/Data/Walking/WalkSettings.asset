@@ -18,5 +18,9 @@ MonoBehaviour:
     degreesPerPixel: 0.09
     minPitch: -75
     maxPitch: 70
-  reach: 2.1
+  interaction:
+    reach: 2.3
+    aimRadius: 0.18
+    keepReach: 0.35
+    keepSeconds: 0.2
   stepUpSeconds: 0.9

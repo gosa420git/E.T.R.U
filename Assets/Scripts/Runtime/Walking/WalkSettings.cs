@@ -6,13 +6,12 @@ namespace Etru.Walking
     public sealed class WalkSettings : ScriptableObject
     {
         [SerializeField] private WalkRules rules = WalkRules.Default;
-        [Tooltip("How far away he can reach things, in metres from his eyes.")]
-        [SerializeField, Min(0.1f)] private float reach = 2.1f;
+        [SerializeField] private InteractionRules interaction = InteractionRules.Default;
         [Tooltip("Seconds to step up to the toilet and look down before the cleaning starts.")]
         [SerializeField, Min(0.01f)] private float stepUpSeconds = 0.9f;
 
         public WalkRules Rules => rules;
-        public float Reach => reach;
+        public InteractionRules Interaction => interaction;
         public float StepUpSeconds => stepUpSeconds;
     }
 }

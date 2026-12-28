@@ -55,7 +55,7 @@ namespace Etru.Mission
 
         private void Awake()
         {
-            _probe = new InteractionProbe(walkSettings.Reach);
+            _probe = new InteractionProbe(walkSettings.Interaction, walker.transform);
             Fade = new Fade(missionSettings.FadeSeconds);
             Dialogue = new DialoguePlayer(dialogueSettings.Pace, localizer.Get);
         }
@@ -126,17 +126,29 @@ namespace Etru.Mission
             Dialogue.Tick(deltaTime);
             if (!IsOnFoot)
             {
-                Focus = null;
+                LoseFocus();
                 return;
             }
 
             walker.Tick(CanWalk ? input.Move : Vector2.zero, input.ReadLook(deltaTime), deltaTime);
 
-            Focus = CanWalk ? _probe.Find(walker.Eyes) : null;
+            if (!CanWalk)
+            {
+                LoseFocus();
+                return;
+            }
+
+            Focus = _probe.Find(walker.Eyes, deltaTime);
             if (Focus != null && input.InteractPressed)
             {
                 Used?.Invoke(Focus);
             }
+        }
+
+        private void LoseFocus()
+        {
+            Focus = null;
+            _probe.Forget();
         }
 
         private void Pause()
