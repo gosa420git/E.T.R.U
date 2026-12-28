@@ -1,6 +1,7 @@
-"""Gordan's office. He starts in front of the desk and the exit is behind him.
+"""The office of E.T.R.U. Gordan starts in front of the boss's desk and the exit is behind him.
 
 The boss's toilet stands in the room itself, with its back to the back wall and nothing around it.
+Gordan's own desk stands in front of the window on the right wall, and he sits with his back to it.
 """
 import math
 
@@ -15,12 +16,21 @@ from .props import pedal_bin, pendant_lamp, radiator, toilet_for_light, wall_clo
 LEFT, RIGHT, FRONT, BACK, TOP = -2.45, 2.45, -2.45, 2.45, 2.6
 DOOR_WIDTH, DOOR_HEIGHT = 0.95, 2.1
 WINDOW = (-1.3, 0.2, 1.0, 2.2)
+WINDOW_RIGHT = (-1.75, -0.25, 1.0, 2.2)
 DESK_Z, DESK_HEIGHT = 0.85, 0.76
 CABINET = (-2.05, 1.6)
 LAMP = (0.0, 0.55)
 # Middle of the boss's toilet. Its tank touches the back wall.
 TOILET = (1.2, BACK - 0.5)
 BIN = (0.65, 2.15)
+# Gordan's desk runs along the right wall. His chair stands between it and the window.
+GORDAN_DESK = (1.35, -1.0)
+GORDAN_CHAIR = (2.0, -1.0)
+# Length of his desk along the wall. It leaves a way past it to the toilet.
+GORDAN_DESK_LENGTH = 1.4
+COAT_RACK = (-2.05, -2.05)
+WATER_COOLER = (2.2, -2.15)
+CITY_MAP_Z = 0.82
 
 
 def build(models_folder):
@@ -36,6 +46,7 @@ def build(models_folder):
         light.lamp((LAMP[0], TOP - 0.6, LAMP[1]), 55, colour=(1.0, 0.94, 0.86)),
         light.lamp((0, 2.2, -1.5), 22, colour=(1.0, 0.94, 0.86)),
         light.lamp((LEFT + 0.4, 1.7, -0.55), 25, colour=(1.0, 0.93, 0.8)),
+        light.lamp((RIGHT - 0.4, 1.7, -1.0), 25, colour=(1.0, 0.93, 0.8)),
     ]
     light.bake([o for o in bpy.data.objects if o.type == "MESH" and o not in helpers])
     for helper in helpers:
@@ -58,11 +69,13 @@ def _walls():
     window = (WINDOW[0] - FRONT, WINDOW[1] - FRONT, WINDOW[2], WINDOW[3])
     door = ((width - DOOR_WIDTH) / 2, (width + DOOR_WIDTH) / 2, -1, DOOR_HEIGHT)
     yield room.wall("Wall Back", (LEFT, 0, BACK), (1, 0, 0), width, TOP, lower, split=0.95)
-    yield room.wall("Wall Right", (RIGHT, 0, BACK), (0, 0, -1), depth, TOP, lower, split=0.95)
+    window_right = (BACK - WINDOW_RIGHT[1], BACK - WINDOW_RIGHT[0], WINDOW_RIGHT[2], WINDOW_RIGHT[3])
+    yield room.wall("Wall Right", (RIGHT, 0, BACK), (0, 0, -1), depth, TOP, lower, [window_right], split=0.95)
     yield room.wall("Wall Left", (LEFT, 0, FRONT), (0, 0, 1), depth, TOP, lower, [window], split=0.95)
     yield room.wall("Wall Front", (RIGHT, 0, FRONT), (-1, 0, 0), width, TOP, lower, [door], split=0.95)
     yield room.door_frame(FRONT - 0.045, DOOR_WIDTH, DOOR_HEIGHT)
     yield room.left_window(LEFT, WINDOW)
+    yield room.right_window(RIGHT, WINDOW_RIGHT)
 
 
 def _furniture():
@@ -71,7 +84,10 @@ def _furniture():
     yield _rug()
     yield _desk()
     yield _desk_things()
-    yield _chair()
+    yield _chair("Chair", 0.05, 1.62, 0)
+    yield _gordan_desk()
+    yield _gordan_desk_things()
+    yield _chair("Gordan Chair", *GORDAN_CHAIR, -math.pi / 2)
     yield _cabinet()
     yield _coat_rack()
     yield _water_cooler()
@@ -163,8 +179,8 @@ def _desk_things():
     return join("Desk Things", parts)
 
 
-def _chair():
-    x, z = 0.05, 1.62
+def _chair(name, x, z, turn):
+    """An office chair that faces -z, turned by turn (radians, Blender's z axis) around its foot."""
     leather = material("ChairLeather", "b5502a", 0.5)
     parts = [
         box((x, 0.48, z), (0.5, 0.09, 0.48), leather, 0.04, 5),
@@ -181,7 +197,49 @@ def _chair():
         tip = (x + 0.27 * math.cos(a), 0.07, z + 0.27 * math.sin(a))
         parts.append(tube([(x, 0.14, z), tip], 0.017, _dark(), 10, 0))
         parts.append(ball((tip[0], 0.032, tip[2]), (0.03, 0.032, 0.03), _dark(), 12))
-    return join("Chair", parts)
+    chair = join(name, parts, pivot=(x, 0, z))
+    chair.rotation_euler[2] = turn
+    return chair
+
+
+def _gordan_desk():
+    """Gordan's own desk, smaller than the boss's. It runs along the right wall and he works facing the room."""
+    x, z = GORDAN_DESK
+    top = DESK_HEIGHT
+    front = material("DeskDark", "8f5527", 0.5)
+    half = GORDAN_DESK_LENGTH / 2
+    parts = [box((x, top - 0.025, z), (0.7, 0.05, GORDAN_DESK_LENGTH), wood(), 0.018, 4)]
+    for side in (-1, 1):
+        parts.append(box((x, 0.37, z + side * (half - 0.055)), (0.62, 0.7, 0.05), wood(), 0.01))
+    # Drawers on his side, to the right of his knees.
+    drawers = z - 0.42
+    parts.append(box((x, 0.38, drawers), (0.6, 0.64, 0.4), wood(), 0.012))
+    for k in range(3):
+        y = 0.17 + k * 0.2
+        parts.append(box((x + 0.302, y, drawers), (0.02, 0.18, 0.36), front, 0.009))
+        parts.append(ball((x + 0.322, y, drawers), (0.016, 0.016, 0.016), brass(), 14))
+    parts.append(box((x - 0.3, 0.46, z + 0.2), (0.03, 0.46, 0.8), front, 0.006))
+    return join("Gordan Desk", parts)
+
+
+def _gordan_desk_things():
+    x, z = GORDAN_DESK
+    y = DESK_HEIGHT
+    paper = paint("Paper", "fffaf0")
+    parts = [
+        # His mug, in the colour of the van.
+        lathe((x + 0.12, y, z + 0.45), [(0, 0), (0.036, 0), (0.041, 0.008), (0.041, 0.09), (0.038, 0.094),
+                                       (0.035, 0.09), (0.035, 0.07), (0, 0.07)], _orange(), 24),
+        lathe((x + 0.12, y + 0.072, z + 0.45), [(0.035, 0), (0, 0.001)], material("Coffee", "3b2314", 0.2), 20),
+        # Job sheets waiting for the inspector.
+        box((x + 0.02, y + 0.012, z - 0.05), (0.3, 0.02, 0.24), material("ClipBoard", "8f5527", 0.5), 0.004, 1,
+            turn=84),
+        box((x + 0.02, y + 0.024, z - 0.05), (0.27, 0.004, 0.2), paper, 0, turn=84),
+        # A photo of the van in a frame.
+        box((x - 0.22, y + 0.09, z - 0.5), (0.02, 0.17, 0.13), brass(), 0.004, turn=-20),
+        box((x - 0.209, y + 0.09, z - 0.5), (0.004, 0.13, 0.095), _orange(), 0, turn=-20),
+    ]
+    return join("Gordan Desk Things", parts)
 
 
 def _cabinet():
@@ -198,7 +256,9 @@ def _cabinet():
 
 
 def _coat_rack():
-    x, z = 2.05, -2.05
+    x, z = COAT_RACK
+    # +1 when the rack stands at the left wall, so the jacket always hangs towards the room.
+    toward = 1 if x < 0 else -1
     cloth = material("JacketOrange", "ee7d1e", 0.8)
     stripe = material("ReflectiveStripe", "f4f1c0", 0.35)
     parts = [
@@ -212,26 +272,26 @@ def _coat_rack():
         parts.append(tube([(x, 1.55, z), (x + dx * 0.13, 1.55, z + dz * 0.13), (x + dx * 0.15, 1.64, z + dz * 0.15)],
                           0.01, brass(), 10, 4))
     # The work jacket hangs towards the room.
-    jx, jz = x - 0.12, z + 0.12
+    jx, jz = x + toward * 0.12, z + 0.12
     parts += [
         lathe((jx, 0.82, jz), [(0, 0.0), (0.17, 0.0), (0.185, 0.02), (0.175, 0.3), (0.17, 0.5), (0.13, 0.62), (0.07, 0.7),
-                               (0.045, 0.73), (0, 0.73)], cloth, 24, scale=(1.05, 0.62), turn=45),
-        lathe((jx, 1.0, jz), [(0.186, 0), (0.186, 0.055)], stripe, 24, scale=(1.06, 0.64), turn=45),
-        lathe((jx, 1.22, jz), [(0.181, 0), (0.18, 0.055)], stripe, 24, scale=(1.06, 0.64), turn=45),
+                               (0.045, 0.73), (0, 0.73)], cloth, 24, scale=(1.05, 0.62), turn=-45 * toward),
+        lathe((jx, 1.0, jz), [(0.186, 0), (0.186, 0.055)], stripe, 24, scale=(1.06, 0.64), turn=-45 * toward),
+        lathe((jx, 1.22, jz), [(0.181, 0), (0.18, 0.055)], stripe, 24, scale=(1.06, 0.64), turn=-45 * toward),
     ]
     for side in (-1, 1):
-        dx, dz = side * 0.707, side * 0.707
+        dx, dz = -toward * side * 0.707, side * 0.707
         shoulder = (jx + dx * 0.13, 1.42, jz + dz * 0.13)
         parts.append(tube([shoulder, (jx + dx * 0.215, 1.2, jz + dz * 0.215), (jx + dx * 0.22, 0.9, jz + dz * 0.22)],
                           0.055, cloth, 14, 5))
     # Cap on the top hook.
-    parts.append(lathe((x + 0.03, 1.7, z), [(0.1, 0), (0.105, 0.03), (0.08, 0.08), (0, 0.1)], _orange(), 20))
+    parts.append(lathe((x - toward * 0.03, 1.7, z), [(0.1, 0), (0.105, 0.03), (0.08, 0.08), (0, 0.1)], _orange(), 20))
     return join("Coat Rack", parts)
 
 
 def _water_cooler():
     """This is where he refills."""
-    x, z = 2.2, -0.75
+    x, z = WATER_COOLER
     white = room.white()
     water = material("WaterBottle", "78bfe0", 0.12)
     return join("Water Cooler", [
@@ -265,14 +325,14 @@ def _plunger_rack():
 
 
 def _city_map():
-    """The island with pins where the emergencies were."""
-    x, y, z = RIGHT, 1.65, -0.75
+    """The island with pins where the emergencies were. It hangs on the left wall."""
+    x, y, z = LEFT, 1.65, CITY_MAP_Z
     parts = [
-        box((x - 0.012, y, z), (0.024, 0.8, 1.1), wood(), 0.01),
-        box((x - 0.022, y, z), (0.012, 0.72, 1.02), paint("MapSea", "8cc6dc"), 0.002, 1),
-        box((x - 0.029, y + 0.02, z), (0.004, 0.52, 0.8), paint("MapLand", "b9d48a"), 0.0019, 1),
+        box((x + 0.012, y, z), (0.024, 0.8, 1.1), wood(), 0.01),
+        box((x + 0.022, y, z), (0.012, 0.72, 1.02), paint("MapSea", "8cc6dc"), 0.002, 1),
+        box((x + 0.029, y + 0.02, z), (0.004, 0.52, 0.8), paint("MapLand", "b9d48a"), 0.0019, 1),
     ]
-    face = x - 0.0322
+    face = x + 0.0322
     road = paint("MapRoad", "fff3cf")
     for up in (-0.16, 0.02, 0.2):
         parts.append(box((face, y + up, z), (0.002, 0.022, 0.72), road, 0))
@@ -283,7 +343,7 @@ def _city_map():
         for j, up in enumerate((-0.07, 0.11)):
             parts.append(box((face, y + up, z + across), (0.003, 0.1, 0.13), blocks[(i + j) % 2], 0))
     for across, up, colour in ((-0.2, 0.13, "d8412f"), (0.24, -0.1, "d8412f"), (0.02, -0.18, "f6b92c"), (0.33, 0.21, "2f72c4")):
-        parts.append(ball((face - 0.014, y + up, z + across), (0.015, 0.015, 0.015), plastic("Pin" + colour, colour), 12))
+        parts.append(ball((face + 0.014, y + up, z + across), (0.015, 0.015, 0.015), plastic("Pin" + colour, colour), 12))
     return join("City Map", parts)
 
 

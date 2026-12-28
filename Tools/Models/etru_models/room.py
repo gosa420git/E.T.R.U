@@ -74,18 +74,28 @@ def door_frame(face, width, height, name="Door Frame"):
 
 def left_window(wall_x, opening, name="Window"):
     """A bright window in a wall on the left side. opening is (z from, z to, y from, y to)."""
+    return side_window(wall_x, opening, 1, name)
+
+
+def right_window(wall_x, opening, name="Window Right"):
+    """A bright window in a wall on the right side. opening is (z from, z to, y from, y to)."""
+    return side_window(wall_x, opening, -1, name)
+
+
+def side_window(wall_x, opening, inward, name):
+    """inward is +1 when the room lies on the +x side of the wall, and -1 when it lies on the -x side."""
     z0, z1, y0, y1 = opening
     middle, high = (z0 + z1) / 2, (y0 + y1) / 2
     width, height = z1 - z0, y1 - y0
     frame, glass = white(), bright_glass()
-    x = wall_x - 0.05
+    x = wall_x - inward * 0.05
     return join(name, [
-        box((x - 0.045, high, middle), (0.01, height, width), glass, 0),
-        *(box((x + 0.01, high, z), (0.13, height + 0.12, 0.07), frame, 0.015) for z in (z0, z1)),
-        *(box((x + 0.01, y, middle), (0.13, 0.07, width + 0.12), frame, 0.015) for y in (y0, y1)),
-        box((x - 0.02, high, middle), (0.05, height, 0.035), frame, 0.01),
-        box((x - 0.02, high + height * 0.115, middle), (0.05, 0.035, width), frame, 0.01),
-        box((x + 0.075, y0 - 0.045, middle), (0.18, 0.035, width + 0.22), frame, 0.014),
+        box((x - inward * 0.045, high, middle), (0.01, height, width), glass, 0),
+        *(box((x + inward * 0.01, high, z), (0.13, height + 0.12, 0.07), frame, 0.015) for z in (z0, z1)),
+        *(box((x + inward * 0.01, y, middle), (0.13, 0.07, width + 0.12), frame, 0.015) for y in (y0, y1)),
+        box((x - inward * 0.02, high, middle), (0.05, height, 0.035), frame, 0.01),
+        box((x - inward * 0.02, high + height * 0.115, middle), (0.05, 0.035, width), frame, 0.01),
+        box((x + inward * 0.075, y0 - 0.045, middle), (0.18, 0.035, width + 0.22), frame, 0.014),
     ])
 
 

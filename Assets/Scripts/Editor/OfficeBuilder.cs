@@ -7,9 +7,9 @@ using UnityEngine;
 namespace Etru.EditorTools
 {
     /// <summary>
-    /// The office: a desk with a phone in front of the player, the exit behind him and the boss's toilet in
-    /// the room itself, without walls of its own. The room is moved so that the toilet stands at the origin,
-    /// where the cleaning game expects it.
+    /// The office: the boss's desk with a phone in front of the player, the exit behind him, Gordan's desk in
+    /// front of the right window and the boss's toilet in the room itself, without walls of its own. The room
+    /// is moved so that the toilet stands at the origin, where the cleaning game expects it.
     /// </summary>
     internal static class OfficeBuilder
     {
@@ -39,8 +39,8 @@ namespace Etru.EditorTools
             Phone phone = BuildPhone(room);
             BuildTrophy(room);
             Interactable exit = BuildExit(room);
-            // Nobody has used it yet on this morning.
-            CleaningRigBuilder.BuildClosedToilet();
+            // Nobody has used it yet on this morning, but the boss leaves it the same way.
+            CleaningRigBuilder.BuildCleanToilet(ToiletJob.Boss);
 
             SceneSystems systems = SceneSystems.Build(MissionScenes.MissionTexts, MissionScenes.CleaningTexts);
             Walker walker = FirstPersonBuilder.BuildWalker(room.TransformPoint(new Vector3(0f, 0f, -0.9f)), 0f);
@@ -112,11 +112,11 @@ namespace Etru.EditorTools
                 "Wall Back", room, new Vector3(0f, 0f, Depth * 0.5f), Width, material)));
             onSurface(RoomModelBuilder.Hide(SceneParts.WallX(
                 "Wall Front", room, new Vector3(0f, 0f, -Depth * 0.5f), Width, material)));
-            onSurface(RoomModelBuilder.Hide(SceneParts.WallZ(
-                "Wall Right", room, new Vector3(Width * 0.5f, 0f, 0f), Depth, material)));
             onSurface(RoomModelBuilder.Ceiling(room, Vector3.zero, size));
             RoomModelBuilder.WindowWall(room, -Width * 0.5f, -Depth * 0.5f, Depth * 0.5f, onSurface,
                 new RoomModelBuilder.Window(-1.3f, 0.2f, 1f, 2.2f));
+            RoomModelBuilder.WindowWall(room, Width * 0.5f, -Depth * 0.5f, Depth * 0.5f, onSurface,
+                new RoomModelBuilder.Window(-1.75f, -0.25f, 1f, 2.2f));
             BuildBlockers(room);
 
             RoomLightBuilder.Lamp(room, new Vector3(0f, 1.9f, 0.4f), 5f, 1.8f);
@@ -138,8 +138,11 @@ namespace Etru.EditorTools
             RoomModelBuilder.Blocker("Chair", blockers, new Vector3(0.05f, 0.5f, 1.65f), new Vector3(0.6f, 1f, 0.6f));
             RoomModelBuilder.Blocker("Cabinet", blockers,
                 new Vector3(CabinetX, CabinetHeight * 0.5f, CabinetZ), new Vector3(0.62f, CabinetHeight, 0.9f));
-            RoomModelBuilder.Blocker("Coat Rack", blockers, new Vector3(2.05f, 0.9f, -2.05f), new Vector3(0.45f, 1.8f, 0.45f));
-            RoomModelBuilder.Blocker("Water Cooler", blockers, new Vector3(2.2f, 0.65f, -0.75f), new Vector3(0.42f, 1.3f, 0.4f));
+            RoomModelBuilder.Blocker("Coat Rack", blockers, new Vector3(-2.05f, 0.9f, -2.05f), new Vector3(0.45f, 1.8f, 0.45f));
+            RoomModelBuilder.Blocker("Water Cooler", blockers, new Vector3(2.2f, 0.65f, -2.15f), new Vector3(0.42f, 1.3f, 0.4f));
+            RoomModelBuilder.Blocker("Gordan Desk", blockers,
+                new Vector3(1.35f, DeskHeight * 0.5f, -1f), new Vector3(0.7f, DeskHeight, 1.4f));
+            RoomModelBuilder.Blocker("Gordan Chair", blockers, new Vector3(2f, 0.5f, -1f), new Vector3(0.6f, 1f, 0.6f));
             RoomModelBuilder.Blocker("Boxes", blockers, new Vector3(2.1f, 0.3f, 2.08f), new Vector3(0.56f, 0.6f, 0.46f));
             RoomModelBuilder.Blocker("Bin", blockers, new Vector3(0.65f, 0.2f, 2.15f), new Vector3(0.32f, 0.4f, 0.32f));
             RoomModelBuilder.Blocker("Toilet", blockers,

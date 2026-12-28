@@ -4,6 +4,13 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-28 – Gazdina šolja uvek otvorena, Gordanov sto ispred prozora (Claude Duet, sesija iz oblaka)
+- Gošina pravila: gazdina šolja je uvek otvorena (poklopac nikad spušten), a daska je uvek spuštena. Važi za oba jutra. Novi asset `Data/Cleaning/BossToiletSettings.asset` (lidStartsDown 0, seatStartsDown 1); `ToiletJob` sada nosi i podešavanja šolje, a `CleaningRigBuilder.BuildCleanToilet(ToiletJob.Boss)` u prvom jutru stavlja istu šolju čistu, sa vodom i istim položajem poklopca i daske (zamenio `BuildClosedToilet`). Igrač ne podiže poklopac; dasku može da podigne tasterom E, a mlaz po dasci se računa kao promašaj.
+- Raspored po Gošinoj skici (pogled odozgo): gazdin sto ostaje na sredini pozadi, Gordanov sto stoji uz desni zid ispred novog prozora, a njegova stolica između stola i prozora, okrenuta ka sobi. U `office.py`: `WINDOW_RIGHT`, `GORDAN_DESK`, `GORDAN_CHAIR`, `_gordan_desk`, `_gordan_desk_things` (šolja za kafu, radni nalozi, slika kombija), `_chair` prima ime, mesto i okret. Čiviluk premešten u levi prednji ugao, aparat za vodu u desni prednji ugao, mapa grada na levi zid. `room.py`: `right_window` i zajednički `side_window` (ostale sobe se ne menjaju).
+- `OfficeBuilder`: nevidljivi desni zid sa otvorom za prozor, blokeri za Gordanov sto i stolicu, novi položaji čiviluka i aparata. Sto je kraći od skice (1,4 m), da Gordan može da prođe između dva stola do šolje. Šolja nije pomerena.
+- `kancelarija.glb` ponovo napravljen (bpy 5.3.1).
+- Telefon je i dalje na gazdinom stolu.
+
 ## 2026-12-28 – Pab „Kod pune bešike“: pivo, plata, poziv šefa i put ka splavu (Claude Duet, sesija iz oblaka)
 - Goša: posle pošte ide pab. Pet piva (svetlo, flaširano, točeno, pšenično, tamno), svako puni bešiku drugačije; skuplje puni više po turi, pa je Gordan brže gotov. Novac se zarađuje čišćenjem. Bešika 500 ml.
 - Goša (poziv šefa): posle prvog piva zvoni telefon, nasumično Gordanov mobilni ili fiksni u pabu (`PubSettings.mobileChance` 0,5). Mobilni: „Gde si ti? Što nisi u kancelariji?“; fiksni: „Znao sam da si u pabu kad nisi u kancu.“ Gordan: svratio je da napuni bešiku, tek je završio u pošti. Šef: „Ne zanima me. Odmah da si pošao na splav [IME SPLAVA].“ Zatim Gordan kaže nešto konobaru. Poziv otvara izlaz i cilj ka splavu. Svrha: igrač vidi da je Gordan razočaran šefom, ali voli posao.

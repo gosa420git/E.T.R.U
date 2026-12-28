@@ -70,7 +70,7 @@ namespace Etru.EditorTools
             Transform room, float x, float fromZ, float toZ, System.Action<GameObject> onPart, params Window[] windows)
         {
             void Part(float startZ, float endZ, float fromY, float toY) =>
-                onPart(Hide(SceneParts.Primitive(PrimitiveType.Cube, "Wall Left", room,
+                onPart(Hide(SceneParts.Primitive(PrimitiveType.Cube, "Window Wall", room,
                     new Vector3(x, (fromY + toY) * 0.5f, (startZ + endZ) * 0.5f),
                     new Vector3(WallThickness, toY - fromY, endZ - startZ), WallMaterial)));
 

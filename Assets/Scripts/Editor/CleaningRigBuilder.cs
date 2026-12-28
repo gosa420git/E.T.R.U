@@ -31,14 +31,28 @@ namespace Etru.EditorTools
         /// <summary>Call it after the new scene is open, because opening a scene unloads assets.</summary>
         public static CleaningRig Build(SceneSystems systems, ToiletJob job)
         {
-            GameObject toilet = BuildToilet(out Collider bowl, out ToiletCovers covers);
+            GameObject toilet = BuildToilet(job, out Collider bowl, out ToiletCovers covers);
             StainGroup stains = BuildStains(bowl, job);
             return BuildGame(systems, toilet, stains, covers, job);
         }
 
-        /// <summary>Only the toilet, clean and with both covers down, for a scene without a job.</summary>
-        public static GameObject BuildClosedToilet() =>
-            PlaceToilet(SceneParts.Load<ToiletSettings>("Assets/Data/Cleaning/ToiletSettings.asset"));
+        /// <summary>
+        /// The same toilet clean and with water, for a scene without a job. Its covers lie as the toilet of the
+        /// job has them at the start, so it looks the same in every scene.
+        /// </summary>
+        public static GameObject BuildCleanToilet(ToiletJob job)
+        {
+            var settings = SceneParts.Load<ToiletSettings>(job.ToiletSettingsPath);
+            GameObject toilet = PlaceToilet(settings);
+            // The same turns that ToiletCovers makes when the level starts.
+            Open(SceneParts.FindDeep(toilet.transform, "Lid"), settings.LidStartsDown ? 0f : settings.LidOpenAngle);
+            Open(SceneParts.FindDeep(toilet.transform, "Seat"), settings.SeatStartsDown ? 0f : settings.SeatOpenAngle);
+            BuildWater(toilet.transform);
+            return toilet;
+        }
+
+        private static void Open(Transform cover, float angle) =>
+            cover.rotation = Quaternion.AngleAxis(angle, Vector3.right) * cover.rotation;
 
         /// <summary>The model at the origin, facing -Z, with the lid and the seat lying closed.</summary>
         private static GameObject PlaceToilet(ToiletSettings settings)
@@ -64,9 +78,9 @@ namespace Etru.EditorTools
             return toilet;
         }
 
-        private static GameObject BuildToilet(out Collider bowlCollider, out ToiletCovers covers)
+        private static GameObject BuildToilet(ToiletJob job, out Collider bowlCollider, out ToiletCovers covers)
         {
-            var settings = SceneParts.Load<ToiletSettings>("Assets/Data/Cleaning/ToiletSettings.asset");
+            var settings = SceneParts.Load<ToiletSettings>(job.ToiletSettingsPath);
             GameObject toilet = PlaceToilet(settings);
             Transform bowl = SceneParts.FindDeep(toilet.transform, "Bowl");
             Transform seat = SceneParts.FindDeep(toilet.transform, "Seat");
