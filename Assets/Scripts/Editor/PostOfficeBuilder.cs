@@ -1,6 +1,4 @@
 using Etru.Mission;
-using Etru.Mission.Report;
-using Etru.UI;
 using Etru.Walking;
 using UnityEngine;
 
@@ -27,38 +25,26 @@ namespace Etru.EditorTools
             SwingDoor door = BuildToiletDoor(hall);
 
             SceneSystems systems = SceneSystems.Build(MissionScenes.MissionTexts, MissionScenes.CleaningTexts);
-            CleaningRig cleaning = CleaningRigBuilder.Build(systems);
-            // The mission switches it on when he stands at the toilet.
-            cleaning.Root.SetActive(false);
+            CleaningRig cleaning = CleaningRigBuilder.Build(systems, ToiletJob.PostOffice);
 
             Walker walker = FirstPersonBuilder.BuildWalker(
                 new Vector3(0f, 0f, HallCentreZ - HallDepth * 0.5f + 0.8f), 0f);
             RoomLightBuilder.UseLook(walker.GetComponentInChildren<Camera>());
             var missionObject = new GameObject("Post Office Mission");
             FirstPersonPlay play = FirstPersonBuilder.BuildPlay(missionObject, systems, walker);
-            var mission = missionObject.AddComponent<PostOfficeMission>();
-            SceneParts.Assign(mission,
-                ("missionSettings", SceneParts.Load<MissionSettings>("Assets/Data/Mission/MissionSettings.asset")),
-                ("reportSettings", SceneParts.Load<ReportSettings>("Assets/Data/Mission/ReportSettings.asset")),
+            CleaningJob job = CleaningJobBuilder.Build(missionObject, play, systems, walker, cleaning,
+                "report.place.post", "end");
+            SceneParts.Assign(missionObject.AddComponent<PostOfficeMission>(),
                 ("play", play),
-                ("input", systems.Input),
                 ("pointerLock", systems.PointerLock),
-                ("walker", walker),
+                ("job", job),
                 ("clerk", clerk),
                 ("toiletDoor", FirstPersonBuilder.MakeInteractable(door.gameObject, "use.toiletDoor", isAvailable: true)),
                 ("toiletDoorHinge", door),
-                ("toilet", FirstPersonBuilder.MakeInteractable(cleaning.Toilet, "use.toilet", isAvailable: false)),
                 ("arrival", FirstPersonBuilder.Dialogue("PostArrival")),
-                ("clerkTalk", FirstPersonBuilder.Dialogue("PostClerk")),
-                ("cleaningRoot", cleaning.Root),
-                ("cleaningHud", cleaning.Hud),
-                ("session", cleaning.Session),
-                ("cleaningPlace", cleaning.Player),
-                ("cleaningView", cleaning.View));
+                ("clerkTalk", FirstPersonBuilder.Dialogue("PostClerk")));
 
             FirstPersonBuilder.BuildHud(play, systems, "post.start");
-            SceneParts.Hud<InspectionReportView>("Inspection Report", null, "Assets/UI/InspectionReport.uxml", 2,
-                ("mission", mission), ("input", systems.Input), ("localizer", systems.Localizer));
         }
 
         private static Transform BuildHall()

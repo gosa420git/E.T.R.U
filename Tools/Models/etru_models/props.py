@@ -1,7 +1,9 @@
 """Things that stand in more than one room."""
 import math
 
-from .kit import ball, box, join, lathe, rounded, tube
+import bpy
+
+from .kit import ball, box, group, join, lathe, rounded, to_blender, tube
 from .materials import brass, chrome, material, paint, plastic
 
 
@@ -97,3 +99,22 @@ def wall_clock(x, y, z, facing=-1):
     parts.append(box((x, y - 0.052, face + facing * 0.003), (0.01, 0.115, 0.004), dark, 0))
     parts.append(lathe((x, y, face), rounded(0.012, 0.01, 0.003), brass(), 14, tilt=tilt))
     return join("Wall Clock", parts)
+
+
+def toilet_for_light(models_folder, x, z):
+    """The toilet is its own model, so it is here only for its shadow. It faces -z like in the game.
+
+    Returns the parts, which have to be removed after the bake.
+    """
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(models_folder / "wc_solja_v1.glb"))
+    parts = [o for o in bpy.data.objects if o not in before]
+    turn = group("Toilet turn")
+    turn.rotation_euler = (0, 0, math.pi / 2)
+    # The origin of the model is half a metre above its foot.
+    turn.location = to_blender((x, 0.499, z))
+    for part in parts:
+        if part.parent is None:
+            part.parent = turn
+    bpy.context.view_layer.update()
+    return [*parts, turn]

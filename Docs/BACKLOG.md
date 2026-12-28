@@ -21,3 +21,8 @@ Ideas the author asked for that are not built yet.
 - The drive to the raft with a timer and a leaking bladder.
 - Pub, house, raft, theatre and the boardwalk. Their lots are still empty (`CityPlan.FreeLots`).
 - Engine, brakes and crash sounds.
+
+## Boss's toilet, next step
+
+- The morning before the theatre is built (`BossToilet` scene). It still has to be put into the order of the missions: the level before it (raft, house) loads it, and it loads the theatre instead of starting the demo again.
+- Firing the boss (full game): Gordan finds him on the toilet in the office.

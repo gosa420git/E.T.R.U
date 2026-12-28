@@ -6,7 +6,7 @@ import bpy
 from . import light, room
 from .kit import ball, box, group, join, lathe, reset, rounded, tube
 from .materials import chrome, material, paint, plastic, porcelain, tiles, wood
-from .props import globe_lamp, pedal_bin, radiator
+from .props import globe_lamp, pedal_bin, radiator, toilet_for_light
 
 # Inner faces of the walls. ToiletRoomBuilder has the matching colliders.
 LEFT, RIGHT, FRONT, BACK, TOP = -1.45, 1.45, -2.4, 0.5, 2.6
@@ -14,8 +14,6 @@ DOOR_WIDTH, DOOR_HEIGHT = 0.95, 2.1
 # z from, z to, y from, y to. The sun shines in through it.
 WINDOW = (-1.45, -0.65, 1.5, 2.2)
 LAMP = (0.0, 2.42, -0.95)
-
-SEEN_BY_LIGHT_ONLY = "wc_solja_v1.glb"
 
 
 def build(models_folder):
@@ -27,27 +25,12 @@ def build(models_folder):
     for part in _furniture():
         part.parent = props
 
-    helpers = _toilet(models_folder)
+    helpers = toilet_for_light(models_folder, 0, 0)
     helpers.append(light.lamp((LAMP[0], LAMP[1] - 0.22, LAMP[2]), 45, colour=(1.0, 0.94, 0.86)))
     helpers.append(light.lamp((LEFT + 0.35, 1.85, -1.05), 14, colour=(1.0, 0.93, 0.8)))
     light.bake([o for o in bpy.data.objects if o.type == "MESH" and o not in helpers])
     for helper in helpers:
         bpy.data.objects.remove(helper)
-
-
-def _toilet(models_folder):
-    """The toilet is its own model. It is here only for its shadow."""
-    before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=str(models_folder / SEEN_BY_LIGHT_ONLY))
-    parts = [o for o in bpy.data.objects if o not in before]
-    turn = group("Toilet turn")
-    turn.rotation_euler = (0, 0, math.pi / 2)
-    turn.location = (0, 0, 0.499)
-    for part in parts:
-        if part.parent is None:
-            part.parent = turn
-    bpy.context.view_layer.update()
-    return [*parts, turn]
 
 
 def _wall_tiles():

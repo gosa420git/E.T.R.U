@@ -1,4 +1,7 @@
-"""Gordan's office. He starts in front of the desk and the exit is behind him."""
+"""Gordan's office. He starts in front of the desk and the exit is behind him.
+
+The boss's toilet stands in the room itself, with its back to the back wall and nothing around it.
+"""
 import math
 
 import bpy
@@ -6,7 +9,7 @@ import bpy
 from . import light, room
 from .kit import ball, box, group, join, lathe, reset, rounded, tube
 from .materials import brass, chrome, material, paint, planks, plastic, porcelain, wood
-from .props import pedal_bin, pendant_lamp, radiator, wall_clock
+from .props import pedal_bin, pendant_lamp, radiator, toilet_for_light, wall_clock
 
 # Inner faces of the walls. OfficeBuilder has the matching colliders.
 LEFT, RIGHT, FRONT, BACK, TOP = -2.45, 2.45, -2.45, 2.45, 2.6
@@ -15,6 +18,9 @@ WINDOW = (-1.3, 0.2, 1.0, 2.2)
 DESK_Z, DESK_HEIGHT = 0.85, 0.76
 CABINET = (-2.05, 1.6)
 LAMP = (0.0, 0.55)
+# Middle of the boss's toilet. Its tank touches the back wall.
+TOILET = (1.2, BACK - 0.5)
+BIN = (0.65, 2.15)
 
 
 def build(models_folder):
@@ -25,12 +31,13 @@ def build(models_folder):
     for part in _furniture():
         part.parent = props
 
-    helpers = [
+    helpers = toilet_for_light(models_folder, *TOILET)
+    helpers += [
         light.lamp((LAMP[0], TOP - 0.6, LAMP[1]), 55, colour=(1.0, 0.94, 0.86)),
         light.lamp((0, 2.2, -1.5), 22, colour=(1.0, 0.94, 0.86)),
         light.lamp((LEFT + 0.4, 1.7, -0.55), 25, colour=(1.0, 0.93, 0.8)),
     ]
-    light.bake([o for o in bpy.data.objects if o.type == "MESH"])
+    light.bake([o for o in bpy.data.objects if o.type == "MESH" and o not in helpers])
     for helper in helpers:
         bpy.data.objects.remove(helper)
 
@@ -73,7 +80,7 @@ def _furniture():
     yield _boxes()
     yield _poster_frame()
     yield radiator(LEFT, -0.55, 11)
-    yield pedal_bin(1.25, 1.0)
+    yield pedal_bin(*BIN)
     yield wall_clock(-1.45, 1.95, BACK)
 
 

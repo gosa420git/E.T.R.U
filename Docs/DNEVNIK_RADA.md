@@ -4,6 +4,18 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-28 – Gazdina prljava šolja u kancelariji, jutro pred pozorište (Claude Duet, sesija iz oblaka)
+- Gošina odluka: u demo ulazi jutro pred 3. nivo (pozorište), kad Gordan u kancelariji zatiče gazdinu prljavu šolju. Šolja stoji u samoj kancelariji, bez posebne prostorije. Scena otkaza (gazda zatečen na šolji) je za punu igru, nije pravljena.
+- Model `kancelarija.glb` ponovo napravljen (`python Tools/Models/build.py office`, bpy 5.3.1): slobodno mesto uz zadnji zid desno od stola (`TOILET = (1.2, 1.95)` u `office.py`), kanta premeštena pored šolje (`BIN`), šolja upečena u svetlo zbog senke. Pomoćna funkcija `toilet_for_light` prebačena iz `toilet_room.py` u `props.py` (pošta se ne menja).
+- `OfficeBuilder`: cela kancelarija je pomerena tako da šolja stoji u ishodištu, gde je igra čišćenja očekuje (odvod, šarka i mrlje su u svetskim koordinatama). Blokeri nameštaja su na sloju Ignore Raycast, pa mlaz pogađa sam nameštaj, a ne nevidljive kutije. Dodat bloker za šolju.
+- Prvo jutro (`Office.unity`): šolja je čista i poklopljena, bez igre čišćenja, pa misija Pošta radi kao do sada.
+- Nova scena `BossToilet.unity` (`OfficeBuilder.BuildBossToilet`, u buildu posle pošte): Gordan ulazi na vrata, replike `BossToiletArrival`, zadatak „očisti gazdinu šolju“, isti sistem čišćenja i zapisnik inspektora. Promašaji po podu, zidovima, stolici, kutijama, kanti, stolu i tepihu se računaju kao pločice.
+- Težina u assetima: `Data/Cleaning/BossToiletRules.asset` (150 s), `Data/Cleaning/CrustyStain.asset` (tvrđe i tamnije mrlje). Raspored mrlja u `Editor/ToiletJob.cs` (pošta 3, gazda 5). Tekstovi SR/EN u novoj tabeli `Data/Localization/BossToiletTexts.asset`.
+- Arhitektura: tok posla čišćenja (prilaz šolji, čišćenje, zapisnik, kartica) izdvojen iz `PostOfficeMission` u `CleaningJob`, koji koriste i pošta i gazdina šolja. `InspectionReportView` sada čita `CleaningJob`. `PostOfficeStart` zamenjen sa `Core/RestartPoint` (R posle prilaza šolji kreće od šolje u bilo kojoj sceni; `GameScenes.Continue` ga briše). Test `RestartPointTests`.
+- Ulaz u to jutro: `GameScenes.BossToilet`. Kad budu gotovi splav i gajba, nivo pre pozorišta zove `GameScenes.Continue(GameScenes.BossToilet, ...)`, a `BossToiletMission` umesto povratka na početak igre učitava pozorište (jedan red, označen komentarom). Do tada: meni **E.T.R.U > 5. Play Morning Before Theatre** otvara scenu i pokreće Play.
+- Posle Pull-a treba pokrenuti **E.T.R.U > 1. Create Mission Scenes** (kancelarija i pošta se menjaju, a gazdina scena je nova). Scene nisu pravljene u oblaku, jer tamo nema Unityja; kod nije kompajliran ovde.
+- Otvoreno: ubaciti jutro u redosled misija kad postoje splav i pozorište; odmeriti težinu (mrlje i vreme) kad Goša odigra.
+
 ## 2026-12-28 – Obrisan duplikat šalteruše (Claude Duet, sesija iz oblaka)
 - Obrisani `Assets/Art/Models/salterusa-3Dmodel.glb` i njegov `.meta`, na Gošin zahtev.
 - Razlog: oblik i tekstura su bajt po bajt isti kao `salterusa.glb`; razlikuje se samo Tripo oznaka izvoza u JSON zaglavlju. Ništa u `Assets` nije koristilo GUID obrisanog fajla.

@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace Etru.UI
 {
-    /// <summary>The inspector's paper after a job, and the closing card behind it.</summary>
+    /// <summary>The inspector's paper after a cleaning job, and the closing card behind it.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class InspectionReportView : MonoBehaviour
     {
@@ -16,7 +16,7 @@ namespace Etru.UI
         private static readonly string[] TickParts = { "mark--tick" };
         private static readonly string[] CrossParts = { "mark--slash", "mark--backslash" };
 
-        [SerializeField] private PostOfficeMission mission;
+        [SerializeField] private CleaningJob job;
         [SerializeField] private CleaningInput input;
         [SerializeField] private Localizer localizer;
 
@@ -48,15 +48,15 @@ namespace Etru.UI
             _cardTitle = root.Q<Label>("card-title");
             _cardBody = root.Q<Label>("card-body");
 
-            mission.ReportReady += Show;
-            mission.ReportClosed += Hide;
+            job.ReportReady += Show;
+            job.ReportClosed += Hide;
             localizer.LanguageChanged += RefreshText;
         }
 
         private void OnDisable()
         {
-            mission.ReportReady -= Show;
-            mission.ReportClosed -= Hide;
+            job.ReportReady -= Show;
+            job.ReportClosed -= Hide;
             localizer.LanguageChanged -= RefreshText;
         }
 
@@ -72,7 +72,7 @@ namespace Etru.UI
                 localizer.Toggle();
             }
 
-            _card.EnableInClassList(HiddenClass, !mission.IsEndCardShown);
+            _card.EnableInClassList(HiddenClass, !job.IsEndCardShown);
         }
 
         private void Show(InspectionReport report)
@@ -92,11 +92,11 @@ namespace Etru.UI
             }
 
             _title.text = localizer.Get("report.title");
-            _place.text = localizer.Get("report.place.post");
+            _place.text = localizer.Get(job.PlaceKey);
             _total.text = localizer.Format("report.total", _report.Total);
             _hint.text = localizer.Get("report.hint");
-            _cardTitle.text = localizer.Get("end.title");
-            _cardBody.text = localizer.Get("end.body");
+            _cardTitle.text = localizer.Get(job.CardTitleKey);
+            _cardBody.text = localizer.Get(job.CardBodyKey);
 
             string verdict = _report.Verdict switch
             {

@@ -69,7 +69,7 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 |---|---|---|
 | `wc_posta.glb` | Toilet of the post office: tiled walls, window, lamp, sink, mirror, hand dryer, radiator, paper holder, brush, plunger, bin, shelf, pipes, wet floor sign | 27 December 2026 |
 | `sala_poste.glb` | Hall of the post office: counter with glass, letter shelves, parcels, queue posts, bench, mailbox, notice board, plant, clock, lamps, entrance | 27 December 2026 |
-| `kancelarija.glb` | Office: desk, chair, cabinet, coat rack with the work jacket, water cooler, plunger rack, city map, rug, window with blinds | 27 December 2026 |
+| `kancelarija.glb` | Office: desk, chair, cabinet, coat rack with the work jacket, water cooler, plunger rack, city map, rug, window with blinds. A free place at the back wall for the boss's toilet (the toilet itself is `wc_solja_v1.glb`, baked in only for its shadow), bin moved next to it | 27 December 2026, toilet place 28 December 2026 |
 | `kuce.glb` | Six kinds of houses in two colours each: cottage, family house, shop, flats, town house, bakery | 27 December 2026 |
 | `zgrade.glb` | The office of E.T.R.U with the giant toilet on its roof and the post office, from outside | 27 December 2026 |
 | `ulica.glb` | Trees, bush, street lamp, bench, bin, hydrant, kiosk, toilet cabin, cloud | 27 December 2026 |

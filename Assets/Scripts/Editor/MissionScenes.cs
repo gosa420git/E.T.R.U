@@ -10,12 +10,15 @@ namespace Etru.EditorTools
     {
         internal const string MissionTexts = "Assets/Data/Localization/MissionTexts.asset";
         internal const string CleaningTexts = "Assets/Data/Localization/CleaningTexts.asset";
+        internal const string BossToiletTexts = "Assets/Data/Localization/BossToiletTexts.asset";
 
         private static readonly (string path, Action build)[] Story =
         {
             (OfficeBuilder.ScenePath, OfficeBuilder.Build),
             (CityBuilder.ScenePath, CityBuilder.Build),
-            (PostOfficeBuilder.ScenePath, PostOfficeBuilder.Build)
+            (PostOfficeBuilder.ScenePath, PostOfficeBuilder.Build),
+            // The morning before the theatre. The levels in between are not built yet.
+            (OfficeBuilder.BossToiletScenePath, OfficeBuilder.BuildBossToilet)
         };
 
         [MenuItem("E.T.R.U/1. Create Mission Scenes", priority = 1)]
@@ -35,6 +38,24 @@ namespace Etru.EditorTools
             if (SceneParts.CreateScene(CityBuilder.ScenePath, CityBuilder.Build))
             {
                 PutIntoBuild();
+            }
+        }
+
+        /// <summary>Starts the morning before the theatre at once, because the levels before it are not built yet.</summary>
+        [MenuItem("E.T.R.U/5. Play Morning Before Theatre", priority = 5)]
+        public static void PlayBossToilet()
+        {
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(OfficeBuilder.BossToiletScenePath) == null)
+            {
+                EditorUtility.DisplayDialog("E.T.R.U",
+                    "The scene of this morning does not exist yet.\n\nRun E.T.R.U > 1. Create Mission Scenes first.", "OK");
+                return;
+            }
+
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                EditorSceneManager.OpenScene(OfficeBuilder.BossToiletScenePath);
+                EditorApplication.EnterPlaymode();
             }
         }
 

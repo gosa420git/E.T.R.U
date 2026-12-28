@@ -29,23 +29,25 @@ namespace Etru.EditorTools
         private const float LidStretch = 1.16f;
 
         /// <summary>Call it after the new scene is open, because opening a scene unloads assets.</summary>
-        public static CleaningRig Build(SceneSystems systems)
+        public static CleaningRig Build(SceneSystems systems, ToiletJob job)
         {
             GameObject toilet = BuildToilet(out Collider bowl, out ToiletCovers covers);
-            StainGroup stains = BuildStains(bowl);
-            return BuildGame(systems, toilet, stains, covers);
+            StainGroup stains = BuildStains(bowl, job);
+            return BuildGame(systems, toilet, stains, covers, job);
         }
 
-        private static GameObject BuildToilet(out Collider bowlCollider, out ToiletCovers covers)
+        /// <summary>Only the toilet, clean and with both covers down, for a scene without a job.</summary>
+        public static GameObject BuildClosedToilet() =>
+            PlaceToilet(SceneParts.Load<ToiletSettings>("Assets/Data/Cleaning/ToiletSettings.asset"));
+
+        /// <summary>The model at the origin, facing -Z, with the lid and the seat lying closed.</summary>
+        private static GameObject PlaceToilet(ToiletSettings settings)
         {
-            var model = SceneParts.Load<GameObject>(ToiletPath);
-            var settings = SceneParts.Load<ToiletSettings>("Assets/Data/Cleaning/ToiletSettings.asset");
-            var toilet = (GameObject)PrefabUtility.InstantiatePrefab(model);
+            var toilet = (GameObject)PrefabUtility.InstantiatePrefab(SceneParts.Load<GameObject>(ToiletPath));
             toilet.name = "Toilet";
 
             Transform bowl = SceneParts.FindDeep(toilet.transform, "Bowl");
             Transform tank = SceneParts.FindDeep(toilet.transform, "Tank");
-            Transform seat = SceneParts.FindDeep(toilet.transform, "Seat");
             Transform lid = SceneParts.FindDeep(toilet.transform, "Lid");
 
             // Turned by measuring the model, so it does not depend on the importer's axis rules.
@@ -59,6 +61,16 @@ namespace Etru.EditorTools
             lid.localScale = Vector3.Scale(lid.localScale, new Vector3(1f, LidStretch, 1f));
             // The model has an open lid, and ToiletCovers expects both parts closed.
             lid.rotation = Quaternion.AngleAxis(-settings.LidOpenAngle, Vector3.right) * lid.rotation;
+            return toilet;
+        }
+
+        private static GameObject BuildToilet(out Collider bowlCollider, out ToiletCovers covers)
+        {
+            var settings = SceneParts.Load<ToiletSettings>("Assets/Data/Cleaning/ToiletSettings.asset");
+            GameObject toilet = PlaceToilet(settings);
+            Transform bowl = SceneParts.FindDeep(toilet.transform, "Bowl");
+            Transform seat = SceneParts.FindDeep(toilet.transform, "Seat");
+            Transform lid = SceneParts.FindDeep(toilet.transform, "Lid");
 
             foreach (MeshFilter part in toilet.GetComponentsInChildren<MeshFilter>())
             {
@@ -93,35 +105,34 @@ namespace Etru.EditorTools
                 ("settings", SceneParts.Load<WaterSettings>("Assets/Data/Cleaning/WaterSettings.asset")));
         }
 
-        private static StainGroup BuildStains(Collider bowl)
+        private static StainGroup BuildStains(Collider bowl, ToiletJob job)
         {
             var group = new GameObject("Stains", typeof(StainGroup)).GetComponent<StainGroup>();
-            AddStain(group.transform, bowl, "Skid Mark Front", new Vector3(0.015f, 0.6f, -0.27f), 8f,
-                new Vector2(0.1f, 0.2f), 1f);
-            AddStain(group.transform, bowl, "Skid Mark Back", new Vector3(-0.02f, 0.6f, 0.005f), -12f,
-                new Vector2(0.1f, 0.13f), 5f);
-            AddStain(group.transform, bowl, "Spot Side", new Vector3(0.115f, 0.6f, -0.13f), 0f,
-                new Vector2(0.08f, 0.11f), 9f);
+            var settings = SceneParts.Load<StainSettings>(job.StainSettingsPath);
+            foreach (ToiletJob.StainSpot spot in job.Stains)
+            {
+                AddStain(group.transform, bowl, settings, spot);
+            }
+
             return group;
         }
 
-        private static void AddStain(
-            Transform group, Collider bowl, string name, Vector3 position, float turn, Vector2 size, float seed)
+        private static void AddStain(Transform group, Collider bowl, StainSettings settings, ToiletJob.StainSpot spot)
         {
-            GameObject stain = SceneParts.Child(name, group, position, typeof(Stain));
-            stain.transform.localRotation = Quaternion.Euler(0f, turn, 0f);
+            GameObject stain = SceneParts.Child(spot.Name, group, spot.Position, typeof(Stain));
+            stain.transform.localRotation = Quaternion.Euler(0f, spot.Turn, 0f);
             var meshRenderer = stain.GetComponent<MeshRenderer>();
             meshRenderer.sharedMaterial = SceneParts.Load<Material>("Assets/Materials/Stain.mat");
             meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
             SceneParts.Assign(stain.GetComponent<Stain>(),
-                ("settings", SceneParts.Load<StainSettings>("Assets/Data/Cleaning/FreshStain.asset")),
+                ("settings", settings),
                 ("targetSurface", bowl),
-                ("size", size),
-                ("seed", seed));
+                ("size", spot.Size),
+                ("seed", spot.Seed));
         }
 
         private static CleaningRig BuildGame(
-            SceneSystems systems, GameObject toilet, StainGroup stains, ToiletCovers covers)
+            SceneSystems systems, GameObject toilet, StainGroup stains, ToiletCovers covers, ToiletJob job)
         {
             Transform root = new GameObject("Cleaning").transform;
             var flowSettings = SceneParts.Load<FlowSettings>("Assets/Data/Cleaning/FlowSettings.asset");
@@ -172,7 +183,7 @@ namespace Etru.EditorTools
             SceneParts.Assign(session,
                 ("bladderSettings", SceneParts.Load<BladderSettings>("Assets/Data/Cleaning/BladderSettings.asset")),
                 ("flowSettings", flowSettings),
-                ("rules", SceneParts.Load<CleaningRules>("Assets/Data/Cleaning/CleaningRules.asset")),
+                ("rules", SceneParts.Load<CleaningRules>(job.RulesPath)),
                 ("input", systems.Input),
                 ("pointerLock", systems.PointerLock),
                 ("aim", aim),

@@ -6,10 +6,15 @@ using UnityEngine;
 
 namespace Etru.EditorTools
 {
-    /// <summary>The office: a desk with a phone in front of the player and the exit behind him.</summary>
+    /// <summary>
+    /// The office: a desk with a phone in front of the player, the exit behind him and the boss's toilet in
+    /// the room itself, without walls of its own. The room is moved so that the toilet stands at the origin,
+    /// where the cleaning game expects it.
+    /// </summary>
     internal static class OfficeBuilder
     {
         public const string ScenePath = "Assets/Scenes/Office.unity";
+        public const string BossToiletScenePath = "Assets/Scenes/BossToilet.unity";
 
         private const float Width = 5f;
         private const float Depth = 5f;
@@ -17,17 +22,28 @@ namespace Etru.EditorTools
         private const float CabinetX = -2.05f;
         private const float CabinetZ = 1.6f;
         private const float CabinetHeight = 1.1f;
+        // Built-in layer "Ignore Raycast": the stream and the eyes pass through, the body does not.
+        private const int BodyOnlyLayer = 2;
 
+        /// <summary>Where the toilet stands in the room. The same place as TOILET in office.py.</summary>
+        private static readonly Vector3 ToiletSpot = new(1.2f, 0f, 1.95f);
+
+        /// <summary>Things next to the toilet that a careless stream can hit. Names of parts of the model.</summary>
+        private static readonly string[] PropsNearToilet = { "Bin", "Boxes", "Chair", "Desk", "Plunger Rack", "Rug" };
+
+        /// <summary>The first morning: the phone rings, and the boss's toilet is clean and closed.</summary>
         public static void Build()
         {
             RoomLightBuilder.Build();
-            Transform room = BuildRoom();
+            Transform room = BuildRoom(_ => { });
             Phone phone = BuildPhone(room);
             BuildTrophy(room);
             Interactable exit = BuildExit(room);
+            // Nobody has used it yet on this morning.
+            CleaningRigBuilder.BuildClosedToilet();
 
             SceneSystems systems = SceneSystems.Build(MissionScenes.MissionTexts, MissionScenes.CleaningTexts);
-            Walker walker = FirstPersonBuilder.BuildWalker(new Vector3(0f, 0f, -0.9f), 0f);
+            Walker walker = FirstPersonBuilder.BuildWalker(room.TransformPoint(new Vector3(0f, 0f, -0.9f)), 0f);
             RoomLightBuilder.UseLook(walker.GetComponentInChildren<Camera>());
 
             var missionObject = new GameObject("Office Mission");
@@ -46,22 +62,60 @@ namespace Etru.EditorTools
                 ("mission", mission), ("localizer", systems.Localizer));
         }
 
-        private static Transform BuildRoom()
+        /// <summary>The morning before the theatre: Gordan comes in and finds the boss's toilet dirty.</summary>
+        public static void BuildBossToilet()
+        {
+            RoomLightBuilder.Build();
+            Transform room = BuildRoom(ToiletRoomBuilder.AddTiles);
+            Transform props = SceneParts.FindDeep(room, "Props");
+            foreach (string prop in PropsNearToilet)
+            {
+                ToiletRoomBuilder.MakeSprayable(SceneParts.FindDeep(props, prop));
+            }
+
+            BuildPhone(room);
+            BuildTrophy(room);
+            BuildExit(room);
+
+            SceneSystems systems = SceneSystems.Build(
+                MissionScenes.MissionTexts, MissionScenes.CleaningTexts, MissionScenes.BossToiletTexts);
+            CleaningRig cleaning = CleaningRigBuilder.Build(systems, ToiletJob.Boss);
+
+            // He has just come in through the door.
+            Walker walker = FirstPersonBuilder.BuildWalker(room.TransformPoint(new Vector3(0f, 0f, -1.9f)), 0f);
+            RoomLightBuilder.UseLook(walker.GetComponentInChildren<Camera>());
+
+            var missionObject = new GameObject("Boss Toilet Mission");
+            FirstPersonPlay play = FirstPersonBuilder.BuildPlay(missionObject, systems, walker);
+            CleaningJob job = CleaningJobBuilder.Build(missionObject, play, systems, walker, cleaning,
+                "report.place.bossToilet", "bossToilet.end");
+            SceneParts.Assign(missionObject.AddComponent<BossToiletMission>(),
+                ("play", play),
+                ("pointerLock", systems.PointerLock),
+                ("job", job),
+                ("arrival", FirstPersonBuilder.Dialogue("BossToiletArrival")));
+
+            FirstPersonBuilder.BuildHud(play, systems, "bossToilet.start");
+        }
+
+        /// <param name="onSurface">Gets each hidden wall, the floor and the ceiling.</param>
+        private static Transform BuildRoom(System.Action<GameObject> onSurface)
         {
             Material material = RoomModelBuilder.WallMaterial;
             Transform room = new GameObject("Office").transform;
+            room.position = -ToiletSpot;
             var size = new Vector2(Width, Depth);
             RoomModelBuilder.PlaceRoom("kancelarija", room);
 
-            RoomModelBuilder.Hide(SceneParts.Floor("Floor", room, Vector3.zero, size, material));
-            RoomModelBuilder.Hide(SceneParts.WallX(
-                "Wall Back", room, new Vector3(0f, 0f, Depth * 0.5f), Width, material));
-            RoomModelBuilder.Hide(SceneParts.WallX(
-                "Wall Front", room, new Vector3(0f, 0f, -Depth * 0.5f), Width, material));
-            RoomModelBuilder.Hide(SceneParts.WallZ(
-                "Wall Right", room, new Vector3(Width * 0.5f, 0f, 0f), Depth, material));
-            RoomModelBuilder.Ceiling(room, Vector3.zero, size);
-            RoomModelBuilder.WindowWall(room, -Width * 0.5f, -Depth * 0.5f, Depth * 0.5f, _ => { },
+            onSurface(RoomModelBuilder.Hide(SceneParts.Floor("Floor", room, Vector3.zero, size, material)));
+            onSurface(RoomModelBuilder.Hide(SceneParts.WallX(
+                "Wall Back", room, new Vector3(0f, 0f, Depth * 0.5f), Width, material)));
+            onSurface(RoomModelBuilder.Hide(SceneParts.WallX(
+                "Wall Front", room, new Vector3(0f, 0f, -Depth * 0.5f), Width, material)));
+            onSurface(RoomModelBuilder.Hide(SceneParts.WallZ(
+                "Wall Right", room, new Vector3(Width * 0.5f, 0f, 0f), Depth, material)));
+            onSurface(RoomModelBuilder.Ceiling(room, Vector3.zero, size));
+            RoomModelBuilder.WindowWall(room, -Width * 0.5f, -Depth * 0.5f, Depth * 0.5f, onSurface,
                 new RoomModelBuilder.Window(-1.3f, 0.2f, 1f, 2.2f));
             BuildBlockers(room);
 
@@ -72,7 +126,10 @@ namespace Etru.EditorTools
             return room;
         }
 
-        /// <summary>The same places as in Tools/Models/etru_models/office.py.</summary>
+        /// <summary>
+        /// The same places as in Tools/Models/etru_models/office.py. They only stop the body, so the stream
+        /// hits the furniture itself and never these rough boxes.
+        /// </summary>
         private static void BuildBlockers(Transform room)
         {
             Transform blockers = SceneParts.Child("Blockers", room, Vector3.zero).transform;
@@ -84,7 +141,14 @@ namespace Etru.EditorTools
             RoomModelBuilder.Blocker("Coat Rack", blockers, new Vector3(2.05f, 0.9f, -2.05f), new Vector3(0.45f, 1.8f, 0.45f));
             RoomModelBuilder.Blocker("Water Cooler", blockers, new Vector3(2.2f, 0.65f, -0.75f), new Vector3(0.42f, 1.3f, 0.4f));
             RoomModelBuilder.Blocker("Boxes", blockers, new Vector3(2.1f, 0.3f, 2.08f), new Vector3(0.56f, 0.6f, 0.46f));
-            RoomModelBuilder.Blocker("Bin", blockers, new Vector3(1.25f, 0.2f, 1f), new Vector3(0.32f, 0.4f, 0.32f));
+            RoomModelBuilder.Blocker("Bin", blockers, new Vector3(0.65f, 0.2f, 2.15f), new Vector3(0.32f, 0.4f, 0.32f));
+            RoomModelBuilder.Blocker("Toilet", blockers,
+                ToiletSpot + new Vector3(0f, 0.5f, -0.03f), new Vector3(0.56f, 1f, 0.93f));
+
+            foreach (Transform blocker in blockers)
+            {
+                blocker.gameObject.layer = BodyOnlyLayer;
+            }
         }
 
         private static Phone BuildPhone(Transform room)
@@ -120,7 +184,7 @@ namespace Etru.EditorTools
             }
 
             var foot = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
-            trophy.transform.position += new Vector3(CabinetX, CabinetHeight, CabinetZ) - foot;
+            trophy.transform.position += room.TransformPoint(new Vector3(CabinetX, CabinetHeight, CabinetZ)) - foot;
         }
 
         private static Interactable BuildExit(Transform room)

@@ -1,0 +1,59 @@
+using UnityEngine;
+
+namespace Etru.EditorTools
+{
+    /// <summary>
+    /// How dirty a toilet is when a level starts: which stains lie where, and which assets hold the numbers of
+    /// the job (time limit, points, how crusty the stains are).
+    /// </summary>
+    internal sealed class ToiletJob
+    {
+        /// <summary>One stain on the bowl. The toilet stands at the origin and faces -Z.</summary>
+        public readonly struct StainSpot
+        {
+            // The stain is projected down onto the bowl from this height.
+            private const float Above = 0.6f;
+
+            public readonly string Name;
+            public readonly Vector3 Position;
+            public readonly float Turn;
+            public readonly Vector2 Size;
+            public readonly float Seed;
+
+            /// <param name="size">Width (X) and length (Z) in metres.</param>
+            public StainSpot(string name, float x, float z, float turn, Vector2 size, float seed)
+            {
+                Name = name;
+                Position = new Vector3(x, Above, z);
+                Turn = turn;
+                Size = size;
+                Seed = seed;
+            }
+        }
+
+        public readonly string RulesPath;
+        public readonly string StainSettingsPath;
+        public readonly StainSpot[] Stains;
+
+        private ToiletJob(string rules, string stainSettings, params StainSpot[] stains)
+        {
+            RulesPath = $"Assets/Data/Cleaning/{rules}.asset";
+            StainSettingsPath = $"Assets/Data/Cleaning/{stainSettings}.asset";
+            Stains = stains;
+        }
+
+        /// <summary>The first job: three fresh stains.</summary>
+        public static readonly ToiletJob PostOffice = new("CleaningRules", "FreshStain",
+            new StainSpot("Skid Mark Front", 0.015f, -0.27f, 8f, new Vector2(0.1f, 0.2f), 1f),
+            new StainSpot("Skid Mark Back", -0.02f, 0.005f, -12f, new Vector2(0.1f, 0.13f), 5f),
+            new StainSpot("Spot Side", 0.115f, -0.13f, 0f, new Vector2(0.08f, 0.11f), 9f));
+
+        /// <summary>The boss never cleans: more stains, and they had all night to dry.</summary>
+        public static readonly ToiletJob Boss = new("BossToiletRules", "CrustyStain",
+            new StainSpot("Skid Mark Front", 0.015f, -0.27f, 8f, new Vector2(0.1f, 0.2f), 2f),
+            new StainSpot("Skid Mark Back", -0.02f, 0.005f, -12f, new Vector2(0.1f, 0.13f), 6f),
+            new StainSpot("Spot Right", 0.115f, -0.13f, 0f, new Vector2(0.08f, 0.11f), 10f),
+            new StainSpot("Spot Left", -0.11f, -0.15f, 6f, new Vector2(0.07f, 0.1f), 13f),
+            new StainSpot("Splash Back", 0.08f, -0.03f, -20f, new Vector2(0.06f, 0.08f), 17f));
+    }
+}

@@ -50,7 +50,6 @@ namespace Etru.Mission
             {
                 if (play.Fade.IsDark)
                 {
-                    PostOfficeStart.Current = PostOfficeStart.Place.Entrance;
                     GameScenes.Continue(GameScenes.PostOffice, pointerLock);
                 }
 

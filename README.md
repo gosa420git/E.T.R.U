@@ -11,7 +11,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 
 1. Install **Unity 6.3 LTS (6000.3.31f1)** with Web Build Support.
 2. Open this folder in Unity Hub.
-3. Open `Assets/Scenes/Office.unity` and press Play. The menu **E.T.R.U > 1. Create Mission Scenes** builds the scenes again from code, and **E.T.R.U > 4. Create City Scene Only** builds only the city.
+3. Open `Assets/Scenes/Office.unity` and press Play. The menu **E.T.R.U > 1. Create Mission Scenes** builds the scenes again from code, and **E.T.R.U > 4. Create City Scene Only** builds only the city. **E.T.R.U > 5. Play Morning Before Theatre** starts the boss's toilet in the office at once.
 4. For the browser version use **E.T.R.U > 2. Build and Run in Browser**.
 
 `Assets/Scenes/CleaningPrototype.unity` is a test room with only the cleaning. It is not part of the build.
@@ -67,7 +67,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 | `Assets/Tests/EditMode` | Tests for the rules |
 | `Tools/Models` | Python scripts that model the rooms and furniture in Blender and export them as `.glb` |
 
-Every scene has one mission (`OfficeMission`, `CityMission`, `PostOfficeMission`) that runs its stages in order. `FirstPersonPlay` holds what all scenes on foot share. When Gordan stands at the toilet, the post office mission hands the controls to `CleaningSession`, and turns its score into an `InspectionReport`.
+Every scene has one mission (`OfficeMission`, `CityMission`, `PostOfficeMission`, `BossToiletMission`) that runs its stages in order. `FirstPersonPlay` holds what all scenes on foot share. A toilet job inside a scene is a `CleaningJob`: when Gordan stands at the toilet it hands the controls to `CleaningSession`, turns the score into an `InspectionReport` and shows the card after it, so every mission with a toilet uses the same flow. `RestartPoint` lets the restart key of a scene begin at its toilet again.
 
 `VanRide` moves the player between walking and driving, and the camera between first and third person. `Van` asks `VanMotion` for its speed in every physics step and tells it the real one, so walls stop it. The next goal (`RouteRules`) follows only from where the van and the player are, so getting out halfway cannot break the mission. The city itself is built from `CityPlan`, the author's sketch in numbers.
 

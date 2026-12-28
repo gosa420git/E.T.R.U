@@ -15,7 +15,8 @@ namespace Etru.EditorTools
         {
             RoomLightBuilder.Build();
             ToiletRoomBuilder.Build(doorWidth: 0f, doorHeight: 0f);
-            CleaningRigBuilder.Build(SceneSystems.Build("Assets/Data/Localization/CleaningTexts.asset"));
+            SceneSystems systems = SceneSystems.Build("Assets/Data/Localization/CleaningTexts.asset");
+            CleaningRigBuilder.Build(systems, ToiletJob.PostOffice);
         });
     }
 }
