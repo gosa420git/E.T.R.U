@@ -7,9 +7,9 @@ using UnityEngine;
 namespace Etru.EditorTools
 {
     /// <summary>
-    /// The office: the boss's desk with a phone in front of the player, the exit behind him, Gordan's desk in
-    /// front of the right window and the boss's toilet in the room itself, without walls of its own. The room
-    /// is moved so that the toilet stands at the origin, where the cleaning game expects it.
+    /// The office: the boss's desk in front of the player, the exit behind him, Gordan's desk in front of the
+    /// right window, a phone on each desk and the boss's toilet in the room itself, without walls of its own.
+    /// The room is moved so that the toilet stands at the origin, where the cleaning game expects it.
     /// </summary>
     internal static class OfficeBuilder
     {
@@ -31,12 +31,12 @@ namespace Etru.EditorTools
         /// <summary>Things next to the toilet that a careless stream can hit. Names of parts of the model.</summary>
         private static readonly string[] PropsNearToilet = { "Bin", "Boxes", "Chair", "Desk", "Plunger Rack", "Rug" };
 
-        /// <summary>The first morning: the phone rings, and the boss's toilet is clean and closed.</summary>
+        /// <summary>The first morning: both phones ring, and the boss's toilet is clean.</summary>
         public static void Build()
         {
             RoomLightBuilder.Build();
             Transform room = BuildRoom(_ => { });
-            Phone phone = BuildPhone(room);
+            Phone[] phones = BuildPhones(room);
             BuildTrophy(room);
             Interactable exit = BuildExit(room);
             // Nobody has used it yet on this morning, but the boss leaves it the same way.
@@ -52,7 +52,7 @@ namespace Etru.EditorTools
             SceneParts.Assign(mission,
                 ("play", play),
                 ("pointerLock", systems.PointerLock),
-                ("phone", phone),
+                ("phones", phones),
                 ("exit", exit),
                 ("intro", FirstPersonBuilder.Dialogue("OfficeIntro")),
                 ("call", FirstPersonBuilder.Dialogue("OfficeCall")));
@@ -73,7 +73,7 @@ namespace Etru.EditorTools
                 ToiletRoomBuilder.MakeSprayable(SceneParts.FindDeep(props, prop));
             }
 
-            BuildPhone(room);
+            BuildPhones(room);
             BuildTrophy(room);
             BuildExit(room);
 
@@ -154,10 +154,18 @@ namespace Etru.EditorTools
             }
         }
 
-        private static Phone BuildPhone(Transform room)
+        /// <summary>One phone on the boss's desk and one on Gordan's, turned towards the chair at that desk.</summary>
+        private static Phone[] BuildPhones(Transform room) => new[]
         {
-            GameObject phone = SceneParts.Child("Phone", room,
-                new Vector3(0.3f, DeskHeight, 0.73f), typeof(Interactable), typeof(Phone), typeof(BoxCollider));
+            BuildPhone(room, "Boss Phone", new Vector3(0.3f, DeskHeight, 0.73f), 0f),
+            BuildPhone(room, "Gordan Phone", new Vector3(1.4f, DeskHeight, -1.38f), -90f)
+        };
+
+        private static Phone BuildPhone(Transform room, string name, Vector3 position, float turn)
+        {
+            GameObject phone = SceneParts.Child(name, room,
+                position, typeof(Interactable), typeof(Phone), typeof(BoxCollider));
+            phone.transform.localRotation = Quaternion.Euler(0f, turn, 0f);
             var body = phone.GetComponent<BoxCollider>();
             body.center = new Vector3(0f, 0.09f, 0f);
             body.size = new Vector3(0.3f, 0.18f, 0.24f);

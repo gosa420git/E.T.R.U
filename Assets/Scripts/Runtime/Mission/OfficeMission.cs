@@ -5,7 +5,10 @@ using UnityEngine;
 
 namespace Etru.Mission
 {
-    /// <summary>The office before the post office job: Gordan introduces himself, the phone rings, he leaves.</summary>
+    /// <summary>
+    /// The office before the post office job: Gordan introduces himself, the phones on both desks ring at once,
+    /// he answers one of them and leaves.
+    /// </summary>
     public sealed class OfficeMission : MonoBehaviour
     {
         private enum Stage
@@ -19,15 +22,17 @@ namespace Etru.Mission
 
         [SerializeField] private FirstPersonPlay play;
         [SerializeField] private PointerLock pointerLock;
-        [SerializeField] private Phone phone;
+        [Tooltip("The phones of the office. They share one line, so they ring together.")]
+        [SerializeField] private Phone[] phones;
         [SerializeField] private Interactable exit;
         [SerializeField] private DialogueScript intro;
         [SerializeField] private DialogueScript call;
 
         private Stage _stage;
+        private Phone _answered;
 
-        /// <summary>The phone makes noise right now.</summary>
-        public bool IsPhoneRinging => phone.IsRinging;
+        /// <summary>A phone makes noise right now. They ring together, so the first one tells.</summary>
+        public bool IsPhoneRinging => phones[0].IsRinging;
 
         private void OnEnable() => play.Used += OnUsed;
 
@@ -42,16 +47,24 @@ namespace Etru.Mission
                 return;
             }
 
-            phone.Tick(Time.deltaTime);
+            foreach (Phone phone in phones)
+            {
+                phone.Tick(Time.deltaTime);
+            }
+
             switch (_stage)
             {
                 case Stage.Intro when !play.Dialogue.IsPlaying:
-                    phone.StartRinging();
+                    foreach (Phone phone in phones)
+                    {
+                        phone.StartRinging();
+                    }
+
                     play.ObjectiveKey = "objective.phone";
                     _stage = Stage.Ringing;
                     break;
                 case Stage.Call when !play.Dialogue.IsPlaying:
-                    phone.HangUp();
+                    _answered.HangUp();
                     exit.IsAvailable = true;
                     play.CanWalk = true;
                     play.ObjectiveKey = "objective.leave";
@@ -65,9 +78,15 @@ namespace Etru.Mission
 
         private void OnUsed(Interactable thing)
         {
-            if (_stage == Stage.Ringing && thing.gameObject == phone.gameObject)
+            if (_stage == Stage.Ringing && thing.TryGetComponent(out Phone answered))
             {
-                phone.PickUp();
+                foreach (Phone phone in phones)
+                {
+                    phone.StopRinging();
+                }
+
+                answered.PickUp();
+                _answered = answered;
                 play.CanWalk = false;
                 play.ObjectiveKey = null;
                 play.Dialogue.Play(call.Lines);

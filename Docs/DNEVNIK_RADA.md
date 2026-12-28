@@ -4,6 +4,11 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-28 – Telefon i na Gordanovom stolu (Claude Duet, sesija iz oblaka)
+- Goša je pojasnio skicu: gazdin sto ostaje kakav jeste i gde jeste, Gordanov sto je onaj u boji ispred desnog prozora (tako je već urađeno, prozor uz Gordanov sto postoji i bitan je za kasnije snimanje cut scena).
+- Na oba stola stoji telefon i zvone istovremeno. `OfficeBuilder.BuildPhones`: „Boss Phone“ na gazdinom stolu i „Gordan Phone“ na Gordanovom, okrenut ka njegovoj stolici. `OfficeMission` sada ima niz `phones`: svi počinju da zvone zajedno, Gordan se javlja na bilo koji, ostali utihnu (`Phone.StopRinging`), a slušalicu spušta onaj na koji se javio.
+- Konstantni prikaz bešike i novca radi sesija za pab, ovde nije diran.
+
 ## 2026-12-28 – Gazdina šolja uvek otvorena, Gordanov sto ispred prozora (Claude Duet, sesija iz oblaka)
 - Gošina pravila: gazdina šolja je uvek otvorena (poklopac nikad spušten), a daska je uvek spuštena. Važi za oba jutra. Novi asset `Data/Cleaning/BossToiletSettings.asset` (lidStartsDown 0, seatStartsDown 1); `ToiletJob` sada nosi i podešavanja šolje, a `CleaningRigBuilder.BuildCleanToilet(ToiletJob.Boss)` u prvom jutru stavlja istu šolju čistu, sa vodom i istim položajem poklopca i daske (zamenio `BuildClosedToilet`). Igrač ne podiže poklopac; dasku može da podigne tasterom E, a mlaz po dasci se računa kao promašaj.
 - Raspored po Gošinoj skici (pogled odozgo): gazdin sto ostaje na sredini pozadi, Gordanov sto stoji uz desni zid ispred novog prozora, a njegova stolica između stola i prozora, okrenuta ka sobi. U `office.py`: `WINDOW_RIGHT`, `GORDAN_DESK`, `GORDAN_CHAIR`, `_gordan_desk`, `_gordan_desk_things` (šolja za kafu, radni nalozi, slika kombija), `_chair` prima ime, mesto i okret. Čiviluk premešten u levi prednji ugao, aparat za vodu u desni prednji ugao, mapa grada na levi zid. `room.py`: `right_window` i zajednički `side_window` (ostale sobe se ne menjaju).

@@ -42,6 +42,14 @@ namespace Etru.Mission
             handset.localRotation = Quaternion.identity;
         }
 
+        /// <summary>Another phone on the same line was answered, so this one goes quiet.</summary>
+        public void StopRinging()
+        {
+            _isWaiting = false;
+            _interactable.IsAvailable = false;
+            handset.localRotation = Quaternion.identity;
+        }
+
         public void HangUp() => handset.localPosition = _hookPosition;
 
         public void Tick(float deltaTime)
