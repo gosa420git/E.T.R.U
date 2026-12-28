@@ -8,6 +8,40 @@
 /[Bb]uilds/
 /[Mm]emoryCaptures/
 /[Rr]ecordings/
+/[Ee]xported[Oo]bj/
+/.consulo/
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/Plugins/Editor/JetBrains*
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+.gradle/
+sysinfo.txt
+*.tmp
+
+# Unity and IDE files written per machine
+*.pidb
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+*.booproj
+*.svd
+*.userprefs
+*.unityproj
+*.opendb
+*.VC.db
+*.suo
+*.tmp.csproj
+
+# Builds and packages
+*.apk
+*.aab
+*.app
+*.unitypackage
+*.unitypackage.meta
+
+# Crashlytics
+crashlytics-build.properties
+/[Aa]ssets/[Ss]treamingAssets/crashlytics-build.properties
+/[Aa]ssets/[Pp]lugins/[Cc]rashlytics*
 
 # IDE
 .vs/
