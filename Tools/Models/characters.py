@@ -30,7 +30,7 @@ CHARACTERS = [
     "mrsavi-visoki-zeleni-3Dmodel", "niski-poslovni-3Dmodel", "zena-kovrdzava-3Dmodel",
     "zena-sport-krupna-3Dmodel", "pandur-debeli-3Dmodel", "pandur-mrsavi-3Dmodel", "pandur-niski-3Dmodel",
     "pandurka-bakica-3Dmodel", "pandurka-mrsava-3Dmodel", "pandurka-niska-3Dmodel", "salterusa",
-    "gordan_flat_v9",
+    "gordan_flat_v9", "prodavac-hrane-3Dmodel",
 ]
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "Tools/Models/characters_source"

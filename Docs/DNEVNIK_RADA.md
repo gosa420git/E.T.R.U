@@ -11,6 +11,12 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 - Tekstovi (`RaftTexts.asset`): obrisani `use.woman` i `raftWoman.1-3`, dijalog `RaftWoman` obrisan; novi `RaftBartender` (`raftBartender.1-3`, bez pominjanja WC-a); `raftEntrance.1` bez žene koja čeka; `raftBargeIn.2` = „Šta ćeš ti tu?!“ / „What are you doing in here?!“, `raftBargeIn.4` = „Profesionalac, kaže... Idem nazad na pivo.“
 - Provera: kod preveden (.NET 8 + reference UnityEngine 2021.3 + zamene), 27 testova prolazi. U Unityju nije pokretano.
 - Posle Pull-a: **E.T.R.U > 7. Create Raft Scene Only** (ili 1. Create Mission Scenes).
+## 2026-12-29 – Pravi prodavac iza pulta štanda (Claude Duet, sesija iz oblaka)
+- Goša je poslao Tripo model prodavca hrane (koncept iz ChatGPT-a: krupan brkati čovek sa crvenom kapom i zelenom keceljom) i 4 slike pogleda.
+- Model je prošao isti postupak kao ostalih 16 likova (`python Tools/Models/characters.py prodavac-hrane-3Dmodel`: spojeni delovi, normale napolje, fasete, senke upečene u teksturu). Original je u `Tools/Models/characters_source/prodavac-hrane-3Dmodel.glb`, gotov model `Assets/Art/Models/prodavac-hrane-3Dmodel.glb` (714 KB), dodat u `CHARACTERS` u skripti. Slike pogleda: `Docs/Design/Modeli/prodavac-hrane-*.png`.
+- `CityBuilder.BuildFoodStand`: iza pulta sada stoji on umesto privremenog mladića u zelenom duksu. Tripo ga je skalirao po rasponu ruku (0,91 jedinice visine), pa je razmera 1,9 (oko 1,73 m). Ime Mića je i dalje privremeno.
+- `Docs/ASSETS.md` i `Docs/BACKLOG.md` dopunjeni. Render: `etru/design/stand/prodavac/` u kanalu.
+- Posle Pull-a: **E.T.R.U > 1. Create Mission Scenes** (grad se menja).
 
 ## 2026-12-29 – Meksički štand sa buritom ispred kancelarije (Claude Duet, sesija iz oblaka)
 - Goša: posle splava ide štand, pa pozorište, pa UI i meniji. Po planu (brief, tok priče 8–10): jutro u kancelariji, gazdina šolja, Gordan nije stigao da jede, štand ispred kancelarije, za hakaton samo burito sa pasuljem, hrana puni gas za pozorište (pozorište počinje sa 85 %).
