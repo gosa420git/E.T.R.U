@@ -28,10 +28,22 @@ namespace Etru.Mission.Ride
 
         private CameraGlide _glide;
         private Pose _eyes;
+        private bool _isLocked;
 
         public RideState State { get; private set; }
 
         public bool IsInVan => State != RideState.OnFoot;
+
+        /// <summary>While it is locked he cannot get in, for example before he has eaten at the food stand.</summary>
+        public bool IsLocked
+        {
+            get => _isLocked;
+            set
+            {
+                _isLocked = value;
+                vanDoors.IsAvailable = !value && !IsInVan;
+            }
+        }
 
         /// <summary>The camera the player sees through right now.</summary>
         public Transform View => IsInVan ? view.transform : walker.Eyes;
@@ -72,7 +84,7 @@ namespace Etru.Mission.Ride
 
         private void OnUsed(Interactable thing)
         {
-            if (thing != vanDoors || IsInVan)
+            if (thing != vanDoors || IsInVan || _isLocked)
             {
                 return;
             }

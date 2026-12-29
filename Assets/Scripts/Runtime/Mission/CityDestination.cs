@@ -1,4 +1,5 @@
 using Etru.Dialogues;
+using Etru.Food;
 using Etru.Walking;
 using UnityEngine;
 
@@ -29,6 +30,10 @@ namespace Etru.Mission
         [SerializeField] private DialogueScript departure;
         [SerializeField] private DialogueScript arrival;
 
+        [Header("Stop on foot before the van (leave empty when there is none)")]
+        [Tooltip("A food stand near the start. He eats there before he can get into the van.")]
+        [SerializeField] private FoodStand stand;
+
         [Header("Holding it (leave empty when he does not have to)")]
         [Tooltip("How long he can hold it on this way before the bladder starts to leak.")]
         [SerializeField] private HoldSettings hold;
@@ -45,6 +50,7 @@ namespace Etru.Mission
         public string EnterKey => enterKey;
         public DialogueScript Departure => departure;
         public DialogueScript Arrival => arrival;
+        public FoodStand Stand => stand;
         public HoldSettings Hold => hold;
         public DialogueScript Leak => leak;
     }

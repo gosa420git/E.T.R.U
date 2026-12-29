@@ -1,6 +1,7 @@
 using System;
 using Etru.Core;
 using Etru.Driving;
+using Etru.Food;
 using Etru.Mission.Ride;
 using Etru.Route;
 using Etru.Walking;
@@ -25,6 +26,7 @@ namespace Etru.Mission
         [SerializeField] private CityDestination[] destinations = Array.Empty<CityDestination>();
 
         private CityDestination _destination;
+        private FoodStand _stand;
         private Goal? _goal;
         private bool _hasDeparted;
         private bool _hasArrived;
@@ -37,6 +39,7 @@ namespace Etru.Mission
         private void Awake()
         {
             _destination = Pick(Journey.Current);
+            _stand = _destination.Stand;
             if (_destination.Hold != null)
             {
                 Hold = _destination.Hold.Start();
@@ -58,6 +61,12 @@ namespace Etru.Mission
             }
 
             PlaceAtStart();
+            if (_stand != null)
+            {
+                OpenStand();
+                return;
+            }
+
             UpdateGoal();
         }
 
@@ -81,7 +90,36 @@ namespace Etru.Mission
             }
 
             UpdateHold(Time.deltaTime);
+            if (_stand != null && UpdateStand(Time.deltaTime))
+            {
+                return;
+            }
+
             UpdateGoal();
+        }
+
+        /// <summary>The van stays locked until he has eaten at the stand.</summary>
+        private void OpenStand()
+        {
+            ride.IsLocked = true;
+            play.ObjectiveKey = "objective.foodStand";
+            marker.MoveTo(_stand.MarkerPlace);
+            _stand.Open(play);
+        }
+
+        /// <summary>Returns true while the stand is still his goal.</summary>
+        private bool UpdateStand(float deltaTime)
+        {
+            _stand.Tick(deltaTime);
+            if (!_stand.IsDone)
+            {
+                play.ObjectiveKey = _stand.IsOpen ? "objective.foodStand" : null;
+                return true;
+            }
+
+            _stand = null;
+            ride.IsLocked = false;
+            return false;
         }
 
         /// <summary>The clock only runs while the game runs, and stops at the door.</summary>
@@ -175,6 +213,11 @@ namespace Etru.Mission
 
         private void OnUsed(Interactable thing)
         {
+            if (_stand != null && _stand.Use(thing))
+            {
+                return;
+            }
+
             if (thing == _destination.Door && thing != null && !_isLeaving)
             {
                 _isLeaving = true;

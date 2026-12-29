@@ -68,11 +68,21 @@ namespace Etru.EditorTools
         public static readonly Vector2 BigOfficeFront = new(-8f, OfficeStreet + RoadHalfWidth + SidewalkWidth);
         /// <summary>The boss's small office, where every day of Gordan starts. It stands on the same street.</summary>
         public static readonly Vector2 OfficeFront = new(26f, OfficeStreet + RoadHalfWidth + SidewalkWidth);
+        /// <summary>
+        /// Mića's food stand, on the right of the small office as seen from the street. The origin of its model
+        /// (Tools/Models/etru_models/food_stand.py) is the front edge of its counter, on the line of the house fronts.
+        /// </summary>
+        public static readonly Vector2 FoodStandFront = new(32.5f, OfficeStreet + RoadHalfWidth + SidewalkWidth);
+        /// <summary>Degrees: its counter looks a little to the west, towards the door of the office.</summary>
+        public const float FoodStandTurn = 25f;
         public static readonly Vector2 PostFront = new(-94f, RoadHalfWidth + SidewalkWidth);
         public static readonly Vector2 PubFront = new(107f, RoadHalfWidth + SidewalkWidth);
 
         /// <summary>At the end of the street down to the raft. The frame lies along the street.</summary>
         public static readonly Vector2 RaftParking = new(RaftStreet, RaftStreetEnd + 4f);
+
+        /// <summary>On the west street next to the theatre lot. The frame lies along the street.</summary>
+        public static readonly Vector2 TheatreParking = new(WestStreet - LaneOffset, -95f);
 
         /// <summary>Where the gangway of the raft meets the sea wall, and the way from there out to sea.</summary>
         private static readonly (Vector2 point, Vector2 outward) RaftShore = SouthShoreAt(RaftStreet);
@@ -97,6 +107,7 @@ namespace Etru.EditorTools
         {
             (BigOfficeFront + Vector2.up * 8f, 15f),
             (OfficeFront + Vector2.up * 3f, 7f),
+            (FoodStandFront + Vector2.up * 0.8f, 3f),
             (PostFront + Vector2.up * 8f, 17f),
             (new Vector2(107f, 20f), 15f),   // Pub
             (new Vector2(229f, 60f), 18f),   // House

@@ -8,6 +8,7 @@ namespace Etru.UI
 {
     /// <summary>
     /// Gordan's money and bladder, always on the screen: on foot, in the van, in the pub and at the toilet.
+    /// The gas in his belly shows up once he has eaten something.
     /// It only reads the game state and rebuilds a text when what it shows has changed.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
@@ -18,11 +19,17 @@ namespace Etru.UI
         [Tooltip("The cleaning of this scene, if it has one. While it runs, its bladder is the one that drains.")]
         [SerializeField] private CleaningSession cleaning;
 
+        private const string HiddenClass = "hidden";
+
         private VisualElement _fill;
+        private VisualElement _gas;
+        private VisualElement _gasFill;
+        private Label _gasText;
         private Label _money;
         private Label _bladder;
         private int _shownDinars = -1;
         private int _shownMl = -1;
+        private int _shownGas = -1;
 
         /// <summary>Millilitres in the bladder now. During the cleaning the stream drains them.</summary>
         private float CurrentMl =>
@@ -36,6 +43,9 @@ namespace Etru.UI
             _fill = root.Q("bladder-fill");
             _money = root.Q<Label>("money");
             _bladder = root.Q<Label>("bladder");
+            _gas = root.Q("gas");
+            _gasFill = root.Q("gas-fill");
+            _gasText = root.Q<Label>("gas-text");
             localizer.LanguageChanged += Refresh;
         }
 
@@ -57,12 +67,22 @@ namespace Etru.UI
                 _bladder.text = localizer.Format("status.bladder", ml, Mathf.RoundToInt(bladder.CapacityMl));
                 _fill.style.width = Length.Percent(Mathf.Clamp01(ml / bladder.CapacityMl) * 100f);
             }
+
+            int gas = Mathf.RoundToInt(Journey.GasFill * 100f);
+            if (gas != _shownGas)
+            {
+                _shownGas = gas;
+                _gas.EnableInClassList(HiddenClass, gas <= 0);
+                _gasText.text = localizer.Format("status.gas", gas);
+                _gasFill.style.width = Length.Percent(Mathf.Clamp(gas, 0, 100));
+            }
         }
 
         private void Refresh()
         {
             _shownDinars = -1;
             _shownMl = -1;
+            _shownGas = -1;
         }
     }
 }

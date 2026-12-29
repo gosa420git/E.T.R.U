@@ -6,5 +6,11 @@
             <ui:VisualElement name="bladder-fill" class="bar-fill" />
         </ui:VisualElement>
         <ui:Label name="bladder" class="bladder" />
+        <ui:VisualElement name="gas" class="gas hidden" picking-mode="Ignore">
+            <ui:VisualElement class="bar" picking-mode="Ignore">
+                <ui:VisualElement name="gas-fill" class="bar-fill bar-fill--gas" />
+            </ui:VisualElement>
+            <ui:Label name="gas-text" class="bladder" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -1,0 +1,84 @@
+.food {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: rgb(255, 255, 255);
+    font-size: 28px;
+}
+
+.bar {
+    height: 22px;
+    margin-top: 6px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background-color: rgb(126, 200, 80);
+}
+
+.row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    align-items: center;
+}
+
+.row--dish {
+    top: 38%;
+}
+
+.row--message {
+    top: 66%;
+}
+
+.dish {
+    padding: 10px 26px;
+    align-items: center;
+    background-color: rgba(20, 24, 30, 0.75);
+    border-radius: 14px;
+}
+
+.dish-name {
+    font-size: 34px;
+    -unity-font-style: bold;
+}
+
+.dish-info {
+    font-size: 28px;
+    color: rgb(247, 209, 58);
+}
+
+.eat {
+    width: 420px;
+    padding: 12px 24px 16px 24px;
+    align-items: stretch;
+    background-color: rgba(20, 24, 30, 0.75);
+    border-radius: 14px;
+}
+
+.eat-text {
+    font-size: 30px;
+    -unity-text-align: middle-center;
+}
+
+.message {
+    padding: 10px 24px;
+    font-size: 32px;
+    -unity-font-style: bold;
+    color: rgb(255, 120, 100);
+    background-color: rgba(20, 24, 30, 0.8);
+    border-radius: 14px;
+}
+
+.hidden {
+    display: none;
+}

@@ -1,5 +1,6 @@
 using Etru.Core;
 using Etru.Driving;
+using Etru.Food;
 using Etru.Mission;
 using Etru.Mission.Ride;
 using Etru.Route;
@@ -12,7 +13,8 @@ namespace Etru.EditorTools
 {
     /// <summary>
     /// The city between the jobs. One scene serves every leg of the story: from the office to the post office,
-    /// from there to the pub, and from the pub to the raft. <see cref="Journey"/> picks the leg.
+    /// from there to the pub, from the pub to the raft, and on the morning after from the office past the food stand
+    /// to the theatre. <see cref="Journey"/> picks the leg.
     /// </summary>
     internal static class CityBuilder
     {
@@ -20,6 +22,10 @@ namespace Etru.EditorTools
 
         private const float East = 90f;
         private const float West = 270f;
+
+        /// <summary>The model made by Tools/Models/etru_models/food_stand.py and its part.</summary>
+        private const string FoodStandFile = "meksicki_stand";
+        private const string FoodStandPart = "Food Stand";
 
         public static void Build()
         {
@@ -30,6 +36,7 @@ namespace Etru.EditorTools
             Transform post = BuildPost(island);
             Transform pub = BuildPub(island);
             Transform raft = BuildRaft(island);
+            FoodStand stand = BuildFoodStand(island);
 
             Vector2 officeFront = CityPlan.OfficeFront;
             // On the right side of the street in front of the office, ready to go west.
@@ -38,7 +45,7 @@ namespace Etru.EditorTools
             GoalMarker marker = BuildMarker();
 
             SceneSystems systems = SceneSystems.Build(
-                MissionScenes.MissionTexts, MissionScenes.CleaningTexts, MissionScenes.RaftTexts);
+                MissionScenes.MissionTexts, MissionScenes.CleaningTexts, MissionScenes.RaftTexts, MissionScenes.FoodTexts);
             SceneParts.Assign(systems.Input.gameObject.AddComponent<ShadowRange>(),
                 ("settings", LoadSettings<ShadowSettings>("CityShadows")));
 
@@ -49,6 +56,7 @@ namespace Etru.EditorTools
             Transform postParking = BuildParking(island, LaneBefore(CityPlan.PostFront));
             Transform pubParking = BuildParking(island, LaneBefore(CityPlan.PubFront));
             Transform raftParking = BuildParking(island, CityPlan.RaftParking, 90f);
+            Transform theatreParking = BuildParking(island, CityPlan.TheatreParking, 90f);
             CityDestination[] destinations =
             {
                 BuildDestination("Way To The Post Office", Journey.Leg.ToPostOffice, island,
@@ -62,8 +70,15 @@ namespace Etru.EditorTools
                 BuildDestination("Way To The Raft", Journey.Leg.ToRaft, island,
                     LegStart(island, CityPlan.PubFront, 180f, LaneBefore(CityPlan.PubFront), West),
                     raftParking, RaftGate(raft), GameScenes.Raft, raft.TransformPoint(RaftModel.GateCentre + Vector3.up * 2f),
-                    "objective.driveRaft", "objective.raftGate", "RaftDeparture", "RaftArrival")
+                    "objective.driveRaft", "objective.raftGate", "RaftDeparture", "RaftArrival"),
+                // The theatre is not built yet: the way ends at its parking place, and the door and the scene come later.
+                BuildDestination("Way To The Theatre", Journey.Leg.ToTheatre, island,
+                    LegStart(island, officeFront, 85f, LaneBefore(officeFront), West),
+                    theatreParking, null, string.Empty, theatreParking.position + Vector3.up * 1.4f,
+                    "objective.driveTheatre", "objective.theatreSoon", "TheatreDeparture", "TheatreArrival")
             };
+            // He eats at the stand in front of the office before he can get into the van.
+            SceneParts.Assign(destinations[3], ("stand", stand));
             // He has to hold it from the pub to the raft.
             SceneParts.Assign(destinations[2],
                 ("hold", SceneParts.Load<HoldSettings>("Assets/Data/Mission/RaftHold.asset")),
@@ -84,6 +99,8 @@ namespace Etru.EditorTools
                 ("destinations", destinations));
 
             FirstPersonBuilder.BuildHud(play, systems, "city.start");
+            SceneParts.Hud<FoodHud>("Food HUD", null, "Assets/UI/FoodHud.uxml", 0,
+                ("stand", stand), ("play", play), ("localizer", systems.Localizer));
             // Below the pause screen of the mission display.
             SceneParts.Hud<RouteHud>("Route HUD", null, "Assets/UI/RouteHud.uxml", 0,
                 ("play", play), ("mission", missionObject.GetComponent<CityMission>()), ("ride", ride), ("van", van), ("marker", marker), ("localizer", systems.Localizer));
@@ -211,6 +228,50 @@ namespace Etru.EditorTools
             SceneParts.Sign("SignRaft", raft, RaftModel.BarSign, 0f, RaftModel.BarSignSize);
             SceneParts.Sign("SignRaft", raft, RaftModel.GateSign, 0f, RaftModel.GateSignSize);
             return raft;
+        }
+
+        /// <summary>
+        /// Mića's stand on the right of the small office, turned a little towards its door. Its counter is where
+        /// Gordan orders the only dish, the bean burrito. The pictures of the name and the menu lie on the frames
+        /// of the model.
+        /// </summary>
+        private static FoodStand BuildFoodStand(Transform island)
+        {
+            Transform stand = SceneParts.Child("Food Stand", island, IslandBuilder.ToWorld(CityPlan.FoodStandFront)).transform;
+            stand.localRotation = Quaternion.Euler(0f, CityPlan.FoodStandTurn, 0f);
+            GameObject model = TownModels.Place(
+                FoodStandFile, FoodStandPart, stand, Vector3.up * IslandBuilder.SidewalkHeight, Quaternion.identity);
+            // The cabinets and the back wall. The roof is high enough to walk under.
+            TownModels.Block(model, new Vector3(0f, 1.2f, 0.9f), new Vector3(2.7f, 2.4f, 1.45f));
+            SceneParts.Sign("SignFoodStand", stand, new Vector3(0f, 2.95f, -0.07f), 0f, new Vector2(2.3f, 0.62f));
+            SceneParts.Sign("SignFoodMenu", stand, new Vector3(-1.85f, 1.15f, -0.34f), 0f, new Vector2(0.62f, 0.82f));
+            BuildPerson(stand, "Vendor", "mrsavi-visoki-zeleni", new Vector3(0f, 0.12f, 0.95f), 180f, 1.85f);
+
+            GameObject counter = SceneParts.Child("Counter", stand, new Vector3(0f, 1.0f, 0.1f), typeof(BoxCollider));
+            counter.GetComponent<BoxCollider>().size = new Vector3(2.6f, 0.8f, 0.45f);
+            Interactable burrito = FirstPersonBuilder.MakeInteractable(counter, "use.burrito", isAvailable: false);
+
+            var result = stand.gameObject.AddComponent<FoodStand>();
+            SceneParts.Assign(result,
+                ("settings", SceneParts.Load<FoodSettings>("Assets/Data/Food/FoodSettings.asset")),
+                ("dishes", new Object[] { burrito }),
+                ("markerPlace", SceneParts.Child("Marker Place", stand, new Vector3(0f, 4.3f, 0.2f)).transform),
+                ("intro", FirstPersonBuilder.Dialogue("FoodStandIntro")),
+                ("order", FirstPersonBuilder.Dialogue("FoodStandOrder")),
+                ("onTab", FirstPersonBuilder.Dialogue("FoodStandOnTab")),
+                ("afterMeal", FirstPersonBuilder.Dialogue("FoodStandAfter")));
+            return result;
+        }
+
+        /// <summary>A Tripo character standing still. The models are one unit tall and look along +Z.</summary>
+        private static void BuildPerson(Transform parent, string name, string model, Vector3 position, float turn, float height)
+        {
+            GameObject person = SceneParts.Child(name, parent, position);
+            person.transform.localRotation = Quaternion.Euler(0f, turn, 0f);
+            Transform body = RoomModelBuilder.Place(model + "-3Dmodel", person.transform);
+            body.localScale *= height;
+            RoomModelBuilder.Blocker("Body", person.transform,
+                new Vector3(0f, height * 0.5f, 0f), new Vector3(0.6f, height, 0.45f));
         }
 
         /// <summary>The arch over the steps to the gangway. Going through it leads onto the raft.</summary>

@@ -44,5 +44,5 @@ MonoBehaviour:
     serbian: "Gazdina \u0161olja je \u010dista"
     english: "The boss's toilet is clean"
   - key: bossToilet.end.body
-    serbian: "Gazda ni\u0161ta nije primetio. Kao i uvek.\nSlede\u0107a stanica: pozori\u0161te. Pozori\u0161te sti\u017ee uskoro.\n\nKlikni za povratak na po\u010detak igre.   |   R: ponovi \u010di\u0161\u0107enje"
-    english: "The boss didn't notice a thing. As always.\nNext stop: the theatre. The theatre is coming soon.\n\nClick to go back to the start of the game.   |   R: clean again"
+    serbian: "Gazda ni\u0161ta nije primetio. Kao i uvek.\nTaman je zavr\u0161io, a gazda zove: hitno u pozori\u0161te. A Gordan jo\u0161 nije ni jeo.\n\nKlikni da nastavi\u0161.   |   R: ponovi \u010di\u0161\u0107enje"
+    english: "The boss didn't notice a thing. As always.\nJust as he finished, the boss called: the theatre, right away. And Gordan hasn't even eaten yet.\n\nClick to continue.   |   R: clean again"

@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Etru.Mission;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 
@@ -12,6 +13,7 @@ namespace Etru.EditorTools
         internal const string CleaningTexts = "Assets/Data/Localization/CleaningTexts.asset";
         internal const string BossToiletTexts = "Assets/Data/Localization/BossToiletTexts.asset";
         internal const string RaftTexts = "Assets/Data/Localization/RaftTexts.asset";
+        internal const string FoodTexts = "Assets/Data/Localization/FoodTexts.asset";
 
         private static readonly (string path, Action build)[] Story =
         {
@@ -79,6 +81,28 @@ namespace Etru.EditorTools
             if (SceneParts.CreateScene(RaftBuilder.ScenePath, RaftBuilder.Build))
             {
                 PutIntoBuild();
+            }
+        }
+
+        /// <summary>
+        /// Starts the city on the last leg: out of the office on the morning before the theatre, burrito at the stand,
+        /// then the drive to the theatre. The levels before it do not have to be played.
+        /// </summary>
+        [MenuItem("E.T.R.U/8. Play Food Stand", priority = 8)]
+        public static void PlayFoodStand()
+        {
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(CityBuilder.ScenePath) == null)
+            {
+                EditorUtility.DisplayDialog("E.T.R.U",
+                    "The city does not exist yet.\n\nRun E.T.R.U > 1. Create Mission Scenes first.", "OK");
+                return;
+            }
+
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                EditorSceneManager.OpenScene(CityBuilder.ScenePath);
+                SessionState.SetInt(Journey.EditorLegKey, (int)Journey.Leg.ToTheatre);
+                EditorApplication.EnterPlaymode();
             }
         }
 

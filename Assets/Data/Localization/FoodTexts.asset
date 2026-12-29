@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28a8ae236e475431c395648cac84d4f7, type: 3}
+  m_Name: FoodTexts
+  m_EditorClassIdentifier: 
+  entries:
+  - key: speaker.vendor
+    serbian: "Mi\u0107a"
+    english: "Mi\u0107a"
+  - key: objective.foodStand
+    serbian: "pojedi burito na \u0161tandu ispred kancelarije"
+    english: "eat a burrito at the stand in front of the office"
+  - key: use.burrito
+    serbian: "naru\u010di burito sa pasuljem"
+    english: "order a bean burrito"
+  - key: dish.beanBurrito
+    serbian: "Burito sa pasuljem"
+    english: "Bean burrito"
+  - key: food.dishInfo
+    serbian: "{0} din   |   +{1} % gasova u stomak"
+    english: "{0} din   |   +{1}% gas in the belly"
+  - key: food.eating
+    serbian: "Gordan jede burito..."
+    english: "Gordan is eating the burrito..."
+  - key: food.full
+    serbian: "Ne mo\u017ee vi\u0161e ni zalogaj."
+    english: "Not another bite."
+  - key: food.noMoney
+    serbian: "Nema dovoljno para."
+    english: "Not enough money."
+  - key: foodIntro.1
+    serbian: "Nisam stigao ni da jedem, a \u010deka me pozori\u0161te."
+    english: "I haven't even eaten yet, and the theatre is waiting."
+  - key: foodIntro.2
+    serbian: "Sre\u0107om, Mi\u0107a dr\u017ei \u0161tand odmah ispred kancelarije. Burito sa pasuljem, i ni\u0161ta drugo."
+    english: "Luckily, Mi\u0107a has a stand right in front of the office. Bean burrito, and nothing else."
+  - key: foodOrder.1
+    serbian: "Mi\u0107a, jedan burito. \u017durim u pozori\u0161te."
+    english: "Mi\u0107a, one burrito. I'm off to the theatre."
+  - key: foodOrder.2
+    serbian: "Burito sa pasuljem pred pozori\u0161te? Hrabar si ti \u010dovek."
+    english: "A bean burrito before the theatre? You're a brave man."
+  - key: foodOrder.3
+    serbian: "Ne brini, ja sam profesionalac."
+    english: "Don't worry, I'm a professional."
+  - key: foodOnTab.2
+    serbian: "Opet nema\u0161 para? Dobro, upisujem te na veresiju."
+    english: "Out of money again? Fine, I'll put it on your tab."
+  - key: foodOnTab.3
+    serbian: "Plati\u0107u posle pozori\u0161ta. Ako pre\u017eivim."
+    english: "I'll pay after the theatre. If I survive."
+  - key: foodAfter.1
+    serbian: "Uh. Ne\u0161to se pokrenulo."
+    english: "Oh. Something's on the move."
+  - key: foodAfter.2
+    serbian: "Ma, bi\u0107e sve u redu. \u0160ta mo\u017ee da po\u0111e naopako u pozori\u0161tu?"
+    english: "Nah, it'll be fine. What could go wrong at the theatre?"
+  - key: objective.driveTheatre
+    serbian: "odvezi se do pozori\u0161ta"
+    english: "drive to the theatre"
+  - key: objective.theatreSoon
+    serbian: "pozori\u0161te sti\u017ee uskoro"
+    english: "the theatre is coming soon"
+  - key: theatreDeparture.1
+    serbian: "Predstava je ve\u0107 po\u010dela. Unutra moram da budem tih."
+    english: "The play has already started. Inside, I have to be quiet."
+  - key: theatreArrival.1
+    serbian: "Pozori\u0161te. Jo\u0161 ga grade, pa \u0107emo unutra malo kasnije."
+    english: "The theatre. It's still being built, so we'll go in a bit later."

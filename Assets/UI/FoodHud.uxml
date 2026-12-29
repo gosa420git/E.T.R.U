@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="FoodHud.uss" />
+    <ui:VisualElement name="food" class="food hidden" picking-mode="Ignore">
+        <ui:VisualElement class="row row--dish" picking-mode="Ignore">
+            <ui:VisualElement name="dish" class="dish hidden" picking-mode="Ignore">
+                <ui:Label name="dish-name" class="dish-name" />
+                <ui:Label name="dish-info" class="dish-info" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="row row--message" picking-mode="Ignore">
+            <ui:VisualElement name="eat" class="eat hidden" picking-mode="Ignore">
+                <ui:Label name="eat-text" class="eat-text" />
+                <ui:VisualElement class="bar" picking-mode="Ignore">
+                    <ui:VisualElement name="eat-fill" class="bar-fill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="message" class="message hidden" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

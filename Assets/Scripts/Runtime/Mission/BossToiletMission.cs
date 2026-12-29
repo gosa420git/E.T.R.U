@@ -7,7 +7,8 @@ namespace Etru.Mission
 {
     /// <summary>
     /// The morning before the theatre: Gordan comes into the office and finds that the boss has used the
-    /// toilet in the room again and left it for him. He cleans it before he goes on.
+    /// toilet in the room again and left it for him. He cleans it, and then he goes out to the food stand in front of
+    /// the office, because he has not eaten yet and the theatre waits.
     /// </summary>
     public sealed class BossToiletMission : MonoBehaviour
     {
@@ -43,8 +44,8 @@ namespace Etru.Mission
 
             if (job.IsDone)
             {
-                // The theatre is not built yet, so the demo starts again with the first morning.
-                GameScenes.Continue(GameScenes.Office, pointerLock);
+                Journey.Current = Journey.Leg.ToTheatre;
+                GameScenes.Continue(GameScenes.City, pointerLock);
                 return;
             }
 

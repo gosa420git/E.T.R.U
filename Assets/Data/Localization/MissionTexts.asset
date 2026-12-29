@@ -292,6 +292,9 @@ MonoBehaviour:
   - key: status.bladder
     serbian: "Be\u0161ika: {0} / {1} ml"
     english: "Bladder: {0} / {1} ml"
+  - key: status.gas
+    serbian: "Gasovi: {0} %"
+    english: "Gas: {0}%"
   - key: pub.beerInfo
     serbian: "{0} din   |   +{1} ml u be\u0161iku"
     english: "{0} din   |   +{1} ml to the bladder"

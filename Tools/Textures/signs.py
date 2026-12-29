@@ -1,4 +1,4 @@
-"""Draws the signs of the small office, the big office that is for sale and the raft. Run it from any folder:
+"""Draws the signs of the small office, the big office that is for sale, the raft and the food stand. Run it from any folder:
 
     python Tools/Textures/signs.py
 
@@ -101,9 +101,40 @@ def wc_men():
     image.save(FOLDER / "sign_wc_men.png")
 
 
+def food_stand():
+    """The name over the counter of Mića's stand. "Pasulj" is Serbian for beans, the only filling he has."""
+    red, yellow, green, cream = (200, 52, 38), (242, 194, 48), (61, 154, 80), (247, 239, 221)
+    image, draw = board((1152, 312), red, yellow)
+    centred(draw, 26, "EL PASULJ", 150, cream)
+    draw.rectangle((150, 214, 1001, 220), fill=yellow)
+    centred(draw, 232, "BURITO  ·  BURRITO", 50, yellow)
+    for x in (70, 1082):
+        # A chili pepper on each side.
+        draw.ellipse((x - 22, 120, x + 22, 220), fill=green if x < 500 else yellow)
+        draw.rectangle((x - 6, 96, x + 6, 126), fill=green)
+    image.save(FOLDER / "sign_food_stand.png")
+
+
+def food_menu():
+    """The menu board next to the counter. The price is the one in Assets/Data/Food/FoodSettings.asset."""
+    chalk, white, yellow = (38, 58, 46), (240, 238, 228), (242, 194, 48)
+    image, draw = board((620, 820), chalk, (192, 122, 67))
+    centred(draw, 50, "MENI", 84, yellow)
+    centred(draw, 150, "MENU", 50, white)
+    draw.line((90, 230, 530, 230), fill=white, width=4)
+    centred(draw, 280, "Burito sa", 60, white)
+    centred(draw, 355, "pasuljem", 60, white)
+    centred(draw, 450, "Bean burrito", 46, (200, 210, 200))
+    centred(draw, 560, "350 din", 96, yellow)
+    centred(draw, 700, "samo to · that's it", 34, (200, 210, 200))
+    image.save(FOLDER / "sign_food_menu.png")
+
+
 if __name__ == "__main__":
     small_office()
     for_sale()
     raft()
     wc_women()
     wc_men()
+    food_stand()
+    food_menu()

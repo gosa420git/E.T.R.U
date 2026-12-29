@@ -38,3 +38,15 @@
     margin-top: 4px;
     font-size: 22px;
 }
+
+.gas {
+    margin-top: 6px;
+}
+
+.bar-fill--gas {
+    background-color: rgb(126, 200, 80);
+}
+
+.hidden {
+    display: none;
+}

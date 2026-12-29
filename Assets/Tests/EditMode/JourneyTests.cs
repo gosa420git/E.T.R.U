@@ -38,6 +38,26 @@ namespace Etru.Tests
         }
 
         [Test]
+        public void Restart_BringsBackTheGasHeHadAtTheDoor()
+        {
+            Journey.EnterScene("City", 500f);
+            Journey.GasFill = 0.85f;
+            Journey.EnterScene("City", 500f);
+
+            Assert.That(Journey.GasFill, Is.EqualTo(0f));
+        }
+
+        [Test]
+        public void NextScene_KeepsTheGas()
+        {
+            Journey.EnterScene("City", 500f);
+            Journey.GasFill = 0.85f;
+            Journey.EnterScene("Theatre", 500f);
+
+            Assert.That(Journey.GasFill, Is.EqualTo(0.85f));
+        }
+
+        [Test]
         public void NextScene_KeepsWhatHeHasNow()
         {
             Journey.EnterScene("PostOffice", 500f);
@@ -53,11 +73,13 @@ namespace Etru.Tests
         {
             Journey.Current = Journey.Leg.ToRaft;
             Journey.Payday(400);
+            Journey.GasFill = 0.5f;
 
             Journey.Reset();
 
             Assert.That(Journey.Current, Is.EqualTo(Journey.Leg.ToPostOffice));
             Assert.That(Journey.Wallet.Dinars, Is.EqualTo(0));
+            Assert.That(Journey.GasFill, Is.EqualTo(0f));
         }
     }
 }
