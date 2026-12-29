@@ -45,3 +45,8 @@ The author's idea, still to be worked out:
 
 - The morning before the theatre is built (`BossToilet` scene). It still has to be put into the order of the missions: the level before it (raft, house) loads it, and it loads the theatre instead of starting the demo again.
 - Firing the boss (full game): Gordan finds him on the toilet in the office.
+
+## Gordan's own firm (full game)
+
+- The big office on the office street is for sale. When Gordan buys it for his firm, set `BIG_OFFICE_BOUGHT = True` in `Tools/Models/etru_models/landmarks.py` (giant toilet on the roof and warning lights come back) and put the sign `SignOffice` (E.T.R.U) back instead of `SignForSale` in `CityBuilder.BuildBigOffice`.
+- The sign of the boss's small office is a placeholder (`sign_small_office.png`, "privremeni natpis"). The author decides what it says.

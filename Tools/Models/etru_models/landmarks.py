@@ -1,14 +1,21 @@
-"""The office of E.T.R.U, the post office and the pub from outside. Their origin is on the doorstep, as in CityBuilder.cs."""
+"""The buildings of the story from outside. Their origin is on the doorstep, as in CityBuilder.cs.
+
+The small office is where Gordan works for the boss: outside it is as small as the room inside. The big office
+stands empty and is for sale. Gordan buys it in the full game, and then the giant toilet goes on its roof.
+"""
 from .kit import ball, box, join, lathe, reset, rounded, tube
 from .town import Face, awning, blob, colour, cooler, door, finish, flat_roof, glass, glow, rod, solid, walls, window
 
 CREAM, TEAL, ORANGE, BLUE, YELLOW = "f7efdd", "2f7f79", "e2703a", "2c5d96", "f0b440"
 GREEN, BRICK, OAK = "3d7a50", "c0623f", "7a4526"
+# True once Gordan has bought the big office for his own firm (full game).
+BIG_OFFICE_BOUGHT = False
 
 
 def build(models_folder):
     reset()
-    finish([join("Office", _office()), join("Post Office", _post_office()), join("Pub", _pub())])
+    finish([join("Big Office", _big_office()), join("Small Office", _small_office()), join("Post Office", _post_office()),
+            join("Pub", _pub())])
 
 
 def _faces(width, depth):
@@ -29,7 +36,7 @@ def _entrance(front, leaf):
     return parts
 
 
-def _office():
+def _big_office():
     w, d, h = 20, 14, 8
     middle, front, flanks = _faces(w, d)
     frame, teal, orange = colour(CREAM), colour(TEAL), colour(ORANGE)
@@ -59,11 +66,45 @@ def _office():
     back = Face("back", d / 2, middle)
     for x in (-6, -2, 2, 6):
         parts += window(back, x, 5.3, frame, 1.6, 1.6, plain=True)
+    if not BIG_OFFICE_BOUGHT:
+        return parts
     for x in (-8.9, 8.9):
         # Warning lights, because this is an emergency service.
         parts.append(rod((x, h + 0.45, 0.6), 0.34, 0.2, colour("2b2b2b"), 14))
         parts.append(lathe((x, h + 0.62, 0.6), rounded(0.27, 0.5, 0.12, 3), glow(), 14))
     return parts + _giant_toilet(0, h + 0.3, 3.4)
+
+
+# Outside walls of the small office. Inside, the room is 5 x 5 m and 2.6 m high (office.py), and the walls are
+# 0.15 m thick, so the middle of the room lies SMALL_DEPTH / 2 behind the doorstep.
+SMALL_WIDTH, SMALL_DEPTH, SMALL_HEIGHT = 5.3, 5.3, 3.2
+# Windows of the room: (z from, z to, y from, y to) in the room, as WINDOW and WINDOW_RIGHT in office.py.
+ROOM_WINDOW_LEFT = (-1.3, 0.2, 1.0, 2.2)
+ROOM_WINDOW_RIGHT = (-1.75, -0.25, 1.0, 2.2)
+# The floor inside lies a step above the sidewalk.
+SMALL_FLOOR = 0.15
+
+
+def _small_office():
+    """A plain one-room office with a flat roof. Its side windows are the windows of the room inside."""
+    w, d, h = SMALL_WIDTH, SMALL_DEPTH, SMALL_HEIGHT
+    middle, front, (left, right) = _faces(w, d)
+    frame, teal = colour(CREAM), colour(TEAL)
+    parts = walls(w, d, h, colour("e9dcc2"), colour("7f8c84"), 1.1, middle)
+    parts += flat_roof(w, d, h, teal, middle)
+    parts += door(front, 0, frame, colour(BLUE), 1.0, 2.15)
+    # The frame around the sign.
+    parts.append(front.box(0, 2.68, (3.1, 0.68, 0.04), colour("2b2b2b")))
+    for face, (z0, z1, y0, y1), turn in ((left, ROOM_WINDOW_LEFT, -1), (right, ROOM_WINDOW_RIGHT, 1)):
+        # Along the left side "across" runs to the front, along the right side to the back.
+        z = d / 2 + (z0 + z1) / 2
+        across = turn * (z - d / 2)
+        parts += window(face, across, SMALL_FLOOR + (y0 + y1) / 2, frame, z1 - z0, y1 - y0)
+    back = Face("back", d / 2, middle)
+    parts += cooler(back, 1.2, 2.3)
+    # A drainpipe at the front corner.
+    parts.append(rod((w / 2 - 0.15, 0, -0.08), 0.06, h + 0.2, colour("8f9896"), 8))
+    return parts
 
 
 def _giant_toilet(x, y, z):

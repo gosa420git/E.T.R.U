@@ -172,7 +172,7 @@ namespace Etru.EditorTools
         public static Quaternion FacingRoad(Vector2 side) =>
             Quaternion.LookRotation(IslandBuilder.ToWorld(side));
 
-        /// <summary>Crossings and the fronts of the office and the post office stay empty.</summary>
+        /// <summary>Crossings and the fronts of the offices and the post office stay empty.</summary>
         private static bool IsSidewalkFree(Vector2 place)
         {
             if (CityPlan.DistanceToRoad(place) < KerbSide - 0.1f || !CityPlan.IsOnIsland(place)
@@ -181,7 +181,8 @@ namespace Etru.EditorTools
                 return false;
             }
 
-            if (Vector2.Distance(place, CityPlan.OfficeFront) < 11f || Vector2.Distance(place, CityPlan.PostFront) < 14f)
+            if (Vector2.Distance(place, CityPlan.BigOfficeFront) < 11f || Vector2.Distance(place, CityPlan.OfficeFront) < 5f
+                || Vector2.Distance(place, CityPlan.PostFront) < 14f)
             {
                 return false;
             }

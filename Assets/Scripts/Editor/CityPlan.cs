@@ -59,7 +59,10 @@ namespace Etru.EditorTools
             (new Vector2(240f, 0f), new Vector2(345f, 0f))
         };
 
-        public static readonly Vector2 OfficeFront = new(-8f, OfficeStreet + RoadHalfWidth + SidewalkWidth);
+        /// <summary>The big office. It is for sale, and Gordan buys it for his own firm in the full game.</summary>
+        public static readonly Vector2 BigOfficeFront = new(-8f, OfficeStreet + RoadHalfWidth + SidewalkWidth);
+        /// <summary>The boss's small office, where every day of Gordan starts. It stands on the same street.</summary>
+        public static readonly Vector2 OfficeFront = new(26f, OfficeStreet + RoadHalfWidth + SidewalkWidth);
         public static readonly Vector2 PostFront = new(-94f, RoadHalfWidth + SidewalkWidth);
         public static readonly Vector2 PubFront = new(107f, RoadHalfWidth + SidewalkWidth);
 
@@ -74,7 +77,8 @@ namespace Etru.EditorTools
         /// <summary>Places without houses. The later locations of the game stand there.</summary>
         public static readonly (Vector2 centre, float radius)[] FreeLots =
         {
-            (OfficeFront + Vector2.up * 8f, 15f),
+            (BigOfficeFront + Vector2.up * 8f, 15f),
+            (OfficeFront + Vector2.up * 3f, 7f),
             (PostFront + Vector2.up * 8f, 17f),
             (new Vector2(107f, 20f), 15f),   // Pub
             (new Vector2(229f, 60f), 18f),   // House

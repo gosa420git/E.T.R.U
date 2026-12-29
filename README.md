@@ -76,6 +76,7 @@ Made solo by Goša (GoskezGames) for the Ultimate AI Game Hackathon by Starfield
 | `Assets/Data` | All tuning numbers and texts as ScriptableObjects |
 | `Assets/Tests/EditMode` | Tests for the rules |
 | `Tools/Models` | Python scripts that model the rooms and furniture in Blender and export them as `.glb` |
+| `Tools/Textures` | Python script that draws the signs of the offices |
 
 Every scene has one mission (`OfficeMission`, `CityMission`, `PostOfficeMission`, `PubMission`, `BossToiletMission`) that runs its stages in order. `FirstPersonPlay` holds what all scenes on foot share. A toilet job inside a scene is a `CleaningJob`: when Gordan stands at the toilet it hands the controls to `CleaningSession`, turns the score into an `InspectionReport` with the pay and shows the card after it, so every mission with a toilet uses the same flow. `RestartPoint` lets the restart key of a scene begin at its toilet again.
 

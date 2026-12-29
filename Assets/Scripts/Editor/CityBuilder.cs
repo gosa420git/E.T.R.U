@@ -25,6 +25,7 @@ namespace Etru.EditorTools
         {
             CityLightBuilder.Build();
             Transform island = IslandBuilder.Build();
+            BuildBigOffice(island);
             BuildOffice(island);
             Transform post = BuildPost(island);
             Transform pub = BuildPub(island);
@@ -160,10 +161,19 @@ namespace Etru.EditorTools
             return ride;
         }
 
+        /// <summary>The big office stands empty and is for sale. Gordan buys it in the full game.</summary>
+        private static void BuildBigOffice(Transform island)
+        {
+            Transform office = BuildHouse("Big Office", island, CityPlan.BigOfficeFront, new Vector3(20f, 8f, 14f));
+            SceneParts.Sign("SignForSale", office, new Vector3(0f, 4.2f, -0.05f), 0f, new Vector2(8f, 2f));
+        }
+
+        /// <summary>The boss's office: outside it is as small as the room in Office.unity, with the same windows.</summary>
         private static void BuildOffice(Transform island)
         {
-            Transform office = BuildHouse("Office", island, CityPlan.OfficeFront, new Vector3(20f, 8f, 14f));
-            SceneParts.Sign("SignOffice", office, new Vector3(0f, 4.2f, -0.05f), 0f, new Vector2(8f, 2f));
+            Transform office = BuildHouse("Small Office", island, CityPlan.OfficeFront, new Vector3(5.3f, 3.2f, 5.3f));
+            // Its words are a placeholder, and the sign says so.
+            SceneParts.Sign("SignSmallOffice", office, new Vector3(0f, 2.68f, -0.05f), 0f, new Vector2(2.95f, 0.59f));
         }
 
         private static Transform BuildPost(Transform island)

@@ -79,7 +79,7 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | `sala_poste.glb` | Hall of the post office: counter with glass, letter shelves, parcels, queue posts, bench, mailbox, notice board, plant, clock, lamps, entrance | 27 December 2026 |
 | `kancelarija.glb` | Office: desk, chair, cabinet, coat rack with the work jacket, water cooler, plunger rack, city map, rug, window with blinds. A free place at the back wall for the boss's toilet (the toilet itself is `wc_solja_v1.glb`, baked in only for its shadow), bin moved next to it. Gordan's own desk with his chair, mug, job sheets and a photo of the van in front of a second window on the right wall; coat rack, water cooler and city map moved | 27 December 2026, toilet place and Gordan's desk 28 December 2026 |
 | `kuce.glb` | Six kinds of houses in two colours each: cottage, family house, shop, flats, town house, bakery | 27 December 2026 |
-| `zgrade.glb` | The office of E.T.R.U with the giant toilet on its roof, the post office and the pub "Kod pune bešike" (green wooden front, warm windows, awnings, barrels, a hanging beer mug), from outside | 27 December 2026, pub added 28 December 2026 |
+| `zgrade.glb` | From outside: the big office, empty and for sale (its giant toilet on the roof and warning lights come back when Gordan buys it, `BIG_OFFICE_BOUGHT` in `landmarks.py`), the boss's small one-room office as small as the room inside, with the same side windows, the post office and the pub "Kod pune bešike" (green wooden front, warm windows, awnings, barrels, a hanging beer mug) | 27 December 2026, pub added 28 December 2026, small office and the big one for sale 29 December 2026 |
 | `pab.glb` | Inside of the pub: bar with four beer taps and a bottle cooler, half doors at its ends, back bar with bottles and a mirror, chalk menu board, bar stools, two round tables, a high table, dartboard, barrels, beams, a closed toilet door, coat hooks | 28 December 2026 |
 | `ulica.glb` | Trees, bush, street lamp, bench, bin, hydrant, kiosk, toilet cabin, cloud | 27 December 2026 |
 | `telefon.glb` | Phone. The handset is a separate part | 27 December 2026 |
@@ -95,6 +95,8 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | `sign_exit.png` | Exit sign | Claude Code (Python script), 27 December 2026 |
 | `poster_etru.png` | E.T.R.U poster in the office | Claude Code (Python script), 27 December 2026 |
 | `van_shadow.png` | Soft shadow under the van | Claude Code (Python script), 27 December 2026 |
-| `sign_office.png` | Sign on the E.T.R.U office in the city | Claude Code (Python script), 27 December 2026 |
+| `sign_office.png` | Sign of the E.T.R.U office. Not used now: it goes on the big office when Gordan buys it | Claude Code (Python script), 27 December 2026 |
+| `sign_for_sale.png` | "Na prodaju / For sale" on the big office | Claude Code (`Tools/Textures/signs.py`), 29 December 2026 |
+| `sign_small_office.png` | Placeholder sign of the boss's small office, marked as temporary | Claude Code (`Tools/Textures/signs.py`), 29 December 2026 |
 | `sign_soon.png` | Board in front of the locked bridges | Claude Code (Python script), 27 December 2026 |
 | `sign_pub.png` | Sign on the pub in the city: "KOD PUNE BEŠIKE / PAB · THE FULL BLADDER PUB" | Claude Code (Python script with Pillow, DejaVu Sans Bold), 28 December 2026 |

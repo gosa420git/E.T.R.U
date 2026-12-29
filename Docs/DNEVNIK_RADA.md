@@ -4,6 +4,14 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-29 – Mala početna kancelarija, velika zgrada na prodaju (Claude Duet, sesija iz oblaka)
+- Gošina odluka: gazda ne treba da ima dobar biznis. Velika zgrada kancelarije ostaje na mapi, ali je prazna i na prodaju; Gordan je kupuje u punoj igri kad pravi svoju firmu. Na Gošin pristanak skinut je natpis E.T.R.U i šolja sa krova (i rotaciona svetla), a stavljena tabla „NA PRODAJU / FOR SALE“.
+- Nova mala kancelarija (gazdina, gde počinje svaki Gordanov dan): jedna prostorija spolja 5,3 x 5,3 m i 3,2 m visine, kolika je soba unutra (5 x 5 m, 2,6 m) sa zidovima. Bočni prozori spolja su na istom mestu kao unutra (levi i desni, onaj kod Gordanovog stola, zbog cut scena). Ravan krov, vrata u sredini fasade, klima pozadi, oluk.
+- Stoji u istoj ulici kao velika zgrada, istočno od nje: `CityPlan.OfficeFront = (26, OfficeStreet + trotoar)`, nova `CityPlan.BigOfficeFront` za veliku zgradu, slobodan plac za malu, trotoar ispred nje bez stvari (`StreetBuilder`). Vožnja do pošte sada kreće ispred male kancelarije (Gordan i kombi stoje tu).
+- `landmarks.py`: delovi „Big Office“ (bivši „Office“) i „Small Office“, zastavica `BIG_OFFICE_BOUGHT = False`. `zgrade.glb` ponovo napravljen (bpy 5.3.1).
+- Natpisi: `Tools/Textures/signs.py` crta `sign_for_sale.png` i `sign_small_office.png` (privremeni natpis „KANCELARIJA / OFFICE“, jasno označen kao privremen). Materijali `SignForSale`, `SignSmallOffice`. `sign_office.png` i `SignOffice` ostaju za dan kad Gordan kupi zgradu.
+- `BACKLOG.md`: Gordanova firma u velikoj zgradi; natpis male kancelarije čeka Gošinu odluku.
+
 ## 2026-12-29 – Likovi dobili dubinu: fasete i senke u teksturi (Claude Duet, sesija iz oblaka)
 - Goša: Tripo likovi gledani spreda deluju ravno, ne vide se nos i obrazi, slike po kojima su pravljeni su oštrije. Proba na debelom panduru u dve verzije (glatko i fasete), Goša izabrao **fasete na sve**.
 - Uzrok: Tripo tekstura ima samo ravne boje bez senki, deo normala je bio izvrnut, a sobe imaju jako ravno ambijentalno svetlo (`RoomLightBuilder`, `AmbientMode.Flat` 0,76), pa se oblik gubi.
