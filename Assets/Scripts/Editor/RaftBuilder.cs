@@ -172,13 +172,10 @@ namespace Etru.EditorTools
             return door;
         }
 
-        /// <summary>
-        /// The bartender and three guests. Only the bartender can be talked to. His model is a placeholder
-        /// until the author's own bartender from Tripo comes.
-        /// </summary>
+        /// <summary>The bartender in his Hawaiian shirt and three guests. Only the bartender can be talked to.</summary>
         private static Interactable BuildGuests(Transform raft)
         {
-            Transform bartender = BuildPerson(raft, "Bartender", "niski-poslovni", new Vector3(-5.85f, 0f, -7.6f), 90f, 1.7f);
+            Transform bartender = BuildPerson(raft, "Bartender", "sanker-splav", new Vector3(-5.85f, 0f, -7.6f), 90f, 1.78f);
             BuildPerson(raft, "Guest At The Bar", "zena-sport-krupna", new Vector3(-3.75f, 0f, -6.1f), -90f, 1.7f);
             BuildPerson(raft, "Guest At The Table", "mrsavi-visoki-zeleni", new Vector3(3.0f, 0f, -7.3f), 50f, 1.85f);
             BuildPerson(raft, "Guest Grandma", "bakica", new Vector3(5.2f, 0f, -10.0f), -110f, 1.55f);

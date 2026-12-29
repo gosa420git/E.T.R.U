@@ -4,6 +4,13 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-29 – Pravi šanker na splavu (Claude Duet, sesija iz oblaka)
+- Goša je poslao Tripo model šankera za splav (mladić u havajskoj košulji, ChatGPT koncept) sa 4 pogleda.
+- Model je prošao isti prolaz kao ostali likovi (`python Tools/Models/characters.py sanker-splav-3Dmodel`: spojeni delovi, normale napolje, fasete, AO upečen u teksturu). Original je u `Tools/Models/characters_source/`, rezultat `Assets/Art/Models/sanker-splav-3Dmodel.glb` (1 jedinica visok, gleda duž +Z), pogledi u `Docs/Design/Modeli/sanker-splav-*.png`, dodat u `CHARACTERS`.
+- `RaftBuilder`: šanker iza šanka je sada `sanker-splav` (1,78 m) umesto privremenog `niski-poslovni`. Razgovor i mesto su isti.
+- `Docs/ASSETS.md` dopunjen, iz `BACKLOG.md` skinuta stavka o privremenom šankeru.
+- Posle Pull-a: **E.T.R.U > 7. Create Raft Scene Only** (ili 1. Create Mission Scenes).
+
 ## 2026-12-29 – Splav: niko ne čeka ispred WC-a, priča se samo sa konobarom (Claude Duet, sesija iz oblaka)
 - Goša: žena ne stoji ispred WC-a nego „bleji“ na splavu; niko ne spominje WC niti da će neko da uđe; Gordan može da priča samo sa konobarom, ostali gosti nemaju razgovor; žena kad upadne kaže „Šta ćeš ti tu?!“.
 - `RaftBuilder`: žena (`mrsava-crvenaHaljina`) stoji uz desnu ogradu i gleda reku (`WomanSpot`), bez razgovora; kad istekne vreme `BargeIn` je i dalje stavlja na vrata WC-a. Konobar iza šanka je jedini sa kim se priča (`use.bartender`, zona za razgovor preko šanka). Model konobara je privremen (`niski-poslovni`) dok ne stigne Gošin Tripo konobar.
