@@ -206,10 +206,16 @@ namespace Etru.EditorTools
             return post;
         }
 
+        /// <summary>The moto pub, with a row of bikes parked in front of it.</summary>
         private static Transform BuildPub(Transform island)
         {
             Transform pub = BuildHouse("Pub", island, CityPlan.PubFront, new Vector3(16f, 7f, 12f));
             SceneParts.Sign("SignPub", pub, new Vector3(0f, 4.2f, -0.05f), 0f, new Vector2(8f, 2f));
+            // The bikes parked on the sidewalk in front of the moto pub (BIKES in landmarks.py). The middle stays free
+            // for the way from the van to the door.
+            GameObject model = pub.Find("Pub").gameObject;
+            TownModels.Block(model, new Vector3(-5.2f, 0.6f, -1.35f), new Vector3(4.6f, 1.2f, 2f));
+            TownModels.Block(model, new Vector3(4.5f, 0.6f, -1.35f), new Vector3(3.2f, 1.2f, 2f));
             return pub;
         }
 

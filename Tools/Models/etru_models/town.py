@@ -30,6 +30,14 @@ def glow():
     return material(LAMP, "ffe2a0", 0.5, glow="ffd280", glow_strength=1.5)
 
 
+NEON = "TownNeon"
+
+
+def neon(hex_colour):
+    """A glowing tube, as on the moto pub. It keeps its own material, like the glass and the lamps."""
+    return material(NEON + hex_colour, hex_colour, 0.3, glow=hex_colour, glow_strength=4.0)
+
+
 class Face:
     """One side of a building. Places are (to the right, up, outwards) as seen from the street."""
 
@@ -247,8 +255,8 @@ def finish(models, name="Town", ground=True):
 def _paint(model):
     """Replaces the plain colours by one white material and multiplies them into the baked light."""
     mesh = model.data
-    keep = {GLASS, LAMP}
     names = [slot.name for slot in mesh.materials]
+    keep = {GLASS, LAMP, *(n for n in names if n.startswith(NEON))}
     tones = np.ones((len(names), 4), np.float32)
     for index, slot in enumerate(mesh.materials):
         if slot.name not in keep:
@@ -268,7 +276,7 @@ def _paint(model):
     data.foreach_get("color", value)
     data.foreach_set("color", (value.reshape(-1, 4) * tones[of_vertex]).ravel())
 
-    order = ["TownPaint", *(n for n in (GLASS, LAMP) if n in names)]
+    order = ["TownPaint", *(n for n in (GLASS, LAMP) if n in names), *sorted(n for n in names if n.startswith(NEON))]
     target = np.array([order.index(n) if n in keep else 0 for n in names], np.int32)
     surfaces = [paint("TownPaint", "ffffff"), *(bpy.data.materials[n] for n in order[1:])]
     mesh.materials.clear()

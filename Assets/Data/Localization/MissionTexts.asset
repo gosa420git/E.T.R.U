@@ -215,8 +215,8 @@ MonoBehaviour:
     serbian: "Konobar"
     english: "Bartender"
   - key: pub.start.title
-    serbian: "Pab \u201eKod pune be\u0161ike\u201c"
-    english: "The Full Bladder pub"
+    serbian: "Moto pab \u201eKod pune be\u0161ike\u201c"
+    english: "The Full Bladder biker pub"
   - key: pub.start.body
     serbian: "Klikni da nastavi\u0161.\n\nWASD: hodanje   |   Mi\u0161: pogled   |   E: koristi   |   P: pauza"
     english: "Click to continue.\n\nWASD: walk   |   Mouse: look   |   E: use   |   P: pause"

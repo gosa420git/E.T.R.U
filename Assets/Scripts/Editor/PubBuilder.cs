@@ -6,7 +6,10 @@ using UnityEngine;
 
 namespace Etru.EditorTools
 {
-    /// <summary>The pub: the bar with five beers in front of the player, guests, and the exit behind him.</summary>
+    /// <summary>
+    /// The moto pub: the bar with five beers in front of the player, the biker bartender behind it, guests, a pool
+    /// table, a cruiser on a stand, and the exit behind him.
+    /// </summary>
     internal static class PubBuilder
     {
         public const string ScenePath = "Assets/Scenes/Pub.unity";
@@ -24,8 +27,19 @@ namespace Etru.EditorTools
         private const float CoolerX = 1.7f;
         private const float WcDoorZ = 2.45f;
         private static readonly float[] TapX = { -1.8f, -0.9f, 0f, 0.9f };
-        private static readonly Vector2[] Tables = { new(-2.7f, -1.6f), new(-2.6f, 0.2f) };
-        private static readonly Vector2 HighTable = new(2.6f, -1.1f);
+        private static readonly Vector2[] Tables = { new(-2.6f, 0.35f) };
+        private static readonly Vector2 HighTable = new(2.5f, 0f);
+        private static readonly Vector2 PoolTable = new(-2.65f, -2f);
+        private static readonly Vector2 PoolTableSize = new(1.15f, 2.1f);
+        private static readonly Vector2 BikeStand = new(3.4f, -2.15f);
+        private static readonly Vector2 BikeStandSize = new(1.05f, 2.5f);
+        private static readonly float[] Stools = { -2.35f, 1.3f };
+
+        // The biker bartender (Tripo, with facets). His model is as tall as 0.81 of his arm span, so this scale makes
+        // him about 1.82 m tall. Another bartender: change the name and the scale, and nothing else.
+        private const string BartenderModel = "sanker-bajker";
+        private const float BartenderScale = 2.25f;
+        private const float BartenderHeight = 1.82f;
 
         private const float DoorWidth = 0.95f;
         private const float DoorHeight = 2.1f;
@@ -36,7 +50,8 @@ namespace Etru.EditorTools
             Transform room = BuildRoom();
             Interactable[] beers = BuildBeers(room);
             Interactable bartender = FirstPersonBuilder.MakeInteractable(
-                BuildPerson(room, "Bartender", "debeljko", new Vector3(0.45f, 0f, 2.75f), 180f, 1.78f),
+                BuildPerson(room, "Bartender", BartenderModel, new Vector3(0.45f, 0f, 2.75f), 180f, BartenderScale,
+                    BartenderHeight),
                 "use.bartender", isAvailable: true);
             BuildPerson(room, "Guest Grandpa", "deda", new Vector3(HighTable.x - 0.5f, 0f, HighTable.y), 90f, 1.7f);
             BuildPerson(room, "Guest Woman", "zena-kovrdzava", new Vector3(HighTable.x + 0.48f, 0f, HighTable.y), -90f, 1.66f);
@@ -114,9 +129,13 @@ namespace Etru.EditorTools
 
             RoomModelBuilder.Blocker("High Table", blockers,
                 new Vector3(HighTable.x, 0.55f, HighTable.y), new Vector3(0.75f, 1.1f, 0.75f));
-            RoomModelBuilder.Blocker("Barrels", blockers, new Vector3(3.15f, 0.4f, -3.02f), new Vector3(1.25f, 0.8f, 0.65f));
+            RoomModelBuilder.Blocker("Pool Table", blockers,
+                new Vector3(PoolTable.x, 0.45f, PoolTable.y), new Vector3(PoolTableSize.x, 0.9f, PoolTableSize.y));
+            // The stand with the bike and the posts of its rope in front of it.
+            RoomModelBuilder.Blocker("Bike Stand", blockers,
+                new Vector3(BikeStand.x - 0.08f, 0.7f, BikeStand.y), new Vector3(BikeStandSize.x + 0.3f, 1.4f, BikeStandSize.y));
             RoomModelBuilder.Blocker("Radiator", blockers, new Vector3(Left + 0.1f, 0.4f, -0.35f), new Vector3(0.2f, 0.8f, 0.8f));
-            foreach (float x in new[] { -2.35f, 1.3f })
+            foreach (float x in Stools)
             {
                 RoomModelBuilder.Blocker("Bar Stool", blockers,
                     new Vector3(x, 0.38f, BarZ - BarDepth * 0.5f - 0.42f), new Vector3(0.4f, 0.76f, 0.4f));
@@ -147,14 +166,20 @@ namespace Etru.EditorTools
             return FirstPersonBuilder.MakeInteractable(beer, promptKey, isAvailable: false);
         }
 
-        /// <summary>A Tripo character standing still. The models are one unit tall and look along +Z.</summary>
+        /// <summary>A Tripo character standing still. Most models are one unit tall and look along +Z.</summary>
+        /// <param name="height">How tall the body stands. scale only differs for a model that is not one unit tall.</param>
         private static GameObject BuildPerson(
-            Transform room, string name, string model, Vector3 position, float turn, float height)
+            Transform room, string name, string model, Vector3 position, float turn, float scale, float height = 0f)
         {
+            if (height <= 0f)
+            {
+                height = scale;
+            }
+
             GameObject person = SceneParts.Child(name, room, position);
             person.transform.localRotation = Quaternion.Euler(0f, turn, 0f);
             Transform body = RoomModelBuilder.Place(model + "-3Dmodel", person.transform);
-            body.localScale *= height;
+            body.localScale *= scale;
             RoomModelBuilder.Blocker("Body", person.transform,
                 new Vector3(0f, height * 0.5f, 0f), new Vector3(0.6f, height, 0.45f));
             return person;

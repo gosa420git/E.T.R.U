@@ -3,11 +3,20 @@
 The small office is where Gordan works for the boss: outside it is as small as the room inside. The big office
 stands empty and is for sale. Gordan buys it in the full game, and then the giant toilet goes on its roof.
 """
+import math
+
 from .kit import ball, box, join, lathe, reset, rounded, tube
-from .town import Face, awning, blob, colour, cooler, door, finish, flat_roof, glass, glow, rod, solid, walls, window
+from .motorcycle import Look, motorcycle
+from .town import (Face, awning, blob, colour, cooler, door, finish, flat_roof, glass, glow, neon, rod, sides, solid,
+                   walls, window)
 
 CREAM, TEAL, ORANGE, BLUE, YELLOW = "f7efdd", "2f7f79", "e2703a", "2c5d96", "f0b440"
 GREEN, BRICK, OAK = "3d7a50", "c0623f", "7a4526"
+MOTO_BRICK, MOTO_RED = "b5573a", "ff3b2f"
+# Bikes parked on the sidewalk in front of the pub: across, turn, colour of the tank. CityBuilder keeps them solid.
+BIKE_Z = -1.35
+BIKES = [(-6.6, -30, "b3261e"), (-5.2, -30, "2c5d96"), (-3.8, -30, "1f1e1d"), (3.8, 30, "e2a72a"),
+         (5.2, 30, "3d7a50")]
 # True once Gordan has bought the big office for his own firm (full game).
 BIG_OFFICE_BOUGHT = False
 
@@ -190,40 +199,71 @@ def _letter_box(front, x):
 
 
 def _pub():
-    """The pub "Kod pune bešike": a green wooden front with warm windows below and brick above."""
+    """The moto pub "Kod pune bešike": dark brick over black panels, red neon, and bikes parked in front."""
     w, d, h = 16, 12, 7
     middle, front, flanks = _faces(w, d)
-    frame, green, oak = colour(CREAM), colour(GREEN), colour(OAK)
-    parts = walls(w, d, h, colour(BRICK), green, 3.3, middle)
-    parts += flat_roof(w, d, h, green, middle)
-    parts += _entrance(front, oak)
-    # The frame around the sign.
+    steel, black, chrome = colour("2d2f33"), colour("1f1e1d"), colour("c9ced2")
+    parts = []
+    for face, length in sides(w, d, middle):
+        parts.append(face.wall(length, 0, 3.3, black, 1.2))
+        parts.append(face.wall(length, 3.3, h, colour(MOTO_BRICK)))
+        parts.append(face.box(0, 3.3, (length + 0.12, 0.14, 0.06), steel))
+    parts += flat_roof(w, d, h, steel, middle)
+    parts += _moto_entrance(front)
+    # The frame around the sign, with a red neon line round it.
+    parts.append(front.box(0, 4.2, (8.9, 2.9, 0.03), steel))
     parts.append(front.box(0, 4.2, (8.5, 2.5, 0.04), colour("2b2b2b")))
-    parts.append(front.box(0, 4.2, (8.9, 2.9, 0.03), colour(YELLOW)))
+    parts += _neon_frame(front, 0, 4.2, 9.0, 3.0, neon(MOTO_RED))
     for side in (-1, 1):
         parts += _pub_window(front, side * 4.6)
-        parts += awning(front, side * 4.6, 3.05, 4.2, green, frame, 1.2, 0.45)
-        for x in (2.3, 6.9):
-            parts += window(front, side * x, 5.6, frame, 1.3, 1.4, green, colour("e4553a"))
-        # Wooden pillars between the parts of the front.
+        parts += awning(front, side * 4.6, 3.05, 4.2, black, colour("b3261e"), 1.2, 0.45)
+        # Only the outer windows upstairs: the middle ones would hide behind the big sign.
+        parts += window(front, side * 6.9, 5.6, steel, 1.3, 1.4, black)
+        # Steel pillars between the parts of the front, with a row of rivets.
         for x in (1.55, 7.75):
-            parts.append(front.box(side * x, 1.65, (0.3, 3.3, 0.16), oak))
-        parts += _barrel(front.at(side * 1.95, 0, 0.55))
-    parts += _hanging_mug(front, 7.7)
+            parts.append(front.box(side * x, 1.65, (0.3, 3.3, 0.16), steel))
+        parts += _tyre_stack(front.at(side * 2.05, 0, 0.55))
+    parts += _hanging_wheel(front, 7.7)
     for flank in flanks:
         for x in (-3, 1.5):
-            parts += window(flank, x, 1.8, frame, 1.4, 1.4, plain=True)
-            parts += window(flank, x, 5.4, frame, 1.3, 1.4, plain=True)
+            parts += window(flank, x, 1.8, steel, 1.4, 1.4, plain=True)
+            parts += window(flank, x, 5.4, steel, 1.3, 1.4, plain=True)
         parts += cooler(flank, 4.2, 4.0)
     back = Face("back", d / 2, middle)
     for x in (-5, 0, 5):
-        parts += window(back, x, 5.4, frame, 1.3, 1.4, plain=True)
+        parts += window(back, x, 5.4, steel, 1.3, 1.4, plain=True)
+    for x, turn, tank in BIKES:
+        look = Look(frame=steel, tank=colour(tank), chrome=chrome, tyre=colour("1b1b1c"), seat=colour("231c18"),
+                    lamp=glow(), tail=colour("d8412f"), engine=colour("5a5e62"))
+        parts.append(motorcycle((x, 0.02, BIKE_Z), turn, look, lean=-8))
     return parts
 
 
+def _moto_entrance(front):
+    """The same 1.8 m wide door as the others, in black steel with chrome handles."""
+    steel, black, chrome = colour("2d2f33"), colour("1f1e1d"), colour("c9ced2")
+    parts = [front.box(x, 1.25, (0.18, 2.6, 0.16), steel) for x in (-1.0, 1.0)]
+    parts.append(front.box(0, 2.5, (2.18, 0.2, 0.16), steel))
+    for x in (-0.45, 0.45):
+        parts.append(front.box(x, 1.2, (0.88, 2.4, 0.07), black))
+        parts.append(front.box(x, 1.65, (0.6, 1.1, 0.02), glass(), 0.07))
+        parts.append(front.box(x, 0.5, (0.6, 0.6, 0.03), steel, 0.07))
+        parts.append(front.box(x * 0.22, 1.1, (0.05, 0.5, 0.08), chrome, 0.07))
+    return parts
+
+
+def _neon_frame(front, x, y, width, height, surface):
+    """A thin glowing line round a rectangle on the front."""
+    half_w, half_h, thick = width / 2, height / 2, 0.07
+    return [front.box(x, y + half_h, (width, thick, 0.05), surface, 0.06),
+            front.box(x, y - half_h, (width, thick, 0.05), surface, 0.06),
+            front.box(x - half_w, y, (thick, height, 0.05), surface, 0.06),
+            front.box(x + half_w, y, (thick, height, 0.05), surface, 0.06)]
+
+
 def _pub_window(front, x):
-    """A wide window with small panes. The warm light inside is painted on, so it shines in any weather."""
-    oak, warm = colour(OAK), glow()
+    """A wide window with small panes. Black steel frames. The warm light inside is painted on, so it shines in any weather."""
+    oak, warm = colour("2d2f33"), glow()
     width, height, y = 4.0, 1.7, 1.75
     parts = [front.box(x, y, (width + 0.3, height + 0.3, 0.1), oak),
              front.box(x, y, (width, height, 0.02), warm, 0.1),
@@ -234,25 +274,26 @@ def _pub_window(front, x):
     return parts
 
 
-def _barrel(foot):
+def _tyre_stack(foot):
+    """Three old tyres by the door, one on top of the other."""
     x, _, z = foot
-    oak, dark = colour(OAK), colour("2b2b2b")
-    parts = [lathe((x, 0, z), [(0, 0), (0.3, 0), (0.36, 0.45), (0.3, 0.9), (0, 0.9)], oak, 18)]
-    for y in (0.15, 0.75):
-        parts.append(lathe((x, y, z), [(0.33, 0), (0.33, 0.04)], dark, 18))
-    return parts
+    rubber = colour("1b1b1c")
+    ring = [(0.33 + 0.1 * math.cos(a), 0.1 * math.sin(a)) for a in (math.tau * k / 8 for k in range(9))]
+    return [lathe((x, 0.1 + k * 0.2, z), ring, rubber, 18) for k in range(3)]
 
 
-def _hanging_mug(front, x):
-    """A beer mug on an iron arm, so the pub can be seen from far down the street."""
-    iron, glass_colour, foam = colour("2b2b2b"), colour("e9a830"), colour("fbf6e8")
+def _hanging_wheel(front, x):
+    """A wheel on an iron arm with a red neon ring, so the pub can be seen from far down the street."""
+    iron, rubber, chrome = colour("2b2b2b"), colour("1b1b1c"), colour("c9ced2")
     arm = [front.at(x, 3.6, 0.0), front.at(x, 3.6, 1.2)]
     parts = [rod(arm[0], 0.05, 0.1, iron, 8),
              box(front.at(x, 3.6, 0.6), (0.06, 0.06, 1.2) if front.right[0] else (1.2, 0.06, 0.06), iron, 0)]
-    cup = front.at(x, 2.5, 1.1)
-    parts.append(lathe(cup, [(0, 0), (0.32, 0), (0.36, 0.7), (0, 0.7)], glass_colour, 18))
-    parts.append(lathe((cup[0], cup[1] + 0.7, cup[2]), [(0, 0), (0.38, 0), (0.42, 0.12), (0.25, 0.25), (0, 0.28)],
-                       foam, 18))
-    parts.append(blob((cup[0] + 0.45, cup[1] + 0.35, cup[2]), (0.12, 0.28, 0.08), glass_colour, 1, 0.05, 3))
-    parts.append(box((cup[0], 3.54, cup[2]), (0.03, 0.12, 0.03), iron, 0))
+    hub = front.at(x, 2.85, 1.1)
+    across = 0 if front.right[0] else 90
+    ring = [(0.42 + 0.12 * math.cos(a), 0.12 * math.sin(a)) for a in (math.tau * k / 10 for k in range(11))]
+    parts.append(lathe(hub, ring, rubber, 24, tilt=90, turn=across))
+    parts.append(lathe(hub, [(0, -0.03), (0.32, -0.03), (0.32, 0.03), (0, 0.03)], chrome, 20, tilt=90, turn=across))
+    parts.append(lathe(hub, [(0.55, -0.075), (0.58, -0.075), (0.58, 0.075), (0.55, 0.075)], neon(MOTO_RED), 24,
+                       tilt=90, turn=across))
+    parts.append(box((hub[0], 3.33, hub[2]), (0.03, 0.4, 0.03), iron, 0))
     return parts

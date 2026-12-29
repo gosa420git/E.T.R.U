@@ -18,10 +18,11 @@ def white():
     return material("WhitePaint", "f5f0e4", 0.4)
 
 
-def wall(name, corner, right, length, top, lower, holes=(), split=SPLIT, cell=0.08):
+def wall(name, corner, right, length, top, lower, holes=(), split=SPLIT, cell=0.08, upper=None, edge=None):
     """A wall seen from inside the room, with a lower half, a trim and plaster above.
 
     corner is its lower left corner, right its direction and holes are (from, to, low, high) along it.
+    upper and edge replace the plaster and the teal trim.
     """
     across = tuple(length * r for r in right)
     inward = (-right[2], 0, right[0])
@@ -29,7 +30,8 @@ def wall(name, corner, right, length, top, lower, holes=(), split=SPLIT, cell=0.
     above = [(a, b, low - split, high - split) for a, b, low, high in holes if high > split]
     parts = [
         panel(corner, across, (0, split, 0), lower, cell=cell, holes=below),
-        panel((corner[0], split, corner[2]), across, (0, top - split, 0), plaster(), cell=cell * 1.25, holes=above),
+        panel((corner[0], split, corner[2]), across, (0, top - split, 0), upper or plaster(), cell=cell * 1.25,
+              holes=above),
     ]
     for height, thick, tall in ((0.05, 0.03, 0.1), (split, 0.036, 0.055)):
         # Windows cut the upper trim. Doors cut both and their frame has to stay free.
@@ -41,7 +43,7 @@ def wall(name, corner, right, length, top, lower, holes=(), split=SPLIT, cell=0.
                 at = start + (end - start) * (k + 0.5) / pieces
                 centre = [corner[i] + right[i] * at - inward[i] * thick / 2 for i in range(3)]
                 size = [abs(right[i]) * (end - start) / pieces + abs(inward[i]) * thick for i in range(3)]
-                parts.append(box((centre[0], height, centre[2]), (size[0], tall, size[2]), trim(), 0.01, 2))
+                parts.append(box((centre[0], height, centre[2]), (size[0], tall, size[2]), edge or trim(), 0.01, 2))
     return join(name, parts)
 
 

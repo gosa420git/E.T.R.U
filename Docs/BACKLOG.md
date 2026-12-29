@@ -24,6 +24,8 @@ Ideas the author asked for that are not built yet.
 
 ## Pub, next step
 
+- The pub is a moto pub since 29 December 2026, with the biker bartender behind the bar. Its name "Kod pune bešike" stayed (sign, `pub.start.title`, `pubArrival.1`); it is a placeholder the author can change.
+
 - Name of the raft: the boss's line `pubCall.3` holds the placeholder `[IME SPLAVA]` / `[RAFT NAME]`. The boards on the raft only say "SPLAV ~ RAFT" (`sign_raft.png`) until it has a name.
 - Gordan's line to the bartender after the call: `pubCall.4` is a temporary text marked `[PRIVREMENO]` / `[TEMPORARY]`. The scene shows that he is disappointed in his boss but loves the job.
 - A beer glass in Gordan's hand while he drinks. Now only the display shows the drinking.

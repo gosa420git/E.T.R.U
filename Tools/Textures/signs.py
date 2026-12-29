@@ -1,9 +1,10 @@
-"""Draws the signs of the small office, the big office that is for sale, the raft and the food stand. Run it from any folder:
+"""Draws the signs of the small office, the big office that is for sale, the raft, the food stand and the moto pub. Run it from any folder:
 
     python Tools/Textures/signs.py
 
 Needs Pillow and the DejaVu Sans Bold font.
 """
+import math
 import pathlib
 
 from PIL import Image, ImageDraw, ImageFont
@@ -130,6 +131,34 @@ def food_menu():
     image.save(FOLDER / "sign_food_menu.png")
 
 
+def _winged_wheel(draw, x, y, scale, fill):
+    """A wheel with a wing on each side, the old sign of bikers' clubs. Drawn here, not taken from anyone."""
+    r = 34 * scale
+    draw.ellipse((x - r, y - r, x + r, y + r), outline=fill, width=int(9 * scale))
+    draw.ellipse((x - 9 * scale, y - 9 * scale, x + 9 * scale, y + 9 * scale), fill=fill)
+    for k in range(6):
+        a = math.pi * k / 3
+        draw.line((x, y, x + r * math.cos(a), y + r * math.sin(a)), fill=fill, width=int(4 * scale))
+    for side in (-1, 1):
+        for k in range(3):
+            start = x + side * (r + 6 * scale)
+            draw.line((start, y - 6 * scale + k * 10 * scale, start + side * (60 - k * 11) * scale,
+                       y - (26 - k * 6) * scale + k * 10 * scale), fill=fill, width=int(7 * scale))
+
+
+def pub():
+    """The board over the door of the moto pub. The name "Kod pune bešike" stays; the moto part is new."""
+    black, red, chrome, cream = (24, 23, 24), (214, 46, 36), (205, 210, 214), (245, 236, 220)
+    image, draw = board((1024, 256), black, red)
+    draw.rounded_rectangle((24, 24, 999, 231), radius=18, outline=chrome, width=3)
+    centred(draw, 38, "KOD PUNE BEŠIKE", 84, cream)
+    draw.rectangle((250, 142, 773, 147), fill=red)
+    centred(draw, 166, "MOTO PUB  ·  THE FULL BLADDER", 34, red)
+    for x in (98, 926):
+        _winged_wheel(draw, x, 184, 0.42, chrome)
+    image.save(FOLDER / "sign_pub.png")
+
+
 if __name__ == "__main__":
     small_office()
     for_sale()
@@ -138,3 +167,4 @@ if __name__ == "__main__":
     wc_men()
     food_stand()
     food_menu()
+    pub()
