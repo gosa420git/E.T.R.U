@@ -16,7 +16,8 @@ namespace Etru.Localization
 
         private void Awake()
         {
-            Current = (Language)PlayerPrefs.GetInt(LanguagePrefKey, (int)Language.Serbian);
+            int? saved = PlayerPrefs.HasKey(LanguagePrefKey) ? PlayerPrefs.GetInt(LanguagePrefKey) : (int?)null;
+            Current = LanguageChoice.FromSaved(saved);
         }
 
         public string Get(string key)
@@ -37,7 +38,7 @@ namespace Etru.Localization
 
         public void Toggle()
         {
-            Current = Current == Language.Serbian ? Language.English : Language.Serbian;
+            Current = LanguageChoice.Next(Current);
             PlayerPrefs.SetInt(LanguagePrefKey, (int)Current);
             LanguageChanged?.Invoke();
         }

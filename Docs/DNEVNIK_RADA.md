@@ -4,6 +4,12 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-29 – Igra kreće na engleskom (Claude Duet, sesija iz oblaka)
+- Goša: jezik po defaultu da bude engleski, da sudije na itch.io odmah imaju engleski; on menja jezik na L kad mu treba.
+- Novi `Localization/LanguageChoice.cs` (običan C#): `Default = English`, `FromSaved(int?)` uzima sačuvani izbor ako postoji i ispravan je, inače engleski; `Next` menja jezik. `Localizer` ga koristi u `Awake` i `Toggle`. Taster L i pamćenje izbora u PlayerPrefs (`etru.language`) ostaju isti, redosled u `Language` enumu nije menjan.
+- Test: `LanguageChoiceTests` (4 testa). Unity i kompajler ne postoje u oblaku, pa testovi nisu pokrenuti.
+- Napomena: na računaru gde je jezik već bio sačuvan (npr. Gošin PC) igra i dalje otvara sačuvani izbor; jedan pritisak na L vraća engleski. Novi pregledač kreće na engleskom.
+
 ## 2026-12-29 – Mala početna kancelarija, velika zgrada na prodaju (Claude Duet, sesija iz oblaka)
 - Gošina odluka: gazda ne treba da ima dobar biznis. Velika zgrada kancelarije ostaje na mapi, ali je prazna i na prodaju; Gordan je kupuje u punoj igri kad pravi svoju firmu. Na Gošin pristanak skinut je natpis E.T.R.U i šolja sa krova (i rotaciona svetla), a stavljena tabla „NA PRODAJU / FOR SALE“.
 - Nova mala kancelarija (gazdina, gde počinje svaki Gordanov dan): jedna prostorija spolja 5,3 x 5,3 m i 3,2 m visine, kolika je soba unutra (5 x 5 m, 2,6 m) sa zidovima. Bočni prozori spolja su na istom mestu kao unutra (levi i desni, onaj kod Gordanovog stola, zbog cut scena). Ravan krov, vrata u sredini fasade, klima pozadi, oluk.
