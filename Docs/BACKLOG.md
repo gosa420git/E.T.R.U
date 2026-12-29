@@ -62,6 +62,6 @@ The author's idea, still to be worked out:
 - Built: Mića's stand "El Pasulj" in front of the small office, one dish (bean burrito, 350 din, +85 % gas, `Data/Food/FoodSettings.asset`). Gas is carried in `Journey.GasFill` and shown under the bladder.
 - The theatre scene: put its door and scene on the destination "Way To The Theatre" in `CityBuilder` (now the way ends at the parking place on the west street, `CityPlan.TheatreParking`), read `Journey.GasFill` when it starts (85 % after the burrito) and give a value of its own when it is played alone.
 - More dishes later: each is one entry in `FoodSettings.dishes` with its own price, gas and eating time, and one board (`Interactable`) on the stand in the same order. The menu picture `sign_food_menu.png` shows only the burrito.
-- The vendor is the Tripo pedestrian `mrsavi-visoki-zeleni` (the same model is a guest on the raft). His name Mića, the name of the stand and his lines are placeholders the author can change.
+- The vendor is his own Tripo character (`prodavac-hrane-3Dmodel.glb`). His name Mića, the name of the stand and his lines are placeholders the author can change.
 - If his money is short, Mića gives the burrito on tab (`givesOnTab`), so nobody gets stuck before the theatre.
 - Sounds: frying, the bell, eating, the stomach rumbling.

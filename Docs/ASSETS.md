@@ -44,6 +44,12 @@ Gordan, the clerk, the pedestrians and the police officers went through `Tools/M
 - Claude Code: depth pass on 29 December 2026 (see above).
 - Orientation: looks along +Z, up is +Y, 1 unit tall. It has no skeleton.
 
+### `prodavac-hrane-3Dmodel.glb` — Mića, the vendor of the food stand
+- Concept: ChatGPT (a chubby man with a moustache, a red cap and a green apron), 29 December 2026. Views (front, back, left, right) are in `Docs/Design/Modeli/prodavac-hrane-*.png`.
+- 3D model: Tripo, from Goša on 29 December 2026. The untouched file is in `Tools/Models/characters_source/`.
+- Claude Code: the same depth pass as the other characters (`Tools/Models/characters.py`: welded parts, outward normals, faceted shading, ambient occlusion baked into the texture).
+- Orientation: looks along +Z, up is +Y. Tripo scaled it by the reach of its arms, so it is about 0.91 units tall; the stand scales it by 1.9.
+
 ### Pedestrians, police and the police car (`*-3Dmodel.glb`)
 In the pub, `debeljko` is the bartender, and `deda` and `zena-kovrdzava` are guests at the high table.
 

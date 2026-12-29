@@ -4,6 +4,13 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-29 – Pravi prodavac iza pulta štanda (Claude Duet, sesija iz oblaka)
+- Goša je poslao Tripo model prodavca hrane (koncept iz ChatGPT-a: krupan brkati čovek sa crvenom kapom i zelenom keceljom) i 4 slike pogleda.
+- Model je prošao isti postupak kao ostalih 16 likova (`python Tools/Models/characters.py prodavac-hrane-3Dmodel`: spojeni delovi, normale napolje, fasete, senke upečene u teksturu). Original je u `Tools/Models/characters_source/prodavac-hrane-3Dmodel.glb`, gotov model `Assets/Art/Models/prodavac-hrane-3Dmodel.glb` (714 KB), dodat u `CHARACTERS` u skripti. Slike pogleda: `Docs/Design/Modeli/prodavac-hrane-*.png`.
+- `CityBuilder.BuildFoodStand`: iza pulta sada stoji on umesto privremenog mladića u zelenom duksu. Tripo ga je skalirao po rasponu ruku (0,91 jedinice visine), pa je razmera 1,9 (oko 1,73 m). Ime Mića je i dalje privremeno.
+- `Docs/ASSETS.md` i `Docs/BACKLOG.md` dopunjeni. Render: `etru/design/stand/prodavac/` u kanalu.
+- Posle Pull-a: **E.T.R.U > 1. Create Mission Scenes** (grad se menja).
+
 ## 2026-12-29 – Meksički štand sa buritom ispred kancelarije (Claude Duet, sesija iz oblaka)
 - Goša: posle splava ide štand, pa pozorište, pa UI i meniji. Po planu (brief, tok priče 8–10): jutro u kancelariji, gazdina šolja, Gordan nije stigao da jede, štand ispred kancelarije, za hakaton samo burito sa pasuljem, hrana puni gas za pozorište (pozorište počinje sa 85 %).
 - Tok: kad se gazdina šolja očisti, kartica kaže da je gazda zvao za pozorište, a Gordan nije jeo (`bossToilet.end.body` izmenjen). Igra ide u grad na novu deonicu `Journey.Leg.ToTheatre` (umesto povratka na početak igre, `BossToiletMission`). Gordan izlazi iz male kancelarije, kombi je zaključan (`VanRide.IsLocked`) dok ne pojede burito, cilj i marker su iznad štanda. Posle jela: u kombi i vožnja do parkinga pored placa pozorišta na zapadnoj ulici (`CityPlan.TheatreParking`, -72,75/-95), gde se put završava ciljem „pozorište stiže uskoro“ (vrata i scena pozorišta dolaze kasnije, kao nekad kod splava).

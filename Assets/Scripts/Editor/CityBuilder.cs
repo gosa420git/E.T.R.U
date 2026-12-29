@@ -245,7 +245,8 @@ namespace Etru.EditorTools
             TownModels.Block(model, new Vector3(0f, 1.2f, 0.9f), new Vector3(2.7f, 2.4f, 1.45f));
             SceneParts.Sign("SignFoodStand", stand, new Vector3(0f, 2.95f, -0.07f), 0f, new Vector2(2.3f, 0.62f));
             SceneParts.Sign("SignFoodMenu", stand, new Vector3(-1.85f, 1.15f, -0.34f), 0f, new Vector2(0.62f, 0.82f));
-            BuildPerson(stand, "Vendor", "mrsavi-visoki-zeleni", new Vector3(0f, 0.12f, 0.95f), 180f, 1.85f);
+            // His Tripo model is scaled by the reach of his arms, not by his height: 1.9 makes him about 1.73 m tall.
+            BuildPerson(stand, "Vendor", "prodavac-hrane", new Vector3(0f, 0.12f, 0.95f), 180f, 1.9f);
 
             GameObject counter = SceneParts.Child("Counter", stand, new Vector3(0f, 1.0f, 0.1f), typeof(BoxCollider));
             counter.GetComponent<BoxCollider>().size = new Vector3(2.6f, 0.8f, 0.45f);
