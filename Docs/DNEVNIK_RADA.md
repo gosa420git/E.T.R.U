@@ -4,6 +4,14 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-29 – Splav: niko ne čeka ispred WC-a, priča se samo sa konobarom (Claude Duet, sesija iz oblaka)
+- Goša: žena ne stoji ispred WC-a nego „bleji“ na splavu; niko ne spominje WC niti da će neko da uđe; Gordan može da priča samo sa konobarom, ostali gosti nemaju razgovor; žena kad upadne kaže „Šta ćeš ti tu?!“.
+- `RaftBuilder`: žena (`mrsava-crvenaHaljina`) stoji uz desnu ogradu i gleda reku (`WomanSpot`), bez razgovora; kad istekne vreme `BargeIn` je i dalje stavlja na vrata WC-a. Konobar iza šanka je jedini sa kim se priča (`use.bartender`, zona za razgovor preko šanka). Model konobara je privremen (`niski-poslovni`) dok ne stigne Gošin Tripo konobar.
+- `RaftMission`: polja `bartender` i `bartenderTalk` umesto žene; vrata WC-a odmah puštaju do šolje.
+- Tekstovi (`RaftTexts.asset`): obrisani `use.woman` i `raftWoman.1-3`, dijalog `RaftWoman` obrisan; novi `RaftBartender` (`raftBartender.1-3`, bez pominjanja WC-a); `raftEntrance.1` bez žene koja čeka; `raftBargeIn.2` = „Šta ćeš ti tu?!“ / „What are you doing in here?!“, `raftBargeIn.4` = „Profesionalac, kaže... Idem nazad na pivo.“
+- Provera: kod preveden (.NET 8 + reference UnityEngine 2021.3 + zamene), 27 testova prolazi. U Unityju nije pokretano.
+- Posle Pull-a: **E.T.R.U > 7. Create Raft Scene Only** (ili 1. Create Mission Scenes).
+
 ## 2026-12-29 – Meksički štand sa buritom ispred kancelarije (Claude Duet, sesija iz oblaka)
 - Goša: posle splava ide štand, pa pozorište, pa UI i meniji. Po planu (brief, tok priče 8–10): jutro u kancelariji, gazdina šolja, Gordan nije stigao da jede, štand ispred kancelarije, za hakaton samo burito sa pasuljem, hrana puni gas za pozorište (pozorište počinje sa 85 %).
 - Tok: kad se gazdina šolja očisti, kartica kaže da je gazda zvao za pozorište, a Gordan nije jeo (`bossToilet.end.body` izmenjen). Igra ide u grad na novu deonicu `Journey.Leg.ToTheatre` (umesto povratka na početak igre, `BossToiletMission`). Gordan izlazi iz male kancelarije, kombi je zaključan (`VanRide.IsLocked`) dok ne pojede burito, cilj i marker su iznad štanda. Posle jela: u kombi i vožnja do parkinga pored placa pozorišta na zapadnoj ulici (`CityPlan.TheatreParking`, -72,75/-95), gde se put završava ciljem „pozorište stiže uskoro“ (vrata i scena pozorišta dolaze kasnije, kao nekad kod splava).

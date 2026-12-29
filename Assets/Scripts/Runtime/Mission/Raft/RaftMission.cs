@@ -7,9 +7,9 @@ using UnityEngine;
 namespace Etru.Mission
 {
     /// <summary>
-    /// The second job: the women's toilet at the back of the raft. A woman waits in front of it, and she gives him
-    /// as long as the time limit of the job. Then she comes in (<see cref="BargeIn"/>). After the job Gordan goes home
-    /// to sleep, and the next morning starts in the office.
+    /// The second job: the women's toilet at the back of the raft. The guests have a good evening and only the
+    /// bartender talks to Gordan. One of the guests is the woman who comes in when the time of the job runs out
+    /// (<see cref="BargeIn"/>). After the job Gordan goes home to sleep, and the next morning starts in the office.
     /// </summary>
     public sealed class RaftMission : MonoBehaviour
     {
@@ -18,14 +18,11 @@ namespace Etru.Mission
         [SerializeField] private CleaningJob job;
         [Tooltip("The night at home fills his bladder again for the next morning.")]
         [SerializeField] private BladderSettings bladderSettings;
-        [SerializeField] private Interactable woman;
+        [SerializeField] private Interactable bartender;
         [SerializeField] private Interactable toiletDoor;
         [SerializeField] private SwingDoor toiletDoorHinge;
         [SerializeField] private DialogueScript arrival;
-        [SerializeField] private DialogueScript womanTalk;
-
-        private bool _hasHeardWoman;
-        private bool _isToiletWaiting;
+        [SerializeField] private DialogueScript bartenderTalk;
 
         private void OnEnable() => play.Used += OnUsed;
 
@@ -58,45 +55,26 @@ namespace Etru.Mission
                 return;
             }
 
-            // He goes in only after she has said how long he has.
-            if (_isToiletWaiting && !play.Dialogue.IsPlaying)
-            {
-                _isToiletWaiting = false;
-                job.Toilet.IsAvailable = true;
-            }
-
             job.Tick(Time.deltaTime);
         }
 
         private void OnUsed(Interactable thing)
         {
-            if (thing == woman)
+            if (thing == bartender)
             {
-                TalkToWoman();
+                play.Dialogue.Play(bartenderTalk.Lines);
             }
             else if (thing == toiletDoor)
             {
-                // She tells him how long he has, whether he asked or not.
-                if (!_hasHeardWoman)
-                {
-                    TalkToWoman();
-                }
-
                 toiletDoorHinge.Open();
                 toiletDoor.IsAvailable = false;
-                _isToiletWaiting = true;
+                job.Toilet.IsAvailable = true;
             }
             else if (thing == job.Toilet)
             {
                 toiletDoorHinge.Close();
                 job.WalkUp();
             }
-        }
-
-        private void TalkToWoman()
-        {
-            _hasHeardWoman = true;
-            play.Dialogue.Play(womanTalk.Lines);
         }
     }
 }

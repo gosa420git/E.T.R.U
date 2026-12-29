@@ -31,9 +31,6 @@ MonoBehaviour:
   - key: use.raftGate
     serbian: "u\u0111i na splav"
     english: "board the raft"
-  - key: use.woman
-    serbian: "pri\u010daj sa \u017eenom"
-    english: "talk to the woman"
   - key: use.raftToiletDoor
     serbian: "u\u0111i u \u017eenski WC"
     english: "enter the women's toilet"
@@ -50,29 +47,20 @@ MonoBehaviour:
     serbian: "Uf. Malo je pobeglo. Ne gledajte me tako, nego vozite br\u017ee."
     english: "Oops. A little escaped. Don't look at me like that, just drive faster."
   - key: raftEntrance.1
-    serbian: "Splav. \u017denski WC je pozadi, a neko ve\u0107 \u010deka ispred."
-    english: "The raft. The women's toilet is at the back, and somebody is already waiting."
-  - key: raftWoman.1
-    serbian: "Majstore, po\u017eurite! \u010cekam ve\u0107 pola sata."
-    english: "Hurry up, mister! I've been waiting for half an hour."
-  - key: raftWoman.2
-    serbian: "Gospo\u0111o, ovo je umetnost. Umetnost se ne po\u017euruje."
-    english: "Madam, this is art. You don't rush art."
-  - key: raftWoman.3
-    serbian: "Kad vam istekne vreme na satu, ulazim. \u0160ta god da radite."
-    english: "When the time on your clock is up, I'm coming in. Whatever you're doing."
+    serbian: "Splav. Muzika, pivo, reka... a \u017eenski WC je pozadi. Neko mora i to da radi."
+    english: "The raft. Music, beer, the river... and the women's toilet at the back. Somebody has to do it."
   - key: raftBargeIn.1
     serbian: "AAAAAAAAAAAA!"
     english: "AAAAAAAAAAAA!"
   - key: raftBargeIn.2
-    serbian: "\u0160ta to radite u \u017eenskom WC-u?!"
-    english: "What are you doing in the women's toilet?!"
+    serbian: "\u0160ta \u0107e\u0161 ti tu?!"
+    english: "What are you doing in here?!"
   - key: raftBargeIn.3
     serbian: "Ne brinite, gospo\u0111o, ja sam profesionalac."
     english: "Don't worry, madam, I'm a professional."
   - key: raftBargeIn.4
-    serbian: "\u017dali\u0107u se konobaru!"
-    english: "I'm telling the bartender!"
+    serbian: "Profesionalac, ka\u017ee... Idem nazad na pivo."
+    english: "A professional, he says... I'm going back to my beer."
   - key: raft.late
     serbian: "\u017dena je upala: -{0} poena"
     english: "The woman barged in: -{0} points"
@@ -85,3 +73,12 @@ MonoBehaviour:
   - key: raft.end.body
     serbian: "Gordan ide ku\u0107i da spava. Sutra ujutru u kancelariji ga \u010deka gazdino iznena\u0111enje.\n\nKlikni da nastavi\u0161.   |   R: ponovi \u010di\u0161\u0107enje"
     english: "Gordan goes home to sleep. Tomorrow morning the boss has a surprise waiting for him in the office.\n\nClick to go on.   |   R: clean again"
+  - key: raftBartender.1
+    serbian: "Dobro ve\u010de! Muzika je glasna, pivo je hladno, a reka je mokra. \u0160ta \u0107emo?"
+    english: "Good evening! The music is loud, the beer is cold and the river is wet. What'll it be?"
+  - key: raftBartender.2
+    serbian: "Ni\u0161ta, hvala. Ja sam ovde poslovno."
+    english: "Nothing, thanks. I'm here on business."
+  - key: raftBartender.3
+    serbian: "Poslovno na splavu? I ja tako ka\u017eem \u017eeni."
+    english: "On business, on a raft? That's what I tell my wife too."

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Etru.Mission
 {
     /// <summary>
-    /// When the time of the raft job runs out, the woman who has been waiting outside opens the door and screams.
+    /// When the time of the raft job runs out, a woman from the deck opens the door of the toilet and screams.
     /// Gordan turns his head to her, they exchange a few lines, she slams the door and he goes on cleaning, late.
     /// </summary>
     public sealed class BargeIn : MonoBehaviour
@@ -123,7 +123,7 @@ namespace Etru.Mission
                 return;
             }
 
-            // She slams the door and goes to complain at the bar.
+            // She slams the door and goes back to her evening.
             woman.gameObject.SetActive(false);
             door.Close();
             Begin(Stage.TurningBack);

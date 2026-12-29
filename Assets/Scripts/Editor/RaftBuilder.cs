@@ -8,7 +8,8 @@ namespace Etru.EditorTools
 {
     /// <summary>
     /// The raft: a wooden deck on the water with a bar, tables and two cabins at the back. The women's cabin holds
-    /// the toilet of the job at the origin, the men's is out of order. A woman waits in front of the door.
+    /// the toilet of the job at the origin, the men's is out of order. Only the bartender talks to Gordan. The woman
+    /// who comes in when the time is up stands with the guests at the railing until then.
     /// </summary>
     internal static class RaftBuilder
     {
@@ -19,8 +20,8 @@ namespace Etru.EditorTools
         private const float WomanHeight = 1.68f;
         private const float ShoreWall = -RaftModel.GangwayReach;
 
-        /// <summary>The woman waits next to the door, between it and the men's cabin, and looks at the deck.</summary>
-        private static readonly Vector3 WaitingSpot = new(1.1f, 0f, ToiletRoomBuilder.FrontZ - 0.9f);
+        /// <summary>The woman spends the evening at the right railing and looks at the river.</summary>
+        private static readonly Vector3 WomanSpot = new(6.2f, 0f, -7.9f);
         /// <summary>Where she stands in the open door when she comes in.</summary>
         private static readonly Vector3 Doorway = new(0.12f, 0f, ToiletRoomBuilder.FrontZ - 0.55f);
 
@@ -31,9 +32,8 @@ namespace Etru.EditorTools
             Transform raft = BuildRaft();
             ToiletRoomBuilder.Build(DoorWidth, DoorHeight, "wc_splav");
             SwingDoor door = BuildToiletDoor(raft);
-            BuildGuests(raft);
-            Transform woman = BuildPerson(raft, "Waiting Woman", "mrsava-crvenaHaljina", WaitingSpot, 180f, WomanHeight);
-            Interactable womanTalk = FirstPersonBuilder.MakeInteractable(woman.gameObject, "use.woman", isAvailable: true);
+            Interactable bartender = BuildGuests(raft);
+            Transform woman = BuildPerson(raft, "Woman", "mrsava-crvenaHaljina", WomanSpot, 75f, WomanHeight);
 
             SceneSystems systems = SceneSystems.Build(
                 MissionScenes.MissionTexts, MissionScenes.CleaningTexts, MissionScenes.RaftTexts);
@@ -54,11 +54,11 @@ namespace Etru.EditorTools
                 ("pointerLock", systems.PointerLock),
                 ("job", job),
                 ("bladderSettings", SceneParts.Load<BladderSettings>("Assets/Data/Cleaning/BladderSettings.asset")),
-                ("woman", womanTalk),
+                ("bartender", bartender),
                 ("toiletDoor", FirstPersonBuilder.MakeInteractable(door.gameObject, "use.raftToiletDoor", isAvailable: true)),
                 ("toiletDoorHinge", door),
                 ("arrival", FirstPersonBuilder.Dialogue("RaftEntrance")),
-                ("womanTalk", FirstPersonBuilder.Dialogue("RaftWoman")));
+                ("bartenderTalk", FirstPersonBuilder.Dialogue("RaftBartender")));
 
             BargeIn bargeIn = BuildBargeIn(missionObject, systems, play, cleaning, door, woman);
 
@@ -172,13 +172,19 @@ namespace Etru.EditorTools
             return door;
         }
 
-        /// <summary>People who have a good evening on the raft: a bartender and three guests.</summary>
-        private static void BuildGuests(Transform raft)
+        /// <summary>
+        /// The bartender and three guests. Only the bartender can be talked to. His model is a placeholder
+        /// until the author's own bartender from Tripo comes.
+        /// </summary>
+        private static Interactable BuildGuests(Transform raft)
         {
-            BuildPerson(raft, "Bartender", "niski-poslovni", new Vector3(-5.85f, 0f, -7.6f), 90f, 1.7f);
+            Transform bartender = BuildPerson(raft, "Bartender", "niski-poslovni", new Vector3(-5.85f, 0f, -7.6f), 90f, 1.7f);
             BuildPerson(raft, "Guest At The Bar", "zena-sport-krupna", new Vector3(-3.75f, 0f, -6.1f), -90f, 1.7f);
             BuildPerson(raft, "Guest At The Table", "mrsavi-visoki-zeleni", new Vector3(3.0f, 0f, -7.3f), 50f, 1.85f);
             BuildPerson(raft, "Guest Grandma", "bakica", new Vector3(5.2f, 0f, -10.0f), -110f, 1.55f);
+            // Talked to across the bar, so the place to use reaches over the counter.
+            RoomModelBuilder.Blocker("Talk Area", bartender, new Vector3(0f, 1.3f, 0.9f), new Vector3(0.5f, 0.6f, 1.2f));
+            return FirstPersonBuilder.MakeInteractable(bartender.gameObject, "use.bartender", isAvailable: true);
         }
 
         /// <summary>A Tripo character standing still. The models are one unit tall and look along +Z.</summary>

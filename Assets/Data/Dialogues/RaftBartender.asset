@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 19e15d4a8e0644308f8ea02c9cdd2af5, type: 3}
-  m_Name: RaftWoman
+  m_Name: RaftBartender
   m_EditorClassIdentifier: 
   lines:
-  - speakerKey: speaker.woman
-    textKey: raftWoman.1
+  - speakerKey: speaker.bartender
+    textKey: raftBartender.1
   - speakerKey: speaker.gordan
-    textKey: raftWoman.2
-  - speakerKey: speaker.woman
-    textKey: raftWoman.3
+    textKey: raftBartender.2
+  - speakerKey: speaker.bartender
+    textKey: raftBartender.3
