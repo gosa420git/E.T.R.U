@@ -1,0 +1,54 @@
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: rgb(255, 255, 255);
+}
+
+/* Keeps the label in the middle of the screen however long its text gets. */
+.row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 120px;
+    align-items: center;
+}
+
+.late {
+    padding: 12px 28px;
+    font-size: 40px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgba(190, 40, 40, 0.88);
+    border-radius: 14px;
+}
+
+/* The same place and look as the subtitles of the mission display. */
+.subtitle {
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    bottom: 70px;
+    padding: 18px 30px;
+    align-items: center;
+    background-color: rgba(20, 24, 30, 0.8);
+    border-radius: 16px;
+}
+
+.speaker {
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(247, 209, 58);
+}
+
+.line {
+    font-size: 38px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.hidden {
+    display: none;
+}

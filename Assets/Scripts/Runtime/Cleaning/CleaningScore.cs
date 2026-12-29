@@ -13,6 +13,8 @@ namespace Etru.Cleaning
         [Min(0f)] public float rimPenaltyPerMl;
         [Tooltip("Points lost per millilitre on the seat or the lid.")]
         [Min(0f)] public float coverPenaltyPerMl;
+        [Tooltip("Points lost when the time is up before the job is done. Used where the job goes on after the time.")]
+        [Min(0)] public int latePenalty;
 
         public static ScoreRules Default => new()
         {
@@ -26,7 +28,8 @@ namespace Etru.Cleaning
     /// <summary>Points for one cleaning job. The total never drops below zero.</summary>
     public readonly struct CleaningScore
     {
-        public CleaningScore(ScoreRules rules, float cleanedFraction, MissTracker misses)
+        /// <param name="isLate">The time ran out while the job went on.</param>
+        public CleaningScore(ScoreRules rules, float cleanedFraction, MissTracker misses, bool isLate = false)
         {
             // Rounded down, so the full points always mean that nothing is left.
             Cleaned = Mathf.FloorToInt(rules.pointsForFullClean * Mathf.Clamp01(cleanedFraction));
@@ -34,12 +37,14 @@ namespace Etru.Cleaning
             TilePenalty = Mathf.CeilToInt(rules.tilePenaltyPerMl * misses.TilesMl);
             RimPenalty = Mathf.CeilToInt(rules.rimPenaltyPerMl * misses.RimMl);
             CoverPenalty = Mathf.CeilToInt(rules.coverPenaltyPerMl * misses.CoverMl);
+            LatePenalty = isLate ? rules.latePenalty : 0;
         }
 
         public int Cleaned { get; }
         public int TilePenalty { get; }
         public int RimPenalty { get; }
         public int CoverPenalty { get; }
-        public int Total => Mathf.Max(0, Cleaned - TilePenalty - RimPenalty - CoverPenalty);
+        public int LatePenalty { get; }
+        public int Total => Mathf.Max(0, Cleaned - TilePenalty - RimPenalty - CoverPenalty - LatePenalty);
     }
 }

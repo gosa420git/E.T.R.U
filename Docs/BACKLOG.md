@@ -18,18 +18,16 @@ Ideas the author asked for that are not built yet.
 ## City and driving, next step
 
 - Traffic, pedestrians, traffic lights and the police patrol.
-- The drive to the raft with a timer and a leaking bladder.
-- House, raft, theatre and the boardwalk. Their lots are still empty (`CityPlan.FreeLots`). The pub is built.
-- The way to the raft ends at a parking place on the south ring road with a "coming soon" goal (`CityPlan.RaftParking`, `RaftShore`).
+- House, theatre and the boardwalk. Their lots are still empty (`CityPlan.FreeLots`). The pub and the raft are built.
+- At a red light Gordan squirms and hints that the player could run it (needs traffic lights first).
 - Engine, brakes and crash sounds.
 
 ## Pub, next step
 
-- Name of the raft: the boss's line `pubCall.3` holds the placeholder `[IME SPLAVA]` / `[RAFT NAME]`.
+- Name of the raft: the boss's line `pubCall.3` holds the placeholder `[IME SPLAVA]` / `[RAFT NAME]`. The boards on the raft only say "SPLAV ~ RAFT" (`sign_raft.png`) until it has a name.
 - Gordan's line to the bartender after the call: `pubCall.4` is a temporary text marked `[PRIVREMENO]` / `[TEMPORARY]`. The scene shows that he is disappointed in his boss but loves the job.
 - A beer glass in Gordan's hand while he drinks. Now only the display shows the drinking.
 - Sounds: phone and mobile ringing, the tap, gulping, the pub crowd.
-- The raft uses `Journey.BladderMl`, the bladder he leaves the pub with.
 
 ## Story for the full game (after the hackathon)
 
@@ -41,9 +39,16 @@ The author's idea, still to be worked out:
 - When Gordan quits, he finds the boss shitting on the toilet. The toilet stands in the office itself, it is not separated from it.
 - Built so far: the toilet in the office and the morning before the theatre (see the next part).
 
+## Raft, next step
+
+- The house (gajba) between the raft and the next morning: now the card after the raft says that Gordan goes home to sleep, and the morning before the theatre follows (`RaftMission`).
+- Voices and sounds: the woman's scream, the door, the music and the guests on the raft.
+- The woman could be animated (a wave of the arms) when she screams. Now she stands still in the door.
+- Numbers to try out: the time on the way (`Data/Mission/RaftHold.asset`, 50 s, then 5 ml/s down to 150 ml) and the time in the toilet (`Data/Cleaning/RaftToiletRules.asset`, 90 s, the woman costs 20 points).
+
 ## Boss's toilet, next step
 
-- The morning before the theatre is built (`BossToilet` scene). It still has to be put into the order of the missions: the level before it (raft, house) loads it, and it loads the theatre instead of starting the demo again.
+- The morning before the theatre is built (`BossToilet` scene) and the raft loads it. It still has to load the theatre instead of starting the demo again.
 - Firing the boss (full game): Gordan finds him on the toilet in the office.
 
 ## Gordan's own firm (full game)

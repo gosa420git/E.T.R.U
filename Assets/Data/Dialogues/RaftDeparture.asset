@@ -15,3 +15,5 @@ MonoBehaviour:
   lines:
   - speakerKey: speaker.gordan
     textKey: raftDeparture.1
+  - speakerKey: speaker.gordan
+    textKey: raftDeparture.2

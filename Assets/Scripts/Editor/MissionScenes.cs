@@ -11,6 +11,7 @@ namespace Etru.EditorTools
         internal const string MissionTexts = "Assets/Data/Localization/MissionTexts.asset";
         internal const string CleaningTexts = "Assets/Data/Localization/CleaningTexts.asset";
         internal const string BossToiletTexts = "Assets/Data/Localization/BossToiletTexts.asset";
+        internal const string RaftTexts = "Assets/Data/Localization/RaftTexts.asset";
 
         private static readonly (string path, Action build)[] Story =
         {
@@ -18,7 +19,8 @@ namespace Etru.EditorTools
             (CityBuilder.ScenePath, CityBuilder.Build),
             (PostOfficeBuilder.ScenePath, PostOfficeBuilder.Build),
             (PubBuilder.ScenePath, PubBuilder.Build),
-            // The morning before the theatre. The levels in between are not built yet.
+            (RaftBuilder.ScenePath, RaftBuilder.Build),
+            // The morning before the theatre. The house (gajba) between them is not built yet.
             (OfficeBuilder.BossToiletScenePath, OfficeBuilder.BuildBossToilet)
         };
 
@@ -65,6 +67,16 @@ namespace Etru.EditorTools
         public static void CreatePub()
         {
             if (SceneParts.CreateScene(PubBuilder.ScenePath, PubBuilder.Build))
+            {
+                PutIntoBuild();
+            }
+        }
+
+        /// <summary>Only the raft, so the other scenes stay as they are.</summary>
+        [MenuItem("E.T.R.U/7. Create Raft Scene Only", priority = 7)]
+        public static void CreateRaft()
+        {
+            if (SceneParts.CreateScene(RaftBuilder.ScenePath, RaftBuilder.Build))
             {
                 PutIntoBuild();
             }

@@ -13,18 +13,19 @@ namespace Etru.EditorTools
         // The room is centred a little in front of the toilet, so its tank is near the back wall.
         private const float CentreZ = -0.95f;
 
-        // The same numbers as in Tools/Models/etru_models/toilet_room.py.
+        // The same numbers as in Tools/Models/etru_models/toilet_room.py (and raft_toilet.py).
         private static readonly RoomModelBuilder.Window Window = new(-1.45f, -0.65f, 1.5f, 2.2f);
 
         /// <summary>Middle of the front wall, where the door is.</summary>
         public const float FrontZ = CentreZ - Size * 0.5f;
 
         /// <summary>A door width of zero leaves the front wall closed.</summary>
-        public static void Build(float doorWidth, float doorHeight)
+        /// <param name="model">The look of the room: wc_posta (post office) or wc_splav (raft). Both have the same walls.</param>
+        public static void Build(float doorWidth, float doorHeight, string model = "wc_posta")
         {
             Transform room = new GameObject("Toilet Room").transform;
             BuildCollision(room, doorWidth, doorHeight);
-            BuildModel(room);
+            BuildModel(room, model);
             RoomLightBuilder.Lamp(room, new Vector3(0f, 2.1f, CentreZ), 3.4f, 1.2f);
             RoomLightBuilder.Reflections(room, new Vector3(0f, RoomModelBuilder.WallHeight * 0.5f, CentreZ),
                 new Vector3(Size, RoomModelBuilder.WallHeight, Size));
@@ -43,9 +44,9 @@ namespace Etru.EditorTools
             }
         }
 
-        private static void BuildModel(Transform room)
+        private static void BuildModel(Transform room, string modelName)
         {
-            Transform model = RoomModelBuilder.PlaceRoom("wc_posta", room);
+            Transform model = RoomModelBuilder.PlaceRoom(modelName, room);
             MakeSprayable(SceneParts.FindDeep(model, "Props"));
             // These two stand out of the flat walls. The boxes below cover the rest of the shell.
             MakeSprayable(SceneParts.FindDeep(model, "Window"));

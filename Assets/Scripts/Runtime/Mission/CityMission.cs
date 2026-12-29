@@ -29,8 +29,19 @@ namespace Etru.Mission
         private bool _hasDeparted;
         private bool _hasArrived;
         private bool _isLeaving;
+        private bool _hasLeaked;
 
-        private void Awake() => _destination = Pick(Journey.Current);
+        /// <summary>The clock of a way on which Gordan has to hold it, or null.</summary>
+        public BladderHold Hold { get; private set; }
+
+        private void Awake()
+        {
+            _destination = Pick(Journey.Current);
+            if (_destination.Hold != null)
+            {
+                Hold = _destination.Hold.Start();
+            }
+        }
 
         private void OnEnable() => play.Used += OnUsed;
 
@@ -69,7 +80,27 @@ namespace Etru.Mission
                 return;
             }
 
+            UpdateHold(Time.deltaTime);
             UpdateGoal();
+        }
+
+        /// <summary>The clock only runs while the game runs, and stops at the door.</summary>
+        private void UpdateHold(float deltaTime)
+        {
+            if (Hold == null)
+            {
+                return;
+            }
+
+            Journey.BladderMl = Hold.Tick(deltaTime, Journey.BladderMl);
+            if (Hold.IsLeaking && !_hasLeaked)
+            {
+                _hasLeaked = true;
+                if (_destination.Leak != null)
+                {
+                    play.Dialogue.Play(_destination.Leak.Lines);
+                }
+            }
         }
 
         private CityDestination Pick(Journey.Leg leg)

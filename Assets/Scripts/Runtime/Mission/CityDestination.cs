@@ -29,6 +29,12 @@ namespace Etru.Mission
         [SerializeField] private DialogueScript departure;
         [SerializeField] private DialogueScript arrival;
 
+        [Header("Holding it (leave empty when he does not have to)")]
+        [Tooltip("How long he can hold it on this way before the bladder starts to leak.")]
+        [SerializeField] private HoldSettings hold;
+        [Tooltip("What he says when it starts to leak.")]
+        [SerializeField] private DialogueScript leak;
+
         public Journey.Leg Leg => leg;
         public Transform WalkerStart => walkerStart;
         public Transform VanStart => vanStart;
@@ -39,5 +45,7 @@ namespace Etru.Mission
         public string EnterKey => enterKey;
         public DialogueScript Departure => departure;
         public DialogueScript Arrival => arrival;
+        public HoldSettings Hold => hold;
+        public DialogueScript Leak => leak;
     }
 }

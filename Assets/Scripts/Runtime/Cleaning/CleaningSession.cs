@@ -30,8 +30,13 @@ namespace Etru.Cleaning
 
         private readonly MissTracker _misses = new();
         private bool _waitForSprayRelease;
+        private float? _startMl;
+        private bool _hasTimeRunOut;
 
         public event Action<CleaningState> StateChanged;
+
+        /// <summary>The time limit has just run out. In a job that goes on after it, the job is late from now on.</summary>
+        public event Action TimeRanOut;
 
         public CleaningState State { get; private set; } = CleaningState.WaitingForClick;
         public FinishReason FinishReason { get; private set; }
@@ -39,6 +44,15 @@ namespace Etru.Cleaning
         public StreamFlow Flow { get; private set; }
         public Countdown Countdown { get; private set; }
         public SqueezeTracker Squeeze { get; } = new();
+
+        /// <summary>
+        /// Something else has the stage for a moment (a woman comes in): the stream dies down, the player's
+        /// input is ignored and the job cannot end. Pause still works.
+        /// </summary>
+        public bool IsInterrupted { get; set; }
+
+        /// <summary>The time ran out and the job went on.</summary>
+        public bool IsLate => Countdown.IsOver && !rules.EndsWhenTimeIsUp;
 
         /// <summary>All dirt is gone. From here on the stream only dies down.</summary>
         public bool IsClean => stains.IsClean;
@@ -51,11 +65,16 @@ namespace Etru.Cleaning
         public float CleanedFraction => stains.CleanedFraction;
 
         public CleaningScore Score =>
-            new(rules.Score, stains.CleanedFraction, _misses);
+            new(rules.Score, stains.CleanedFraction, _misses, IsLate);
+
+        /// <summary>
+        /// Starts with what Gordan brings along instead of a full bladder. Call it before the session is switched on.
+        /// </summary>
+        public void StartWith(float ml) => _startMl = ml;
 
         private void Awake()
         {
-            Bladder = new Bladder(bladderSettings.CapacityMl, bladderSettings.StartMl);
+            Bladder = new Bladder(bladderSettings.CapacityMl, _startMl ?? bladderSettings.StartMl);
             var random = new System.Random();
             var firstShots = new FirstShotFinder(
                 aim, emitter, flowSettings.Flow, () => bladderSettings.PressureAt(Bladder.Fill), random);
@@ -125,6 +144,12 @@ namespace Etru.Cleaning
                 return;
             }
 
+            if (IsInterrupted)
+            {
+                UpdateInterrupted(deltaTime);
+                return;
+            }
+
             if (input.LiftPressed)
             {
                 covers.LiftNext();
@@ -132,8 +157,36 @@ namespace Etru.Cleaning
 
             covers.Tick(deltaTime);
             Countdown.Tick(deltaTime);
+            if (Countdown.IsOver && !_hasTimeRunOut)
+            {
+                _hasTimeRunOut = true;
+                TimeRanOut?.Invoke();
+                // Whoever took the stage starts in this frame, and the job must not end behind its back.
+                if (IsInterrupted)
+                {
+                    return;
+                }
+            }
+
             UpdateStream(deltaTime);
             CheckFinish();
+        }
+
+        /// <summary>The stream dies down on its own. The button has to be pressed again afterwards.</summary>
+        private void UpdateInterrupted(float deltaTime)
+        {
+            _waitForSprayRelease = true;
+            covers.Tick(deltaTime);
+            Squeeze.Reset();
+            Flow.Tick(false, !Bladder.IsEmpty, Vector2.zero, deltaTime);
+            if (Flow.IsRunning)
+            {
+                Spray(deltaTime);
+            }
+            else
+            {
+                emitter.Stop();
+            }
         }
 
         private void UpdateStream(float deltaTime)
@@ -208,7 +261,8 @@ namespace Etru.Cleaning
 
         private void CheckFinish()
         {
-            FinishReason = FinishCheck.Evaluate(IsClean, Flow.IsRunning, Countdown.IsOver, Bladder.IsEmpty);
+            bool endsNow = Countdown.IsOver && rules.EndsWhenTimeIsUp;
+            FinishReason = FinishCheck.Evaluate(IsClean, Flow.IsRunning, endsNow, Bladder.IsEmpty);
             if (FinishReason != FinishReason.None)
             {
                 StopPlaying(CleaningState.Finished);

@@ -4,6 +4,7 @@
         <ui:VisualElement class="goal" picking-mode="Ignore">
             <ui:VisualElement name="arrow" class="arrow" />
             <ui:Label name="distance" class="distance" />
+            <ui:Label name="hold" class="hold hidden" />
         </ui:VisualElement>
         <ui:VisualElement name="dashboard" class="dashboard hidden" picking-mode="Ignore">
             <ui:Label name="speed" class="speed" />

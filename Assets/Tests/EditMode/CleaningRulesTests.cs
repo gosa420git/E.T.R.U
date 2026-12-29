@@ -34,6 +34,18 @@ namespace Etru.Tests
         }
 
         [Test]
+        public void Score_SubtractsThePenaltyForBeingLate()
+        {
+            ScoreRules rules = Rules;
+            rules.latePenalty = 20;
+            var misses = new MissTracker();
+
+            Assert.That(new CleaningScore(rules, 1f, misses, isLate: true).Total, Is.EqualTo(80));
+            Assert.That(new CleaningScore(rules, 1f, misses, isLate: true).LatePenalty, Is.EqualTo(20));
+            Assert.That(new CleaningScore(rules, 1f, misses).Total, Is.EqualTo(100));
+        }
+
+        [Test]
         public void Score_IsFullOnlyWhenNothingIsLeft()
         {
             Assert.That(Score(0.999f).Total, Is.EqualTo(99));

@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="BargeInHud.uss" />
+    <ui:VisualElement name="barge-in" class="screen hidden" picking-mode="Ignore">
+        <ui:VisualElement class="row" picking-mode="Ignore">
+            <ui:Label name="late" class="late" />
+        </ui:VisualElement>
+        <ui:VisualElement name="subtitle" class="subtitle hidden">
+            <ui:Label name="speaker" class="speaker" />
+            <ui:Label name="line" class="line" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

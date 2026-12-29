@@ -30,7 +30,7 @@ namespace Etru.Mission.Report
                 new ReportRow("report.tiles", score.TilePenalty == 0, -score.TilePenalty),
                 new ReportRow("report.rim", score.RimPenalty == 0, -score.RimPenalty),
                 new ReportRow("report.cover", score.CoverPenalty == 0, -score.CoverPenalty),
-                new ReportRow("report.time", reason != FinishReason.OutOfTime, 0)
+                new ReportRow("report.time", reason != FinishReason.OutOfTime && score.LatePenalty == 0, -score.LatePenalty)
             };
             Verdict verdict = VerdictFor(score.Total, rules);
             return new InspectionReport(rows, score.Total, verdict, wages.PayFor(verdict));

@@ -29,6 +29,8 @@ namespace Etru.Mission
         [SerializeField] private ReportSettings reportSettings;
         [Tooltip("Gordan gets money for this job. Cleaning up after the boss pays nothing.")]
         [SerializeField] private bool isPaid = true;
+        [Tooltip("He cleans with what he brought from the last scene (Journey), not with a full bladder.")]
+        [SerializeField] private bool usesCarriedBladder;
 
         [Header("Texts")]
         [Tooltip("Localization key of the place written on the inspector's paper.")]
@@ -63,6 +65,8 @@ namespace Etru.Mission
 
         /// <summary>The mission makes it available when Gordan may start.</summary>
         public Interactable Toilet => toilet;
+
+        public CleaningSession Session => session;
 
         public string PlaceKey => placeKey;
         public string CardTitleKey => cardTitleKey;
@@ -127,6 +131,11 @@ namespace Etru.Mission
         {
             RestartPoint.ReachToilet(gameObject.scene.name);
             walker.gameObject.SetActive(false);
+            if (usesCarriedBladder)
+            {
+                session.StartWith(Journey.BladderMl);
+            }
+
             cleaningRoot.SetActive(true);
             _stage = Stage.Cleaning;
         }

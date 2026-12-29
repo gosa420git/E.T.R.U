@@ -81,6 +81,8 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | `kuce.glb` | Six kinds of houses in two colours each: cottage, family house, shop, flats, town house, bakery | 27 December 2026 |
 | `zgrade.glb` | From outside: the big office, empty and for sale (its giant toilet on the roof and warning lights come back when Gordan buys it, `BIG_OFFICE_BOUGHT` in `landmarks.py`), the boss's small one-room office as small as the room inside, with the same side windows, the post office and the pub "Kod pune bešike" (green wooden front, warm windows, awnings, barrels, a hanging beer mug) | 27 December 2026, pub added 28 December 2026, small office and the big one for sale 29 December 2026 |
 | `pab.glb` | Inside of the pub: bar with four beer taps and a bottle cooler, half doors at its ends, back bar with bottles and a mirror, chalk menu board, bar stools, two round tables, a high table, dartboard, barrels, beams, a closed toilet door, coat hooks | 28 December 2026 |
+| `splav.glb` | The raft from outside: a wooden deck on three floats, railings with life rings, the women's cabin (its inside is `wc_splav.glb`) and the men's cabin with a board nailed across its door, a bar with bottles and a cooler under a striped roof with a board for the name, three tables with umbrellas, bar stools, light bulbs on wires, a flag, plants, a bench, the gangway up to the sea wall and the steps with an arch on the land. Used in the city and in the raft scene | 29 December 2026 |
+| `wc_splav.glb` | Women's toilet on the raft, the same room as the post office toilet: pink tiles, deck boards, a ship's lamp, a round mirror with bulbs, a shelf with flowers, perfume and towels, a life ring, hooks with a forgotten handbag, a rug, sink, hand dryer, paper holder, brush, bin | 29 December 2026 |
 | `ulica.glb` | Trees, bush, street lamp, bench, bin, hydrant, kiosk, toilet cabin, cloud | 27 December 2026 |
 | `telefon.glb` | Phone. The handset is a separate part | 27 December 2026 |
 | `vrata.glb` | Door leaf with handles. The origin is at the hinge | 27 December 2026 |
@@ -100,3 +102,6 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | `sign_small_office.png` | Placeholder sign of the boss's small office, marked as temporary | Claude Code (`Tools/Textures/signs.py`), 29 December 2026 |
 | `sign_soon.png` | Board in front of the locked bridges | Claude Code (Python script), 27 December 2026 |
 | `sign_pub.png` | Sign on the pub in the city: "KOD PUNE BEŠIKE / PAB · THE FULL BLADDER PUB" | Claude Code (Python script with Pillow, DejaVu Sans Bold), 28 December 2026 |
+| `sign_raft.png` | Board on the raft and over its gangway: "SPLAV ~ RAFT". The raft has no name yet | Claude Code (`Tools/Textures/signs.py`), 29 December 2026 |
+| `sign_wc_women.png` | Women's toilet sign on the raft: "ŽENSKI / WOMEN" with a figure | Claude Code (`Tools/Textures/signs.py`), 29 December 2026 |
+| `sign_wc_men.png` | Men's toilet sign on the raft: "MUŠKI / MEN · NE RADI / OUT OF ORDER" | Claude Code (`Tools/Textures/signs.py`), 29 December 2026 |

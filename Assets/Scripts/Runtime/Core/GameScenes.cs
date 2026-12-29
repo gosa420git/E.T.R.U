@@ -10,6 +10,9 @@ namespace Etru.Core
         public const string PostOffice = "PostOffice";
         public const string Pub = "Pub";
 
+        /// <summary>The raft on the south shore, with the women's toilet.</summary>
+        public const string Raft = "Raft";
+
         /// <summary>The office on the morning before the theatre, with the boss's dirty toilet.</summary>
         public const string BossToilet = "BossToilet";
 

@@ -12,7 +12,7 @@ namespace Etru.EditorTools
 {
     /// <summary>
     /// The city between the jobs. One scene serves every leg of the story: from the office to the post office,
-    /// from there to the pub, and from the pub towards the raft. <see cref="Journey"/> picks the leg.
+    /// from there to the pub, and from the pub to the raft. <see cref="Journey"/> picks the leg.
     /// </summary>
     internal static class CityBuilder
     {
@@ -29,6 +29,7 @@ namespace Etru.EditorTools
             BuildOffice(island);
             Transform post = BuildPost(island);
             Transform pub = BuildPub(island);
+            Transform raft = BuildRaft(island);
 
             Vector2 officeFront = CityPlan.OfficeFront;
             // On the right side of the street in front of the office, ready to go west.
@@ -36,7 +37,8 @@ namespace Etru.EditorTools
             Interactable vanDoors = FirstPersonBuilder.MakeInteractable(van.gameObject, "use.van", isAvailable: true);
             GoalMarker marker = BuildMarker();
 
-            SceneSystems systems = SceneSystems.Build(MissionScenes.MissionTexts, MissionScenes.CleaningTexts);
+            SceneSystems systems = SceneSystems.Build(
+                MissionScenes.MissionTexts, MissionScenes.CleaningTexts, MissionScenes.RaftTexts);
             SceneParts.Assign(systems.Input.gameObject.AddComponent<ShadowRange>(),
                 ("settings", LoadSettings<ShadowSettings>("CityShadows")));
 
@@ -46,7 +48,7 @@ namespace Etru.EditorTools
 
             Transform postParking = BuildParking(island, LaneBefore(CityPlan.PostFront));
             Transform pubParking = BuildParking(island, LaneBefore(CityPlan.PubFront));
-            Transform raftParking = BuildParking(island, CityPlan.RaftParking);
+            Transform raftParking = BuildParking(island, CityPlan.RaftParking, 90f);
             CityDestination[] destinations =
             {
                 BuildDestination("Way To The Post Office", Journey.Leg.ToPostOffice, island,
@@ -59,9 +61,13 @@ namespace Etru.EditorTools
                     "objective.drivePub", "objective.pubDoor", "PubDeparture", "PubArrival"),
                 BuildDestination("Way To The Raft", Journey.Leg.ToRaft, island,
                     LegStart(island, CityPlan.PubFront, 180f, LaneBefore(CityPlan.PubFront), West),
-                    raftParking, null, string.Empty, IslandBuilder.ToWorld(CityPlan.RaftShore, 3f),
-                    "objective.driveRaft", "objective.raftSoon", "RaftDeparture", "RaftArrival")
+                    raftParking, RaftGate(raft), GameScenes.Raft, raft.TransformPoint(RaftModel.GateCentre + Vector3.up * 2f),
+                    "objective.driveRaft", "objective.raftGate", "RaftDeparture", "RaftArrival")
             };
+            // He has to hold it from the pub to the raft.
+            SceneParts.Assign(destinations[2],
+                ("hold", SceneParts.Load<HoldSettings>("Assets/Data/Mission/RaftHold.asset")),
+                ("leak", FirstPersonBuilder.Dialogue("RaftLeak")));
 
             var missionObject = new GameObject("City Mission");
             FirstPersonPlay play = FirstPersonBuilder.BuildPlay(missionObject, systems, walker);
@@ -80,7 +86,7 @@ namespace Etru.EditorTools
             FirstPersonBuilder.BuildHud(play, systems, "city.start");
             // Below the pause screen of the mission display.
             SceneParts.Hud<RouteHud>("Route HUD", null, "Assets/UI/RouteHud.uxml", 0,
-                ("play", play), ("ride", ride), ("van", van), ("marker", marker), ("localizer", systems.Localizer));
+                ("play", play), ("mission", missionObject.GetComponent<CityMission>()), ("ride", ride), ("van", van), ("marker", marker), ("localizer", systems.Localizer));
         }
 
         /// <summary>Where he stands on the sidewalk after he came out of a door.</summary>
@@ -190,6 +196,31 @@ namespace Etru.EditorTools
             return pub;
         }
 
+        /// <summary>
+        /// The raft lies in the sea at the end of the street down to the shore, with its gangway up to the sea wall.
+        /// Its origin is the toilet of the women's cabin, as in Raft.unity.
+        /// </summary>
+        private static Transform BuildRaft(Transform island)
+        {
+            Transform raft = SceneParts.Child("Raft", island,
+                IslandBuilder.ToWorld(CityPlan.RaftOrigin, -RaftModel.GroundHeight)).transform;
+            raft.localRotation = Quaternion.Euler(0f, CityPlan.RaftTurn, 0f);
+            GameObject model = TownModels.Place(RaftModel.File, RaftModel.Part, raft, Vector3.zero, Quaternion.identity);
+            TownModels.Block(model, new Vector3(0f, 1.4f, (RaftModel.Front + RaftModel.Back) * 0.5f),
+                new Vector3(RaftModel.Right - RaftModel.Left, 2.8f, RaftModel.Back - RaftModel.Front));
+            SceneParts.Sign("SignRaft", raft, RaftModel.BarSign, 0f, RaftModel.BarSignSize);
+            SceneParts.Sign("SignRaft", raft, RaftModel.GateSign, 0f, RaftModel.GateSignSize);
+            return raft;
+        }
+
+        /// <summary>The arch over the steps to the gangway. Going through it leads onto the raft.</summary>
+        private static Interactable RaftGate(Transform raft)
+        {
+            GameObject gate = SceneParts.Child("Gate", raft, RaftModel.GateCentre, typeof(BoxCollider));
+            gate.GetComponent<BoxCollider>().size = new Vector3(1.8f, 2.4f, 0.4f);
+            return FirstPersonBuilder.MakeInteractable(gate, "use.raftGate", isAvailable: false);
+        }
+
         /// <summary>A building with a door in the middle of its south side. Its origin is on the doorstep.</summary>
         /// <param name="size">Its walls, as in Tools/Models/etru_models/landmarks.py.</param>
         private static Transform BuildHouse(string name, Transform island, Vector2 front, Vector3 size)
@@ -206,10 +237,12 @@ namespace Etru.EditorTools
         }
 
         /// <summary>A painted frame on the road. The marker floats above its middle.</summary>
-        private static Transform BuildParking(Transform island, Vector2 centre)
+        /// <param name="turn">0 for a frame along a road from west to east, 90 along a road from north to south.</param>
+        private static Transform BuildParking(Transform island, Vector2 centre, float turn = 0f)
         {
             var paint = new FlatMesh();
-            var half = new Vector2(3f, 1.5f);
+            bool isAlongNorth = Mathf.Approximately(turn, 90f);
+            var half = isAlongNorth ? new Vector2(1.5f, 3f) : new Vector2(3f, 1.5f);
             var corner = new Vector2(half.x, -half.y);
             paint.Strip(centre - half, centre - corner, 0.1f);
             paint.Strip(centre - corner, centre + half, 0.1f);

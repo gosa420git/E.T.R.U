@@ -50,6 +50,20 @@
     font-size: 24px;
 }
 
+.hold {
+    margin-top: 10px;
+    padding: 4px 16px;
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: rgb(247, 209, 58);
+    background-color: rgba(20, 24, 30, 0.7);
+    border-radius: 12px;
+}
+
+.hold--leaking {
+    color: rgb(255, 120, 90);
+}
+
 .hidden {
     display: none;
 }

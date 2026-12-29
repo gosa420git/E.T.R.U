@@ -232,9 +232,6 @@ MonoBehaviour:
   - key: objective.driveRaft
     serbian: "odvezi se do splava na ju\u017enoj obali"
     english: "drive to the raft on the south shore"
-  - key: objective.raftSoon
-    serbian: "splav sti\u017ee uskoro, ovde se igra zasad zavr\u0161ava"
-    english: "the raft is coming soon, for now the game ends here"
   - key: objective.beer
     serbian: "naru\u010di pivo na \u0161anku"
     english: "order a beer at the bar"
@@ -347,5 +344,5 @@ MonoBehaviour:
     serbian: "Splav je na ju\u017enoj obali. Be\u0161ika puna, idemo."
     english: "The raft is on the south shore. Bladder full, let's go."
   - key: raftArrival.1
-    serbian: "Splav jo\u0161 nije usidren. Ovaj deo igre sti\u017ee uskoro."
-    english: "The raft isn't moored yet. This part of the game is coming soon."
+    serbian: "Evo splava. Gazda ka\u017ee da je \u017eenski WC u katastrofalnom stanju."
+    english: "Here's the raft. The boss says the women's toilet is a disaster."

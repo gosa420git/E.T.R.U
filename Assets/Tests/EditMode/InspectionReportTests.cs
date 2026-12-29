@@ -48,6 +48,21 @@ namespace Etru.Tests
         }
 
         [Test]
+        public void Late_CrossesOutTimeAndTakesThePoints()
+        {
+            ScoreRules rules = ScoreRules.Default;
+            rules.latePenalty = 20;
+            InspectionReport report = InspectionReport.Create(
+                new CleaningScore(rules, 1f, new MissTracker(), isLate: true), FinishReason.Clean, Rules);
+
+            ReportRow time = report.Rows.Single(row => row.LabelKey == "report.time");
+            Assert.That(time.IsPassed, Is.False);
+            Assert.That(time.Points, Is.EqualTo(-20));
+            Assert.That(report.Rows.Sum(row => row.Points), Is.EqualTo(report.Total));
+            Assert.That(report.Verdict, Is.EqualTo(Verdict.Passed));
+        }
+
+        [Test]
         public void OutOfTime_CrossesOutTimeAndCleaning()
         {
             InspectionReport report = Report(0.4f, 0f, FinishReason.OutOfTime);

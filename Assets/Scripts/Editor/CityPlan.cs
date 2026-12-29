@@ -18,6 +18,9 @@ namespace Etru.EditorTools
         private const float EastStreet = 72f;
         private const float OfficeStreet = -80f;
         private const float SouthStreet = -124f;
+        /// <summary>The short street from the south ring road down to the raft.</summary>
+        private const float RaftStreet = 56f;
+        private const float RaftStreetEnd = -180f;
 
         public static readonly Vector2[] Shore =
         {
@@ -45,7 +48,9 @@ namespace Etru.EditorTools
             },
             // Ways to the bridges.
             new Vector2[] { new(-20f, 104f), new(-20f, 197f) },
-            new Vector2[] { new(-293f, 60f), new(-327f, 60f) }
+            new Vector2[] { new(-293f, 60f), new(-327f, 60f) },
+            // Down to the raft.
+            new Vector2[] { new(RaftStreet, SouthStreet), new(RaftStreet, RaftStreetEnd) }
         };
 
         public static readonly Vector2 Roundabout = new(229f, 104f);
@@ -66,9 +71,22 @@ namespace Etru.EditorTools
         public static readonly Vector2 PostFront = new(-94f, RoadHalfWidth + SidewalkWidth);
         public static readonly Vector2 PubFront = new(107f, RoadHalfWidth + SidewalkWidth);
 
-        /// <summary>On the south part of the ring road, above the shore where the raft will lie.</summary>
-        public static readonly Vector2 RaftParking = new(50f, SouthStreet - LaneOffset);
-        public static readonly Vector2 RaftShore = new(56f, SouthStreet - RoadHalfWidth - SidewalkWidth - 4f);
+        /// <summary>At the end of the street down to the raft. The frame lies along the street.</summary>
+        public static readonly Vector2 RaftParking = new(RaftStreet, RaftStreetEnd + 4f);
+
+        /// <summary>Where the gangway of the raft meets the sea wall, and the way from there out to sea.</summary>
+        private static readonly (Vector2 point, Vector2 outward) RaftShore = SouthShoreAt(RaftStreet);
+        public static readonly Vector2 RaftGate = RaftShore.point;
+        public static readonly Vector2 RaftOutward = RaftShore.outward;
+
+        /// <summary>
+        /// The origin of the raft model (Tools/Models/etru_models/raft.py): its toilet. The gangway reaches
+        /// 18 m from it to the wall, and the deck lies 1.3 m below the ground.
+        /// </summary>
+        public static readonly Vector2 RaftOrigin = RaftGate + RaftOutward * RaftModel.GangwayReach;
+
+        /// <summary>The turn of the raft in degrees: its front, with the gangway, looks back at the island.</summary>
+        public static readonly float RaftTurn = Mathf.Atan2(RaftOutward.x, RaftOutward.y) * Mathf.Rad2Deg;
 
         /// <summary>Their fronts look to the south, like the office and the post office.</summary>
         public static readonly Vector2[] Kiosks = { new(-56f, 10.4f), new(57f, OfficeStreet + 10.4f) };
@@ -83,7 +101,7 @@ namespace Etru.EditorTools
             (new Vector2(107f, 20f), 15f),   // Pub
             (new Vector2(229f, 60f), 18f),   // House
             (new Vector2(-105f, -90f), 18f), // Theatre
-            (new Vector2(56f, -152f), 14f),  // The way down to the raft
+            (new Vector2(RaftStreet, RaftStreetEnd - 6f), 10f), // In front of the raft
             (Kiosks[0], 3f), (Kiosks[1], 3f),
             (ToiletCabins[0], 1.5f), (ToiletCabins[1], 1.5f)
         };
@@ -145,6 +163,32 @@ namespace Etru.EditorTools
             }
 
             return isInside;
+        }
+
+        /// <summary>The point of the south shore straight below x, and the way out to sea from there.</summary>
+        private static (Vector2 point, Vector2 outward) SouthShoreAt(float x)
+        {
+            for (int i = 0; i < Shore.Length; i++)
+            {
+                Vector2 a = Shore[i];
+                Vector2 b = Shore[(i + 1) % Shore.Length];
+                if (a.y > 0f || b.y > 0f || (a.x - x) * (b.x - x) > 0f)
+                {
+                    continue;
+                }
+
+                Vector2 way = (b - a).normalized;
+                var outward = new Vector2(way.y, -way.x);
+                // The sea lies on the side away from the middle of the island.
+                if (outward.y > 0f)
+                {
+                    outward = -outward;
+                }
+
+                return (Vector2.Lerp(a, b, (x - a.x) / (b.x - a.x)), outward);
+            }
+
+            return (new Vector2(x, RaftStreetEnd - 15f), Vector2.down);
         }
 
         public static IEnumerable<(Vector2 from, Vector2 to)> Segments(Vector2[] road)

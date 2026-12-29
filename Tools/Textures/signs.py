@@ -1,4 +1,4 @@
-"""Draws the signs of the small office and of the big office that is for sale. Run it from any folder:
+"""Draws the signs of the small office, the big office that is for sale and the raft. Run it from any folder:
 
     python Tools/Textures/signs.py
 
@@ -47,6 +47,63 @@ def for_sale():
     image.save(FOLDER / "sign_for_sale.png")
 
 
+def raft():
+    """The board over the bar and over the gangway. The raft has no name yet, so it only says what it is."""
+    navy, cream = (31, 63, 102), (246, 240, 224)
+    image, draw = board((1024, 256), navy, cream)
+    centred(draw, 30, "SPLAV", 120, cream)
+    centred(draw, 168, "~  RAFT  ~", 50, (247, 209, 58))
+    image.save(FOLDER / "sign_raft.png")
+
+
+def _woman(draw, x, y, scale, fill):
+    """A plain figure in a dress, as on toilet doors."""
+    r = 26 * scale
+    draw.ellipse((x - r, y, x + r, y + 2 * r), fill=fill)
+    top = y + 2 * r + 8 * scale
+    draw.polygon([(x - 18 * scale, top), (x + 18 * scale, top), (x + 48 * scale, top + 110 * scale),
+                  (x - 48 * scale, top + 110 * scale)], fill=fill)
+    for side in (-1, 1):
+        draw.rectangle((x + side * 16 * scale - 8 * scale, top + 110 * scale, x + side * 16 * scale + 8 * scale,
+                        top + 150 * scale), fill=fill)
+
+
+def _man(draw, x, y, scale, fill):
+    r = 26 * scale
+    draw.ellipse((x - r, y, x + r, y + 2 * r), fill=fill)
+    top = y + 2 * r + 8 * scale
+    draw.rounded_rectangle((x - 34 * scale, top, x + 34 * scale, top + 90 * scale), radius=14 * scale, fill=fill)
+    for side in (-1, 1):
+        draw.rectangle((x + side * 17 * scale - 11 * scale, top + 86 * scale, x + side * 17 * scale + 11 * scale,
+                        top + 150 * scale), fill=fill)
+
+
+def wc_women():
+    """Over the door of the women's toilet on the raft."""
+    pink, white = (214, 74, 120), (255, 255, 255)
+    image, draw = board((512, 256), pink, white)
+    _woman(draw, 110, 30, 0.95, white)
+    face = font(64)
+    draw.text((200, 52), "ŽENSKI", font=face, fill=white)
+    draw.text((200, 140), "WOMEN", font=font(52), fill=white)
+    image.save(FOLDER / "sign_wc_women.png")
+
+
+def wc_men():
+    """Over the door of the men's toilet on the raft, which is out of order."""
+    blue, white, red = (36, 86, 150), (255, 255, 255), (200, 45, 40)
+    image, draw = board((512, 256), blue, white)
+    _man(draw, 100, 26, 0.9, white)
+    draw.text((172, 40), "MUŠKI / MEN", font=font(38), fill=white)
+    draw.rounded_rectangle((170, 108, 490, 222), radius=16, fill=red)
+    draw.text((188, 118), "NE RADI", font=font(42), fill=white)
+    draw.text((188, 170), "OUT OF ORDER", font=font(30), fill=white)
+    image.save(FOLDER / "sign_wc_men.png")
+
+
 if __name__ == "__main__":
     small_office()
     for_sale()
+    raft()
+    wc_women()
+    wc_men()
