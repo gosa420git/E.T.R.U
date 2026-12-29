@@ -7,7 +7,7 @@ namespace Etru.EditorTools
     internal static class IslandBuilder
     {
         // Everything is flat for the wheels. Only the drawing has small steps, so nothing flickers.
-        private const float GroundHeight = -0.06f;
+        public const float GroundHeight = -0.06f;
         private const float MeadowHeight = -0.045f;
         public const float SidewalkHeight = -0.03f;
         private const float KerbHeight = -0.015f;
@@ -27,6 +27,7 @@ namespace Etru.EditorTools
             BuildRoads(island);
             BuildSeaWall(island);
             BuildBridges(island);
+            HomeStreetBuilder.Build(island);
             StreetBuilder.Build(island, BuildHouses(island));
             return island;
         }
@@ -191,6 +192,7 @@ namespace Etru.EditorTools
             Transform houses = SceneParts.Child("Houses", island, Vector3.zero).transform;
             var random = new System.Random(HouseSeed);
             var taken = new List<(Vector2 centre, float radius)>(CityPlan.FreeLots);
+            taken.AddRange(HomeStreetBuilder.Lots);
             int last = -1;
 
             foreach (Vector2[] road in CityPlan.Roads)

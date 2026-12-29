@@ -4,6 +4,16 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-29 – Gordanova kuća i kružni tok sa blagom aluzijom na Grove Street (Claude Duet, sesija iz oblaka)
+- Goša: kružni tok gde je Gordanova kuća treba blago da podseća na Grove Street iz GTA San Andreas, kao easter egg, ne replika; kuća da liči na CJ-evu. Reference (8 slika) su u kanalu, u repo nije ušlo ništa iz njih: sve je napravljeno u kodu, u stilu grada.
+- Kuća (deo „Gordan House“): stara drvena kuća na sprat (daske sa tamnim fugama, ponegde svetlija daska), krov na četiri vode od škriljca sa malim krovnim prozorom, garaža levo sa roletnom, zakucan prozor dole levo, zelena ulazna vrata sa krovićem (jedina zelena stvar, to je aluzija), stepenice do trema sa balustradom desno, niska tamna drvena ograda, staza i prilaz garaži, kanta i džak, stara klima i satelitska antena, i stara WC šolja puna cveća u dvorištu. Iza kuće dve palme koje se vide preko krova.
+- Ulica oko kružnog toka: četiri bungalova okrenuta ka toku (dva sa tremom na stubovima, dva sa nadstrešnicom za auto), palme oko toka i tri na travi u sredini, osam uličnih lampi po trotoaru toka. Kuća stoji južno od toka (broj 1 na mapi), lice ka toku; plac (229, 60) je već bio slobodan.
+- Kod: novi `Editor/HomeStreetBuilder.cs` (sve brojeve rasporeda ima on), poziva ga `IslandBuilder.Build`; `IslandBuilder.BuildHouses` sada čuva i placeve kuće, bungalova i palmi (`HomeStreetBuilder.Lots`), pa obične kuće i drveće ne ulaze tu. `IslandBuilder.GroundHeight` je postao public. Kuća, bungalovi, palme i lampe imaju kolajdere (ograda kao tanki zidovi), put i trotoar toka ostaju slobodni za vožnju. Raspored običnih kuća na kraju severne ulice se menja, jer tu sada stoje bungalovi.
+- Model (bpy 5.3.1, `python Tools/Models/build.py home_street`): `Tools/Models/etru_models/home_street.py` → `Assets/Art/Models/kuca_gordan.glb` (delovi „Gordan House“, „Bungalow 1–4“, „Palm Tall“, „Palm Short“). Ishodište kuće je sredina prednje ograde.
+- Za sada samo spolja: vrata se ne otvaraju, nema vožnje do kuće ni sobe sa krevetom. Posle splava kartica i dalje kaže da Gordan ide kući da spava i igra ide na jutro pred pozorište (zapisano u `BACKLOG.md`).
+- Unity i dotnet ne postoje u oblaku: kod nije preveden ni pokrenut, scene nisu pravljene. Renderi iz Blendera: `etru/design/kuca/` u kanalu.
+- Posle Pull-a: **E.T.R.U > 1. Create Mission Scenes** (grad je nov).
+
 ## 2026-12-29 – Misija na splavu (Claude Duet, sesija iz oblaka)
 - Goša: posle paba ide splav; po planu splav → meksički štand → pozorište → UI i meniji. Goša (u toku rada): splav mora biti uz vodu na ivici ostrva, do njega mora voditi put, ne kod kružnog toka (tu će biti Gordanova kuća). Urađeno tako: južna obala, broj 5 na mapi.
 - Grad: nova kratka ulica od južnog dela obilaznice do obale (`CityPlan.RaftStreet` x 56, do y -180), parking na njenom kraju (okvir okrenut duž ulice, `BuildParking(..., 90)`), slobodan plac ispred splava. Splav leži u moru, okrenut ka ostrvu, a most se penje do zida obale (`CityPlan.RaftGate`, `RaftOrigin`, `RaftTurn`, računa se iz linije obale). Na kopnu stepenice i luk sa natpisom; E na luk vodi na splav. Put ka splavu više se ne završava ciljem „uskoro“. Raspored kuća na jugu se malo menja zbog nove ulice.

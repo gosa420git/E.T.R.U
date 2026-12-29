@@ -18,7 +18,7 @@ Ideas the author asked for that are not built yet.
 ## City and driving, next step
 
 - Traffic, pedestrians, traffic lights and the police patrol.
-- House, theatre and the boardwalk. Their lots are still empty (`CityPlan.FreeLots`). The pub and the raft are built.
+- Theatre and the boardwalk. Their lots are still empty (`CityPlan.FreeLots`). The pub, the raft and Gordan's house (from outside, `HomeStreetBuilder`) are built.
 - At a red light Gordan squirms and hints that the player could run it (needs traffic lights first).
 - Engine, brakes and crash sounds.
 
@@ -41,7 +41,7 @@ The author's idea, still to be worked out:
 
 ## Raft, next step
 
-- The house (gajba) between the raft and the next morning: now the card after the raft says that Gordan goes home to sleep, and the morning before the theatre follows (`RaftMission`).
+- The house (gajba) between the raft and the next morning: now the card after the raft says that Gordan goes home to sleep, and the morning before the theatre follows (`RaftMission`). The house stands at the roundabout (`HomeStreetBuilder`, `kuca_gordan.glb`), but only from outside: no drive home, no door that opens, no room with a bed yet.
 - Voices and sounds: the woman's scream, the door, the music and the guests on the raft.
 - The woman could be animated (a wave of the arms) when she screams. Now she stands still in the door.
 - Numbers to try out: the time on the way (`Data/Mission/RaftHold.asset`, 50 s, then 5 ml/s down to 150 ml) and the time in the toilet (`Data/Cleaning/RaftToiletRules.asset`, 90 s, the woman costs 20 points).
