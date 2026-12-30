@@ -19,6 +19,8 @@ namespace Etru.EditorTools
         private const float DoorHeight = 2.1f;
         private const float WomanHeight = 1.68f;
         private const float ShoreWall = -RaftModel.GangwayReach;
+        /// <summary>In the toilet he only sees the room and, through the door, the deck.</summary>
+        private const float CleaningViewDistance = 40f;
 
         /// <summary>The woman spends the evening at the right railing and looks at the river.</summary>
         private static readonly Vector3 WomanSpot = new(6.2f, 0f, -7.9f);
@@ -39,7 +41,9 @@ namespace Etru.EditorTools
                 MissionScenes.MissionTexts, MissionScenes.CleaningTexts, MissionScenes.RaftTexts);
             CleaningRig cleaning = CleaningRigBuilder.Build(systems, ToiletJob.Raft);
             // The door stands open behind him when she comes in, so the outside has to look like outside.
+            // A short view keeps the depth of the floor and the stains precise, so nothing flickers.
             CityLightBuilder.ShowOutdoors(cleaning.View, 0.05f);
+            cleaning.View.farClipPlane = CleaningViewDistance;
 
             // He has just come down the gangway.
             Walker walker = FirstPersonBuilder.BuildWalker(new Vector3(0f, 0f, RaftModel.Front + 1.2f), 0f);

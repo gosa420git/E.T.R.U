@@ -4,6 +4,13 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-30 – Pod u ženskom WC-u na splavu više ne treperi (Claude Duet, sesija iz oblaka)
+- Goša (proba u Unityju): pod u WC-u splava treperi dok se pomera miš i preko daski se vide čudne mrlje.
+- Uzrok: daske palube iz `splav.glb` prolazile su i ispod ženske kabine, na istoj visini (y 0) kao pod sobe iz `wc_splav.glb`. Dve površine na istom mestu se bore za piksel (z-fighting), pa su se kroz teksturu videle ravne smeđe daske palube.
+- Popravka: `raft.py` seče daske palube na zidovima ženske kabine (unutra više nema daski palube; provereno: 0 površina na visini poda unutar kabine). `splav.glb` ponovo napravljen (bpy 5.3.1, `python Tools/Models/build.py raft`).
+- `RaftBuilder`: kamera čišćenja na splavu ponovo vidi samo 40 m (bila je 700 m zbog neba), da dubina poda i mrlja ostane precizna.
+- Posle Pull-a: **E.T.R.U > 7. Create Raft Scene Only** (ili 1. Create Mission Scenes). Splav u gradu koristi isti model, pa i grad dobija novu verziju sam.
+
 ## 2026-12-29/30 – Misija u pozorištu i kraj prologa (Claude Duet, sesija iz oblaka)
 - Goša: treća misija je pozorište; posle čišćenja ide ekran da je prolog završen i da Gordan od sada skuplja novac za svoju firmu. Naklon na sceni se NE pravi sada, nego kasnije uz ostale filmske scene (mesto za njega je `TheatreMission.EndPrologue`).
 - Grad: pozorište (6 na mapi) stoji na zapadnoj strani zapadne ulice, lice ka ulici i parkingu (`CityPlan.TheatreFront` -78,5/-95, `TheatreTurn` -90; plac u `FreeLots` pomeren na zgradu, pa se raspored par kuća na zapadnoj ulici menja). Natpis `SignTheatre` na frizu. Put od štanda se sada završava vratima pozorišta (`use.theatreDoor`, `objective.theatreDoor`) i vodi u scenu `Theatre`; „pozorište stiže uskoro“ je obrisano, `theatreArrival.1` izmenjen.

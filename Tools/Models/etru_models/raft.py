@@ -47,9 +47,19 @@ def _deck():
     tones = [colour(c) for c in ("a8764a", "9c6a3f", "b07e52", "8f5f37")]
     width = 0.3
     count = round((RIGHT - LEFT) / width)
+    left, right, front, back = CABIN
+    gap = 0.015
     for k in range(count):
-        x = LEFT + width * (k + 0.5)
-        parts.append(box((x, -0.06, (FRONT + BACK) / 2), (width - 0.015, 0.12, BACK - FRONT), tones[k % 4], 0))
+        x0, x1 = LEFT + width * k, LEFT + width * (k + 1) - gap
+        # The women's cabin has its own floor (raft_toilet.py) at the same height. Boards under it would show
+        # through it and flicker, so they stop at its walls. Outside the walls a board stays whole.
+        pieces = [(x0, x1, FRONT, BACK)]
+        a, b = max(x0, left), min(x1, right)
+        if a < b:
+            pieces = [(x0, a, FRONT, BACK), (b, x1, FRONT, BACK), (a, b, FRONT, front), (a, b, back, BACK)]
+        for p0, p1, z0, z1 in pieces:
+            if p1 - p0 > 1e-3 and z1 - z0 > 1e-3:
+                parts.append(box(((p0 + p1) / 2, -0.06, (z0 + z1) / 2), (p1 - p0, 0.12, z1 - z0), tones[k % 4], 0))
     # The frame under the boards, painted blue all around.
     blue = colour(BLUE)
     for z in (FRONT, BACK):
