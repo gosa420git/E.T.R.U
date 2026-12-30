@@ -5,6 +5,7 @@ stands empty and is for sale. Gordan buys it in the full game, and then the gian
 """
 import math
 
+from . import entrance
 from .kit import ball, box, join, lathe, reset, rounded, tube
 from .motorcycle import Look, motorcycle
 from .town import (Face, awning, blob, colour, cooler, door, finish, flat_roof, glass, glow, neon, rod, sides, solid,
@@ -101,7 +102,8 @@ def _small_office():
     frame, teal = colour(CREAM), colour(TEAL)
     parts = walls(w, d, h, colour("e9dcc2"), colour("7f8c84"), 1.1, middle)
     parts += flat_roof(w, d, h, teal, middle)
-    parts += door(front, 0, frame, colour(BLUE), 1.0, 2.15)
+    parts += entrance.town(front, 0, "office", colour, glass, glow)
+    parts.append(front.box(0, 0.05, (1.45, 0.1, 0.45), colour("cfc6b4")))
     # The frame around the sign.
     parts.append(front.box(0, 2.68, (3.1, 0.68, 0.04), colour("2b2b2b")))
     for face, (z0, z1, y0, y1), turn in ((left, ROOM_WINDOW_LEFT, -1), (right, ROOM_WINDOW_RIGHT, 1)):
@@ -142,7 +144,7 @@ def _post_office():
     frame, blue, yellow = colour(CREAM), colour(BLUE), colour(YELLOW)
     parts = walls(w, d, h, colour("f3e4c8"), blue, 1.0, middle)
     parts += flat_roof(w, d, h, blue, middle)
-    parts += _entrance(front, blue)
+    parts += entrance.town(front, 0, "post", colour, glass, glow)
     parts += awning(front, 0, 3.15, 4.4, yellow, blue, 1.5, 0.4)
     parts.append(front.box(0, 4.6, (10.5, 3.0, 0.04), blue))
     for side in (-1, 1):
@@ -209,7 +211,7 @@ def _pub():
         parts.append(face.wall(length, 3.3, h, colour(MOTO_BRICK)))
         parts.append(face.box(0, 3.3, (length + 0.12, 0.14, 0.06), steel))
     parts += flat_roof(w, d, h, steel, middle)
-    parts += _moto_entrance(front)
+    parts += entrance.town(front, 0, "pub", colour, glass, glow)
     # The frame around the sign, with a red neon line round it.
     parts.append(front.box(0, 4.2, (8.9, 2.9, 0.03), steel))
     parts.append(front.box(0, 4.2, (8.5, 2.5, 0.04), colour("2b2b2b")))
@@ -236,19 +238,6 @@ def _pub():
         look = Look(frame=steel, tank=colour(tank), chrome=chrome, tyre=colour("1b1b1c"), seat=colour("231c18"),
                     lamp=glow(), tail=colour("d8412f"), engine=colour("5a5e62"))
         parts.append(motorcycle((x, 0.02, BIKE_Z), turn, look, lean=-8))
-    return parts
-
-
-def _moto_entrance(front):
-    """The same 1.8 m wide door as the others, in black steel with chrome handles."""
-    steel, black, chrome = colour("2d2f33"), colour("1f1e1d"), colour("c9ced2")
-    parts = [front.box(x, 1.25, (0.18, 2.6, 0.16), steel) for x in (-1.0, 1.0)]
-    parts.append(front.box(0, 2.5, (2.18, 0.2, 0.16), steel))
-    for x in (-0.45, 0.45):
-        parts.append(front.box(x, 1.2, (0.88, 2.4, 0.07), black))
-        parts.append(front.box(x, 1.65, (0.6, 1.1, 0.02), glass(), 0.07))
-        parts.append(front.box(x, 0.5, (0.6, 0.6, 0.03), steel, 0.07))
-        parts.append(front.box(x * 0.22, 1.1, (0.05, 0.5, 0.08), chrome, 0.07))
     return parts
 
 

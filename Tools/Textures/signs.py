@@ -222,6 +222,68 @@ def theatre_posters():
             "POZORIŠTE · THEATRE")
 
 
+# Serbian number plates, one atlas for the van and the moto pub. NumberPlates.cs reads the same order and cells:
+# two columns of 512 x 128 pixels, each plate 512 x 108 (about 520 x 110 mm) at the top of its cell, 10 pixels down.
+PLATES = [("BG", "112-WC"), ("NS", "245-KL"), ("NI", "781-AB"), ("KG", "1532-ŽT"), ("BG", "1974-MZ"),
+          ("SU", "333-ČP"), ("ZR", "605-DT"), ("ČA", "228-ŠN")]
+PLATE_CELL, PLATE_SIZE, PLATE_TOP = (512, 128), (512, 108), 10
+
+
+def _condensed(text, size, fill, squeeze=0.78):
+    """Text a little narrower than the font, like the letters on a plate. Also gives where to put its top so that the
+    capital letters sit in the middle of a plate 108 pixels high, with or without a caron."""
+    face = font(size)
+    ascent, descent = face.getmetrics()
+    layer = Image.new("RGBA", (int(face.getlength(text)) + 4, ascent + descent + 4), (0, 0, 0, 0))
+    ImageDraw.Draw(layer).text((2, 2), text, font=face, fill=fill)
+    _, cap_top, _, cap_bottom = face.getbbox("H")
+    top = (PLATE_SIZE[1] - (cap_bottom - cap_top)) // 2 - cap_top - 2
+    return layer.resize((max(1, int(layer.width * squeeze)), layer.height), Image.LANCZOS), top
+
+
+def _shield(draw, x, y, scale):
+    """The coat of arms, simplified: a red shield with a white cross and a little crown over it."""
+    w, h = 26 * scale, 32 * scale
+    draw.polygon([(x - w / 2, y), (x + w / 2, y), (x + w / 2, y + h * 0.6), (x, y + h), (x - w / 2, y + h * 0.6)],
+                 fill=(200, 30, 40), outline=(120, 20, 25))
+    draw.rectangle((x - 2.2 * scale, y + 4 * scale, x + 2.2 * scale, y + h - 6 * scale), fill=(255, 255, 255))
+    draw.rectangle((x - w / 2 + 4 * scale, y + 11 * scale, x + w / 2 - 4 * scale, y + 15 * scale), fill=(255, 255, 255))
+    draw.polygon([(x - 9 * scale, y - 2 * scale), (x - 9 * scale, y - 9 * scale), (x - 4.5 * scale, y - 5 * scale),
+                  (x, y - 11 * scale), (x + 4.5 * scale, y - 5 * scale), (x + 9 * scale, y - 9 * scale),
+                  (x + 9 * scale, y - 2 * scale)], fill=(222, 170, 40))
+
+
+def _plate(city, number):
+    w, h = PLATE_SIZE
+    image = Image.new("RGB", (w, h), (248, 248, 244))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((1, 1, w - 2, h - 2), radius=9, outline=(20, 20, 22), width=4)
+    # The blue band on the left with SRB.
+    draw.rounded_rectangle((5, 5, 50, h - 6), radius=5, fill=(22, 62, 160))
+    srb, _ = _condensed("SRB", 21, (255, 255, 255), 0.85)
+    image.paste(srb, (28 - srb.width // 2, h - 34), srb)
+    ink = (18, 18, 20)
+    letters, top = _condensed(city, 76, ink)
+    image.paste(letters, (60, top), letters)
+    x = 60 + letters.width + 22
+    _shield(draw, x, 32, 1.2)
+    draw.text((x - 12, 76), city, font=font(15), fill=ink)
+    digits, top = _condensed(number, 76, ink)
+    space = w - 12 - (x + 26)
+    if digits.width > space:
+        digits = digits.resize((space, digits.height), Image.LANCZOS)
+    image.paste(digits, (x + 26 + (space - digits.width) // 2, top), digits)
+    return image
+
+
+def number_plates():
+    atlas = Image.new("RGB", (1024, 1024), (128, 128, 128))
+    for index, (city, number) in enumerate(PLATES):
+        column, row = index % 2, index // 2
+        atlas.paste(_plate(city, number), (column * PLATE_CELL[0], row * PLATE_CELL[1] + PLATE_TOP))
+    atlas.save(FOLDER / "sign_plates.png")
+
+
 if __name__ == "__main__":
     small_office()
     for_sale()
@@ -233,3 +295,4 @@ if __name__ == "__main__":
     pub()
     theatre()
     theatre_posters()
+    number_plates()

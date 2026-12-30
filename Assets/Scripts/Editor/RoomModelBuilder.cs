@@ -28,6 +28,7 @@ namespace Etru.EditorTools
         {
             var model = (GameObject)PrefabUtility.InstantiatePrefab(
                 SceneParts.Load<GameObject>($"Assets/Art/Models/{modelName}.glb"), parent);
+            MirrorBuilder.Fit(model.transform);
             return model.transform;
         }
 

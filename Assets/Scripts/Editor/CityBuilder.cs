@@ -233,6 +233,11 @@ namespace Etru.EditorTools
                 new Vector3(RaftModel.Right - RaftModel.Left, 2.8f, RaftModel.Back - RaftModel.Front));
             SceneParts.Sign("SignRaft", raft, RaftModel.BarSign, 0f, RaftModel.BarSignSize);
             SceneParts.Sign("SignRaft", raft, RaftModel.GateSign, 0f, RaftModel.GateSignSize);
+            // The women's toilet has a swinging door in Raft.unity (RaftBuilder.BuildToiletDoor). From the street the
+            // same door is seen, closed.
+            Transform toiletDoor = SceneParts.Child("Toilet Door", raft,
+                new Vector3(-RaftModel.ToiletDoorWidth * 0.5f, 0f, ToiletRoomBuilder.FrontZ)).transform;
+            RoomModelBuilder.Place("vrata", toiletDoor);
             return raft;
         }
 

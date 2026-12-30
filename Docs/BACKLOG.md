@@ -76,3 +76,12 @@ The author's idea, still to be worked out:
 - Actors: three pedestrians stand on the stage as placeholders, and the audience are pedestrians too. The theatre could get its own Tripo actors (in costume) and an usher.
 - A longer squeeze as an upgrade (the author's idea): `GasRules.maxHoldSeconds`.
 - Numbers to try out when the author plays it: how fast the gas builds (`risePerSecond`), the loudness of the farts and of the hall parts, and the points for a warning (5) and for being thrown out (30).
+
+## Moto pub, later
+
+- Playable billiards: walk up to the pool table and press E to play. Darts the same way (the pub has no dartboard yet).
+- Assets the author makes outside the code: the neon beer mug sign (Nano Banana or ChatGPT), the leather jacket and the scarf on the hooks by the door (Tripo).
+
+## Theatre, assets from the author
+
+- Paintings and sculptures in the foyer, and the coats in the cloakroom behind the counter (Tripo, ChatGPT, Nano Banana).

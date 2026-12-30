@@ -173,7 +173,7 @@ namespace Etru.EditorTools
 
             RoomModelBuilder.Blocker("Cloakroom", blockers, TheatreModel.CloakroomCentre, TheatreModel.CloakroomSize);
             RoomModelBuilder.Blocker("Bust", blockers, TheatreModel.BustCentre, new Vector3(0.6f, 1.6f, 0.6f));
-            RoomModelBuilder.Blocker("Sofa", blockers, TheatreModel.SofaCentre, new Vector3(2.0f, 0.9f, 0.8f));
+            RoomModelBuilder.Blocker("Sofa", blockers, TheatreModel.SofaCentre, new Vector3(1.7f, 0.9f, 0.8f));
         }
 
         private static SwingDoor BuildToiletDoor(Transform inside)

@@ -8,7 +8,7 @@ import math
 
 import bpy
 
-from . import light, room
+from . import entrance, light, room
 from .kit import ball, box, group, join, lathe, panel, reset, rounded, tube
 from .materials import material, paint, planks, plastic, tiles
 from .props import lamp_glow
@@ -22,6 +22,8 @@ TOILET_DOOR = (0.95, 2.1)
 # The doorway from the foyer into the hall, in their shared wall: z from, z to, height.
 HALL_DOOR = (-7.2, -5.6, 2.5)
 STREET_DOOR_X = -1.8
+# The sofa stands between the street door (x -2.75 to -0.85) and the right wall, clear of the carpet.
+SOFA_X, SOFA_WIDTH = 0.78, 1.5
 # The stage: its front edge, height, and the opening of the frame around it (z from, z to, top).
 STAGE_FRONT, STAGE_HEIGHT = 14.6, 0.9
 OPENING = (-7.4, 1.5, 5.4)
@@ -155,17 +157,8 @@ def _runner():
 
 
 def _street_door():
-    """Two tall doors to the street, closed behind him."""
-    z = FOYER["front"] + 0.04
-    wood = material("TheatreDoorWood", "6b3320", 0.45)
-    glass = material("TheatreDoorGlass", "f6e2b6", 0.3, glow="f2d79c", glow_strength=0.8)
-    parts = [box((STREET_DOOR_X, 1.3, z), (1.9, 2.6, 0.06), gold(), 0.01)]
-    for side in (-1, 1):
-        cx = STREET_DOOR_X + side * 0.41
-        parts.append(box((cx, 1.2, z + 0.03), (0.8, 2.36, 0.05), wood, 0.01))
-        parts.append(box((cx, 1.62, z + 0.06), (0.52, 1.0, 0.01), glass, 0))
-        parts.append(box((STREET_DOOR_X + side * 0.07, 1.1, z + 0.08), (0.04, 0.32, 0.04), gold(), 0.01))
-    return join("Street Door", parts)
+    """The doors to the street, closed behind him: the same as the three doors outside (entrance.py, "theatre")."""
+    return join("Street Door", entrance.inside("theatre", STREET_DOOR_X, FOYER["front"], 1, room.bright_glass, 0.0))
 
 
 def _cloakroom():
@@ -195,12 +188,12 @@ def _bust():
 
 
 def _sofa():
-    """A velvet sofa by the front wall, for those who come too early."""
-    x, z = -2.95, FOYER["front"] + 0.5
-    parts = [box((x, 0.25, z), (1.8, 0.4, 0.7), velvet(), 0.06),
-             box((x, 0.7, z - 0.28), (1.8, 0.6, 0.18), velvet(), 0.06),
-             *(box((x + s * 0.92, 0.45, z), (0.16, 0.5, 0.7), velvet(), 0.05) for s in (-1, 1)),
-             *(box((x + s * 0.8, 0.03, z + d * 0.25), (0.06, 0.06, 0.06), gold(), 0.01)
+    """A velvet sofa by the front wall, right of the street door and the carpet, so it hides neither."""
+    x, z, half = SOFA_X, FOYER["front"] + 0.5, SOFA_WIDTH / 2
+    parts = [box((x, 0.25, z), (SOFA_WIDTH, 0.4, 0.7), velvet(), 0.06),
+             box((x, 0.7, z - 0.28), (SOFA_WIDTH, 0.6, 0.18), velvet(), 0.06),
+             *(box((x + s * (half + 0.02), 0.45, z), (0.16, 0.5, 0.7), velvet(), 0.05) for s in (-1, 1)),
+             *(box((x + s * (half - 0.1), 0.03, z + d * 0.25), (0.06, 0.06, 0.06), gold(), 0.01)
                for s in (-1, 1) for d in (-1, 1))]
     return join("Sofa", parts)
 

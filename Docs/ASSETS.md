@@ -110,6 +110,10 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | `telefon.glb` | Phone. The handset is a separate part | 27 December 2026 |
 | `vrata.glb` | Door leaf with handles. The origin is at the hinge | 27 December 2026 |
 
+### Doors and mirrors (30 December 2026)
+- The doors to the street of the post office, the moto pub, the small office and the theatre are drawn once in `Tools/Models/etru_models/entrance.py` and used both by the houses of the town (`zgrade.glb`, `pozoriste.glb`) and by the rooms (`sala_poste.glb`, `pab.glb`, `kancelarija.glb`, `pozoriste_sala.glb`), so they look the same outside and inside. Claude Code with Blender (bpy 5.3.1).
+- `Assets/Shaders/Mirror.shader` and `Assets/Materials/Mirror.mat`: the glass of the mirrors, with the reflection from `PlanarMirror`. Claude Code.
+
 ## Textures (`Assets/Art/Textures/`)
 
 | File | What it is | Made with |
@@ -133,3 +137,4 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | `sign_theatre.png` | Sign on the frieze of the theatre: "POZORIŠTE · THEATRE" in gold on wine red | Claude Code (`Tools/Textures/signs.py`), 29 December 2026 |
 | `sign_theatre_poster.png` | Poster of tonight's play in the theatre toilet and in the foyer: "KRALJ BEZ ŠOLJE / THE KING WITHOUT A TOILET", a comedy in three acts, with the masks of comedy and tragedy. The title is a placeholder | Claude Code (`Tools/Textures/signs.py`), 30 December 2026 |
 | `sign_theatre_poster_next.png` | Poster of the next play in the foyer: "TIŠINA, MOLIM / SILENCE, PLEASE", a drama without words. The title is a placeholder | Claude Code (`Tools/Textures/signs.py`), 30 December 2026 |
+| `sign_plates.png` | Eight Serbian number plates in one picture (blue band with SRB, city, coat of arms, number). BG 112-WC is the van's, the others hang in the moto pub. Made-up numbers, the coat of arms simplified to a red shield with a white cross | Claude Code (`Tools/Textures/signs.py`, Pillow, DejaVu Sans Bold made narrower), 30 December 2026 |

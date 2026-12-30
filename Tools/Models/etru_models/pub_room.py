@@ -1,14 +1,14 @@
 """The moto pub "Kod pune bešike": a bikers' bar with five beers along the back wall and the exit behind the player.
 
 Brick walls over dark panels, a chequered floor, black leather stools, a cruiser on a stand, tyres and number
-plates on the walls, a pool table, an oil drum for a table and neon signs that glow red and blue.
+Serbian number plates on the walls (placed by PubBuilder.cs from sign_plates.png), a pool table, an oil drum for a table and neon signs that glow red and blue.
 """
 import math
 
 import bpy
 import numpy as np
 
-from . import light, room
+from . import entrance, light, room
 from .kit import ball, box, group, join, lathe, panel, reset, rounded, tube
 from .materials import _image, brass, chrome, clear_glass, material, paint, planks, plastic, tiles
 from .motorcycle import Look, motorcycle
@@ -131,7 +131,8 @@ def _walls():
     yield room.floor(LEFT, RIGHT, FRONT, BACK, _checker(), cell=0.1)
     yield join("Ceiling", [panel((LEFT, TOP, BACK), (width, 0, 0), (0, 0, FRONT - BACK),
                                  paint("PubCeiling", "2a2725"), cell=0.25)])
-    door = ((width - DOOR_WIDTH) / 2, (width + DOOR_WIDTH) / 2, -1, DOOR_HEIGHT)
+    exit_width, exit_height = entrance.size("pub")
+    door = ((width - exit_width) / 2, (width + exit_width) / 2, -1, exit_height)
     windows = [(a - FRONT, b - FRONT, low, high) for a, b, low, high in WINDOWS]
     wc_door = (BACK - WC_DOOR_Z - DOOR_WIDTH / 2, BACK - WC_DOOR_Z + DOOR_WIDTH / 2, -1, DOOR_HEIGHT)
     cell = 0.12
@@ -143,7 +144,7 @@ def _walls():
                     upper=upper, edge=edge)
     yield room.wall("Wall Front", (RIGHT, 0, FRONT), (-1, 0, 0), width, TOP, lower, [door], split=SPLIT, cell=cell,
                     upper=upper, edge=edge)
-    yield _door_frame()
+    yield _entrance()
     yield _wc_door()
     for index, window in enumerate(WINDOWS):
         yield room.left_window(LEFT, window, f"Window {index + 1}")
@@ -151,14 +152,9 @@ def _walls():
     yield _duct()
 
 
-def _door_frame():
-    """Black steel round the way out."""
-    half, face = DOOR_WIDTH / 2, FRONT - 0.045
-    return join("Door Frame", [
-        *(box((side * (half + 0.045), DOOR_HEIGHT / 2, face), (0.11, DOOR_HEIGHT, 0.15), _steel(), 0.015)
-          for side in (-1, 1)),
-        box((0, DOOR_HEIGHT + 0.05, face), (DOOR_WIDTH + 0.2, 0.1, 0.15), _steel(), 0.015),
-    ])
+def _entrance():
+    """The way out: the same black steel doors as seen from the street (entrance.py, "pub")."""
+    return join("Entrance", entrance.inside("pub", 0, FRONT, 1, room.bright_glass))
 
 
 def _wc_door():
@@ -223,7 +219,6 @@ def _furniture():
     yield _cue_rack()
     yield _bike_on_stand()
     yield _wall_tyres()
-    yield _number_plates()
     yield _tyre_stack()
     yield _chequered_flag()
     yield _neon_sign()
@@ -539,57 +534,6 @@ def _wall_tyres():
         parts += _tyre((RIGHT - 0.09, 1.6, z), True)
         parts.append(tube([(RIGHT, 1.87, z), (RIGHT - 0.12, 1.87, z)], 0.015, _steel(), 6, 0))
     return join("Wall Tyres", parts)
-
-
-def _plate(centre, inward, colours, seed):
-    """A number plate: a bright plate with a dark frame and blocks for its letters. No real plate.
-
-    inward is the way the plate looks into the room: (0, 0, -1) on the back wall, (-1, 0, 0) on the right one.
-    """
-    background, letters = colours
-    nx, _, nz = inward
-    # To the right as seen from the room.
-    rx, rz = -nz, nx
-    w, h = 0.36, 0.16
-
-    def sized(along, tall, thick):
-        return (abs(rx) * along + abs(nx) * thick, tall, abs(rz) * along + abs(nz) * thick)
-
-    def moved(across, out):
-        return (centre[0] + rx * across + nx * out, centre[1], centre[2] + rz * across + nz * out)
-
-    parts = [box(centre, sized(w, h, 0.012), paint("Plate" + background, background), 0.006, 1),
-             box(moved(0, -0.009), sized(w + 0.02, h + 0.02, 0.008), _steel(), 0.003, 1)]
-    rng = np.random.default_rng(seed)
-    for k in range(6):
-        if k == 2:
-            continue
-        tall = 0.07 + 0.01 * rng.integers(0, 2)
-        parts.append(box(moved(-w / 2 + 0.05 + k * 0.053, 0.008), sized(0.03, tall, 0.004),
-                         paint("PlateInk" + letters, letters), 0, 1))
-    return parts
-
-
-PLATE_COLOURS = [("f2efe6", "1d2a4a"), ("f4cf3a", "1c1c1c"), ("e8f0f6", "a3261e"), ("f2efe6", "1c1c1c"),
-                 ("cfe3d0", "1f4a32"), ("f6e3c0", "5a2a12")]
-
-
-def _number_plates():
-    """A row of old plates over the bottles, more on the right wall and between the windows."""
-    parts, seed = [], 0
-    for k in range(9):
-        x = -2.05 + k * 0.5
-        if 1.75 < x:
-            break
-        parts += _plate((x, 2.34 + 0.03 * (k % 2), BACK - 0.02), (0, 0, -1), PLATE_COLOURS[k % len(PLATE_COLOURS)], seed)
-        seed += 1
-    for z, y in ((-0.95, 1.9), (-0.55, 2.3), (-3.15, 2.3)):
-        parts += _plate((RIGHT - 0.02, y, z), (-1, 0, 0), PLATE_COLOURS[seed % len(PLATE_COLOURS)], seed)
-        seed += 1
-    for z, y in ((-1.3, 2.35), (-0.7, 2.35)):
-        parts += _plate((LEFT + 0.02, y, z), (1, 0, 0), PLATE_COLOURS[seed % len(PLATE_COLOURS)], seed)
-        seed += 1
-    return join("Number Plates", parts)
 
 
 def _tyre_stack():

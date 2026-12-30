@@ -122,7 +122,7 @@ namespace Etru.EditorTools
             RoomLightBuilder.Lamp(room, new Vector3(0f, 1.9f, 0.4f), 5f, 1.8f);
             RoomLightBuilder.Reflections(room, Vector3.up * (RoomModelBuilder.WallHeight * 0.5f),
                 new Vector3(Width, RoomModelBuilder.WallHeight, Depth));
-            SceneParts.Sign("PosterEtru", room, new Vector3(0f, 1.6f, Depth * 0.5f - 0.07f), 0f, new Vector2(0.9f, 1.35f));
+            SceneParts.Sign("PosterEtru", room, new Vector3(0f, 1.8f, Depth * 0.5f - 0.07f), 0f, new Vector2(0.9f, 1.35f));
             return room;
         }
 
@@ -204,8 +204,8 @@ namespace Etru.EditorTools
             var body = door.GetComponent<BoxCollider>();
             body.center = new Vector3(0.475f, 1.05f, 0f);
             body.size = new Vector3(0.95f, 2.1f, 0.2f);
-            RoomModelBuilder.Place("vrata", door.transform);
-            SceneParts.Sign("SignExit", room, new Vector3(0f, 2.36f, -Depth * 0.5f + 0.08f), 180f, new Vector2(0.6f, 0.3f));
+            // The door that is seen belongs to kancelarija.glb: the same as outside (entrance.py, "office").
+            SceneParts.Sign("SignExit", room, new Vector3(0f, 2.42f, -Depth * 0.5f + 0.08f), 180f, new Vector2(0.6f, 0.3f));
             return FirstPersonBuilder.MakeInteractable(door, "use.exit", isAvailable: false);
         }
     }

@@ -113,12 +113,12 @@ def _railings():
 def _life_ring(centre):
     x, y, z = centre
     red, white = colour(RED), colour(WHITE)
-    parts = []
-    steps = 12
-    for k in range(steps):
-        a0, a1 = math.tau * k / steps, math.tau * (k + 1) / steps
-        points = [(x + math.cos(a) * 0.3, y + math.sin(a) * 0.3, z) for a in (a0, a1)]
-        parts.append(tube(points, 0.07, red if (k // 2) % 2 == 0 else white, 8, 0))
+    # A whole white ring, and the red bands a little thicker on top of it, so the circle has no gaps.
+    circle = [(x + math.cos(a) * 0.3, y + math.sin(a) * 0.3, z) for a in (math.tau * k / 48 for k in range(48))]
+    parts = [tube(circle, 0.07, white, 8, 0, closed=True)]
+    for k in range(0, 12, 4):
+        arc = [math.tau * (k + 2 * j / 6) / 12 for j in range(7)]
+        parts.append(tube([(x + math.cos(a) * 0.3, y + math.sin(a) * 0.3, z) for a in arc], 0.074, red, 8, 0))
     return parts
 
 

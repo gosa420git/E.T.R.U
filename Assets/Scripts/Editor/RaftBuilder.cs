@@ -15,7 +15,7 @@ namespace Etru.EditorTools
     {
         public const string ScenePath = "Assets/Scenes/Raft.unity";
 
-        private const float DoorWidth = 0.95f;
+        private const float DoorWidth = RaftModel.ToiletDoorWidth;
         private const float DoorHeight = 2.1f;
         private const float WomanHeight = 1.68f;
         private const float ShoreWall = -RaftModel.GangwayReach;

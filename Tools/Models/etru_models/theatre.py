@@ -1,9 +1,10 @@
 """The theatre from outside, on the west street (6 on the map). Its origin is on the line of the house fronts,
 in the middle of the front, and it faces -z like the other buildings; CityBuilder.cs turns it to the street.
 
-A classic front: steps up to six columns, a frieze for the sign, a pediment with the masks of comedy and tragedy,
+A classic front: steps up to four columns, a frieze for the sign, a pediment with the masks of comedy and tragedy,
 three tall doors, posters, and the tall stage house behind the roof.
 """
+from . import entrance
 from .kit import join, lathe, reset
 from .town import BOX_FACES, Face, colour, flat_roof, glass, glow, rod, solid, walls, window
 
@@ -14,6 +15,7 @@ PORTICO = 2.6
 PLATFORM = 0.45
 # Where the frieze with the sign is: its middle, and the front of it.
 FRIEZE_Y, FRIEZE_FRONT = 7.75, -0.1
+COLUMNS = (-5.0, -1.5, 1.5, 5.0)
 
 
 def build(models_folder):
@@ -68,7 +70,8 @@ def _portico():
         height = PLATFORM * (k + 1) / 3
         parts.append(box((0, height / 2, (front + PORTICO) / 2), (13.4 - k * 0.3, height, PORTICO - front), stone, 0))
     top = 7.25
-    for x in (-5, -3, -1, 1, 3, 5):
+    # Four columns, each beside a door and none in front of one (doors at x -3, 0, 3, each 2.2 wide).
+    for x in COLUMNS:
         z = 1.35
         parts.append(box((x, PLATFORM + 0.15, z), (1.0, 0.3, 1.0), column, 0))
         parts.append(rod((x, PLATFORM + 0.3, z), 0.36, top - PLATFORM - 0.6, column, 14))
@@ -100,12 +103,10 @@ def _doors(front):
     """Three tall doors with glowing windows over them. Only the middle one leads in."""
     wood, gold = colour(WOOD), colour(GOLD)
     parts = []
+    # The same doors as the street door inside the foyer (entrance.py, "theatre").
     for x in (-3.0, 0.0, 3.0):
-        parts.append(front.box(x, PLATFORM + 1.5, (2.2, 3.1, 0.1), gold))
-        for side in (-1, 1):
-            parts.append(front.box(x + side * 0.5, PLATFORM + 1.4, (0.95, 2.8, 0.06), wood, 0.1))
-            parts.append(front.box(x + side * 0.5, PLATFORM + 1.9, (0.6, 1.2, 0.02), glass(), 0.16))
-        parts.append(front.box(x, PLATFORM + 3.45, (1.9, 0.6, 0.04), glow(), 0.08))
+        parts += entrance.town(front, x, "theatre", colour, glass, glow, PLATFORM)
+        parts.append(front.box(x, PLATFORM + 3.2, (1.9, 0.5, 0.04), glow(), 0.08))
     return parts
 
 

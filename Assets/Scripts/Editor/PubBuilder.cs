@@ -43,6 +43,9 @@ namespace Etru.EditorTools
 
         private const float DoorWidth = 0.95f;
         private const float DoorHeight = 2.1f;
+        /// <summary>The way out to the street, as in Tools/Models/etru_models/entrance.py ("pub").</summary>
+        private const float ExitWidth = 1.8f;
+        private const float ExitHeight = 2.2f;
 
         public static void Build()
         {
@@ -57,6 +60,7 @@ namespace Etru.EditorTools
             BuildPerson(room, "Guest Woman", "zena-kovrdzava", new Vector3(HighTable.x + 0.48f, 0f, HighTable.y), -90f, 1.66f);
             Phone landline = BuildPhone(room);
             Interactable exit = BuildExit(room);
+            BuildNumberPlates(room);
 
             SceneSystems systems = SceneSystems.Build(MissionScenes.MissionTexts, MissionScenes.CleaningTexts);
             Walker walker = FirstPersonBuilder.BuildWalker(new Vector3(0f, 0f, Front + 0.8f), 0f);
@@ -203,15 +207,45 @@ namespace Etru.EditorTools
             return result;
         }
 
+        /// <summary>
+        /// Old Serbian plates on the walls: a row over the bottles, three on the right wall and two between the windows
+        /// on the left. The plate of the van (number 0) is not among them.
+        /// </summary>
+        private static void BuildNumberPlates(Transform room)
+        {
+            const float width = 0.44f;
+            const float off = 0.015f;
+            int next = 1;
+            void Plate(Vector3 position, float turn)
+            {
+                NumberPlates.Place("Number Plate", room, position, Quaternion.Euler(0f, turn, 0f), next, width);
+                next = next % (NumberPlates.Count - 1) + 1;
+            }
+
+            for (int k = 0; k < 8; k++)
+            {
+                Plate(new Vector3(-2.05f + k * 0.5f, 2.34f + 0.03f * (k % 2), Back - off), 0f);
+            }
+
+            foreach (Vector2 place in new[] { new Vector2(-0.95f, 1.9f), new Vector2(-0.55f, 2.3f), new Vector2(-3.15f, 2.3f) })
+            {
+                Plate(new Vector3(Right - off, place.y, place.x), 90f);
+            }
+
+            foreach (float z in new[] { -1.3f, -0.7f })
+            {
+                Plate(new Vector3(Left + off, 2.35f, z), -90f);
+            }
+        }
+
         private static Interactable BuildExit(Transform room)
         {
-            GameObject door = SceneParts.Child("Exit Door", room, new Vector3(-DoorWidth * 0.5f, 0f, Front),
-                typeof(BoxCollider));
+            // The doors that are seen belong to pab.glb: the same black steel doors as outside (entrance.py, "pub").
+            GameObject door = SceneParts.Child("Exit Door", room, new Vector3(0f, 0f, Front), typeof(BoxCollider));
             var body = door.GetComponent<BoxCollider>();
-            body.center = new Vector3(DoorWidth * 0.5f, DoorHeight * 0.5f, 0f);
-            body.size = new Vector3(DoorWidth, DoorHeight, 0.2f);
-            RoomModelBuilder.Place("vrata", door.transform);
-            SceneParts.Sign("SignExit", room, new Vector3(0f, 2.36f, Front + 0.08f), 180f, new Vector2(0.6f, 0.3f));
+            body.center = new Vector3(0f, ExitHeight * 0.5f, 0f);
+            body.size = new Vector3(ExitWidth, ExitHeight, 0.2f);
+            SceneParts.Sign("SignExit", room, new Vector3(0f, 2.47f, Front + 0.08f), 180f, new Vector2(0.5f, 0.24f));
             return FirstPersonBuilder.MakeInteractable(door, "use.leavePub", isAvailable: false);
         }
     }

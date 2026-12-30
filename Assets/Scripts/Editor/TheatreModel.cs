@@ -65,7 +65,8 @@ namespace Etru.EditorTools
         public static readonly Vector3 CloakroomCentre = new(-3.15f, 0.55f, -7.4f);
         public static readonly Vector3 CloakroomSize = new(1.7f, 1.1f, 2.8f);
         public static readonly Vector3 BustCentre = new(-3.3f, 0.8f, -3.2f);
-        public static readonly Vector3 SofaCentre = new(-2.95f, 0.45f, FoyerFront + 0.45f);
+        /// <summary>Right of the street door and its carpet, so it covers neither (theatre_hall.py, SOFA_X).</summary>
+        public static readonly Vector3 SofaCentre = new(0.78f, 0.45f, FoyerFront + 0.45f);
 
         private static float[] BuildSeats()
         {

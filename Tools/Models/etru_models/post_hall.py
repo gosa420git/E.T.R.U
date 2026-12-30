@@ -1,7 +1,7 @@
 """The hall of the post office, between the entrance and the wall of the toilet room."""
 import math
 
-from . import light, room
+from . import entrance, light, room
 from .kit import ball, box, group, join, lathe, reset, rounded, tube
 from .materials import brass, chrome, clear_glass, material, paint, plastic, tiles, wood
 from .props import dry_plant, pedal_bin, pendant_lamp, radiator, wall_clock
@@ -15,7 +15,7 @@ DOOR_WIDTH, DOOR_HEIGHT = 0.95, 2.1
 WINDOWS = [(-9.0, -7.7, 1.0, 2.2), (-5.2, -3.9, 1.0, 2.2)]
 LAMPS = [(-0.6, -8.6), (-0.6, -6.45), (-0.6, -4.3)]
 COUNTER_X, COUNTER_FROM, COUNTER_TO = 2.1, -8.45, -4.45
-ENTRANCE_WIDTH, ENTRANCE_HEIGHT = 1.8, 2.2
+ENTRANCE_WIDTH, ENTRANCE_HEIGHT = entrance.size("post")
 
 
 def build(models_folder):
@@ -65,24 +65,8 @@ def _walls():
 
 
 def _entrance():
-    """Two glass doors to the street. They stay closed."""
-    half, z = ENTRANCE_WIDTH / 2, FRONT - 0.045
-    parts = [
-        *(box((side * (half + 0.045), ENTRANCE_HEIGHT / 2, z), (0.11, ENTRANCE_HEIGHT, 0.15), room.white(), 0.015)
-          for side in (-1, 1)),
-        box((0, ENTRANCE_HEIGHT + 0.05, z), (ENTRANCE_WIDTH + 0.2, 0.1, 0.15), room.white(), 0.015),
-        box((0, ENTRANCE_HEIGHT / 2, z - 0.045), (ENTRANCE_WIDTH, ENTRANCE_HEIGHT, 0.01), room.bright_glass(), 0),
-    ]
-    for side in (-1, 1):
-        middle = side * half / 2
-        for x in (middle - half / 2 + 0.045, middle + half / 2 - 0.045):
-            parts.append(box((x, ENTRANCE_HEIGHT / 2, z), (0.085, ENTRANCE_HEIGHT, 0.05), _navy(), 0.01))
-        for y, tall in ((0.12, 0.24), (1.0, 0.08), (ENTRANCE_HEIGHT - 0.05, 0.1)):
-            parts.append(box((middle, y, z), (half - 0.09, tall, 0.046), _navy(), 0.01))
-        x = side * 0.05
-        parts.append(tube([(x, 0.95, z + 0.02), (x, 0.95, z + 0.08), (x, 1.45, z + 0.08), (x, 1.45, z + 0.02)],
-                          0.013, brass(), 12))
-    return join("Entrance", parts)
+    """The doors to the street, the same as seen from the street (entrance.py, "post"). They stay closed."""
+    return join("Entrance", entrance.inside("post", 0, FRONT, 1, room.bright_glass))
 
 
 def _furniture():

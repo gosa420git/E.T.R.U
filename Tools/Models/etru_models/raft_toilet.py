@@ -133,13 +133,14 @@ def _life_ring():
     """A red and white life ring on the left wall, because this is a raft."""
     x, y, z = LEFT, 1.75, 0.0
     red, white = paint("RingRed", "d8412f"), paint("RingWhite", "fbf7ef")
-    parts = []
-    steps = 16
-    for k in range(steps):
-        a0, a1 = math.tau * k / steps, math.tau * (k + 1) / steps
-        surface = red if (k // 2) % 2 == 0 else white
-        points = [(x + 0.07, y + math.sin(a) * 0.22, z + math.cos(a) * 0.22) for a in (a0, a1)]
-        parts.append(tube(points, 0.055, surface, 10, 0))
+    # A whole white ring, and the red bands a little thicker on top of it, so the circle has no gaps.
+    circle = [(x + 0.07, y + math.sin(a) * 0.22, z + math.cos(a) * 0.22)
+              for a in (math.tau * k / 48 for k in range(48))]
+    parts = [tube(circle, 0.055, white, 10, 0, closed=True)]
+    for k in range(0, 16, 4):
+        arc = [math.tau * (k + 2 * j / 6) / 16 for j in range(7)]
+        points = [(x + 0.07, y + math.sin(a) * 0.22, z + math.cos(a) * 0.22) for a in arc]
+        parts.append(tube(points, 0.058, red, 10, 0))
     rope = paint("Rope", "d9c49a")
     parts.append(tube([(x + 0.02, y + 0.3, z), (x + 0.05, y + 0.27, z)], 0.012, rope, 6, 0))
     return join("Life Ring", parts)

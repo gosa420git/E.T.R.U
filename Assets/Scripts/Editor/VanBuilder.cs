@@ -14,6 +14,11 @@ namespace Etru.EditorTools
         // Just above the paint of the road.
         private const float ContactShadowHeight = 0.04f;
         private static readonly Vector3 BoxSize = new(2f, 2.9f, 3.25f);
+        // The plates: a little smaller than real ones, because the van is smaller than a real one. They are put at the
+        // height between these two where the bumper reaches out furthest.
+        private const float PlateWidth = 0.4f;
+        private const float PlateLowest = 0.25f;
+        private const float PlateHighest = 0.75f;
 
         /// <summary>How far to the side of the van he stands after getting out.</summary>
         private const float ExitSide = 1.7f;
@@ -48,6 +53,7 @@ namespace Etru.EditorTools
             model.transform.localScale *= Scale;
 
             BuildContactShadow(root.transform);
+            BuildNumberPlates(root.transform, model.transform);
 
             var settings = SceneParts.Load<VanSettings>("Assets/Data/Driving/VanSettings.asset");
             Transform Part(string name) => SceneParts.FindDeep(model.transform, name);
@@ -61,6 +67,45 @@ namespace Etru.EditorTools
                 ("shell", new[] { Part("Body"), Part("Glass"), Part("Interior") }),
                 ("wheelRadius", Part("Wheel_FL").GetComponentInChildren<MeshRenderer>().localBounds.extents.y * Scale));
             return van;
+        }
+
+        /// <summary>
+        /// The plates BG 112-WC on the front and the back bumper, over the made-up plates in the texture. The bumpers
+        /// are found by feeling along the body from far in front and behind: the height where the body reaches out
+        /// furthest, low down, is the bumper.
+        /// </summary>
+        private static void BuildNumberPlates(Transform van, Transform model)
+        {
+            Transform shell = SceneParts.FindDeep(model, "Body");
+            var feeler = shell.GetComponentInChildren<MeshFilter>().gameObject.AddComponent<MeshCollider>();
+            Physics.SyncTransforms();
+            float front = Mathf.Sign(van.InverseTransformPoint(SceneParts.FindDeep(model, "Wheel_FL").position).z
+                - van.InverseTransformPoint(SceneParts.FindDeep(model, "Wheel_BL").position).z);
+            foreach (float end in new[] { front, -front })
+            {
+                var best = new RaycastHit();
+                float bestReach = float.MinValue;
+                for (float height = PlateLowest; height <= PlateHighest; height += 0.02f)
+                {
+                    Vector3 from = van.TransformPoint(new Vector3(0f, height, end * 6f));
+                    if (feeler.Raycast(new Ray(from, van.TransformDirection(Vector3.back * end)), out RaycastHit hit, 12f)
+                        && van.InverseTransformPoint(hit.point).z * end > bestReach + 0.005f)
+                    {
+                        best = hit;
+                        bestReach = van.InverseTransformPoint(hit.point).z * end;
+                    }
+                }
+
+                if (bestReach > float.MinValue)
+                {
+                    Vector3 place = van.InverseTransformPoint(best.point) + Vector3.forward * (end * 0.012f);
+                    // A quad looks along -Z, so the front plate turns round to look forwards.
+                    NumberPlates.Place(end == front ? "Number Plate Front" : "Number Plate Back", van, place,
+                        Quaternion.Euler(0f, end > 0f ? 180f : 0f, 0f), NumberPlates.Van, PlateWidth);
+                }
+            }
+
+            Object.DestroyImmediate(feeler);
         }
 
         /// <summary>A soft dark patch on the ground. Without it the van seems to float.</summary>

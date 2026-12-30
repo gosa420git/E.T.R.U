@@ -10,6 +10,8 @@ namespace Etru.EditorTools
     {
         public const string File = "splav";
         public const string Part = "Raft";
+        /// <summary>The door of the women's toilet, at the front of the toilet room (ToiletRoomBuilder.FrontZ).</summary>
+        public const float ToiletDoorWidth = 0.95f;
 
         // The deck.
         public const float Left = -7f;

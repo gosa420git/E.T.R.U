@@ -7,14 +7,14 @@ import math
 
 import bpy
 
-from . import light, room
+from . import entrance, light, room
 from .kit import ball, box, group, join, lathe, reset, rounded, tube
 from .materials import brass, chrome, material, paint, planks, plastic, porcelain, wood
 from .props import pedal_bin, pendant_lamp, radiator, toilet_for_light, wall_clock
 
 # Inner faces of the walls. OfficeBuilder has the matching colliders.
 LEFT, RIGHT, FRONT, BACK, TOP = -2.45, 2.45, -2.45, 2.45, 2.6
-DOOR_WIDTH, DOOR_HEIGHT = 0.95, 2.1
+DOOR_WIDTH, DOOR_HEIGHT = entrance.size("office")
 WINDOW = (-1.3, 0.2, 1.0, 2.2)
 WINDOW_RIGHT = (-1.75, -0.25, 1.0, 2.2)
 DESK_Z, DESK_HEIGHT = 0.85, 0.76
@@ -73,7 +73,8 @@ def _walls():
     yield room.wall("Wall Right", (RIGHT, 0, BACK), (0, 0, -1), depth, TOP, lower, [window_right], split=0.95)
     yield room.wall("Wall Left", (LEFT, 0, FRONT), (0, 0, 1), depth, TOP, lower, [window], split=0.95)
     yield room.wall("Wall Front", (RIGHT, 0, FRONT), (-1, 0, 0), width, TOP, lower, [door], split=0.95)
-    yield room.door_frame(FRONT - 0.045, DOOR_WIDTH, DOOR_HEIGHT)
+    # The way out: the same door as seen from the street (entrance.py, "office").
+    yield join("Entrance", entrance.inside("office", 0, FRONT, 1, room.bright_glass))
     yield room.left_window(LEFT, WINDOW)
     yield room.right_window(RIGHT, WINDOW_RIGHT)
 
@@ -363,5 +364,5 @@ def _boxes():
 
 def _poster_frame():
     """The poster itself is a picture that the scene puts in front of it."""
-    y, z = 1.6, BACK
+    y, z = 1.8, BACK  # Its lower edge stays above the tile trim (0.98 m).
     return join("Poster Frame", [box((0, y, z - 0.004), (1.0, 1.45, 0.02), brass(), 0.008)])
