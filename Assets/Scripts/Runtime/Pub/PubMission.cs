@@ -20,7 +20,10 @@ namespace Etru.Pub
             Ringing,
             Call,
             ReadyToLeave,
-            Leaving
+            Leaving,
+
+            /// <summary>He came in on his own between two jobs: a beer if he wants, no call, and out when he likes.</summary>
+            Visit
         }
 
         [SerializeField] private PubSettings settings;
@@ -109,6 +112,14 @@ namespace Etru.Pub
             }
 
             bartender.IsAvailable = true;
+            if (Journey.IsPubVisit)
+            {
+                _stage = Stage.Visit;
+                exit.IsAvailable = true;
+                play.ObjectiveKey = "objective.pubVisit";
+                return;
+            }
+
             exit.IsAvailable = false;
             play.ObjectiveKey = "objective.beer";
             play.Dialogue.Play(arrival.Lines);
@@ -145,7 +156,17 @@ namespace Etru.Pub
                     play.ObjectiveKey = _bladder.Fill >= settings.ReadyFill ? "objective.raft" : "objective.fillUp";
                     break;
                 case Stage.Leaving when play.Fade.IsDark:
-                    Journey.Current = Journey.Leg.ToRaft;
+                    if (Journey.IsPubVisit)
+                    {
+                        // Back to the same leg of the story, in front of the pub.
+                        Journey.IsPubVisit = false;
+                        Journey.IsBackFromPub = true;
+                    }
+                    else
+                    {
+                        Journey.Current = Journey.Leg.ToRaft;
+                    }
+
                     GameScenes.Continue(GameScenes.City, pointerLock);
                     break;
             }
@@ -170,7 +191,7 @@ namespace Etru.Pub
                 landline.PickUp();
                 Answer(callLandline);
             }
-            else if (thing == exit && _stage == Stage.ReadyToLeave)
+            else if (thing == exit && _stage is Stage.ReadyToLeave or Stage.Visit)
             {
                 play.CanWalk = false;
                 play.Fade.GoDark();

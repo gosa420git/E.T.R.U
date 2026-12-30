@@ -1,50 +1,191 @@
-/* In the lower left corner, because the objective, the driving display, the cleaning meters and the
-   subtitles use the other places. */
+/* The bladder in the middle of the top edge and the money in the upper right corner. The objective paper is in
+   the upper left corner, the mini map in the lower left one, the speedometer in the middle of the lower edge. */
 .status {
     position: absolute;
-    left: 40px;
-    bottom: 40px;
-    width: 230px;
-    padding: 10px 18px 14px 18px;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
     color: rgb(255, 255, 255);
-    background-color: rgba(20, 24, 30, 0.7);
-    border-radius: 14px;
 }
 
-.money {
-    font-size: 32px;
+.bladder-panel {
+    position: absolute;
+    left: 50%;
+    top: 22px;
+    width: 640px;
+    margin-left: -320px;
+    padding: 10px 20px 14px 20px;
+    background-color: rgba(18, 22, 30, 0.78);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+}
+
+.bladder-head {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 6px;
+}
+
+.bladder-title {
+    font-size: 24px;
     -unity-font-style: bold;
-    color: rgb(247, 209, 58);
+    letter-spacing: 3px;
+    color: rgb(170, 215, 255);
 }
 
-.bar {
-    height: 18px;
-    margin-top: 6px;
-    background-color: rgba(255, 255, 255, 0.15);
-    border-radius: 9px;
+.bladder-text {
+    font-size: 24px;
+    -unity-font-style: bold;
+}
+
+.bladder-bar {
+    height: 34px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0.55);
+    border-radius: 17px;
     overflow: hidden;
 }
 
-.bar-fill {
+.bladder-fill {
     position: absolute;
     left: 0;
     top: 0;
     bottom: 0;
     width: 0;
-    background-color: rgb(247, 209, 58);
+    border-radius: 15px;
+    background-color: rgb(92, 204, 87);
 }
 
-.bladder {
-    margin-top: 4px;
-    font-size: 22px;
+/* A light band over the upper half makes the bar look like liquid behind glass. */
+.bladder-shine {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 4px;
+    height: 9px;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.tick {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
+.tick--quarter {
+    left: 25%;
+}
+
+.tick--half {
+    left: 50%;
+}
+
+.tick--three {
+    left: 75%;
 }
 
 .gas {
-    margin-top: 6px;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 8px;
 }
 
-.bar-fill--gas {
+.gas-text {
+    width: 170px;
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(190, 235, 150);
+}
+
+.gas-bar {
+    flex-grow: 1;
+    height: 14px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.gas-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
     background-color: rgb(126, 200, 80);
+}
+
+.wallet {
+    position: absolute;
+    right: 32px;
+    top: 22px;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 26px 10px 12px;
+    background-color: rgba(18, 22, 30, 0.78);
+    border-width: 2px;
+    border-color: rgb(214, 170, 40);
+    border-radius: 40px;
+}
+
+.coin {
+    width: 64px;
+    height: 64px;
+    border-radius: 32px;
+    background-color: rgb(247, 209, 58);
+    border-width: 3px;
+    border-color: rgb(176, 128, 20);
+    align-items: center;
+    justify-content: center;
+}
+
+.coin-inner {
+    width: 46px;
+    height: 46px;
+    border-radius: 23px;
+    border-width: 2px;
+    border-color: rgba(150, 105, 10, 0.7);
+    align-items: center;
+    justify-content: center;
+}
+
+.coin-text {
+    font-size: 17px;
+    -unity-font-style: bold;
+    color: rgb(120, 82, 6);
+}
+
+.wallet-texts {
+    margin-left: 14px;
+}
+
+.money-title {
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.money {
+    font-size: 40px;
+    -unity-font-style: bold;
+    color: rgb(247, 209, 58);
+    text-shadow: 0 3px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* The last gain or cost floats down out of the money. */
+.money-change {
+    position: absolute;
+    right: 26px;
+    top: 92px;
+    font-size: 32px;
+    -unity-font-style: bold;
+    text-shadow: 0 3px 4px rgba(0, 0, 0, 0.9);
 }
 
 .hidden {

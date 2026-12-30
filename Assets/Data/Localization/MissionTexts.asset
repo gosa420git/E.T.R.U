@@ -197,8 +197,8 @@ MonoBehaviour:
     serbian: "{0} km/h"
     english: "{0} km/h"
   - key: drive.keys
-    serbian: "W: gas   S: ko\u010dnica i nazad\nA D: volan   Mi\u0161: pogled"
-    english: "W: go   S: brake and reverse\nA D: steer   Mouse: look"
+    serbian: "Prvi put za volanom:\nW: gas   S: ko\u010dnica i nazad   A D: volan   Mi\u0161: pogled   E: izlaz"
+    english: "First time at the wheel:\nW: go   S: brake and reverse   A D: steer   Mouse: look   E: get out"
   - key: cityDeparture.1
     serbian: "Pojas. Retrovizor. \u017dmigavac. Sve po propisima."
     english: "Seat belt. Mirror. Turn signal. All by the rules."
@@ -290,8 +290,8 @@ MonoBehaviour:
     serbian: "{0} din"
     english: "{0} din"
   - key: status.bladder
-    serbian: "Be\u0161ika: {0} / {1} ml"
-    english: "Bladder: {0} / {1} ml"
+    serbian: "{0} / {1} ml"
+    english: "{0} / {1} ml"
   - key: status.gas
     serbian: "Gasovi: {0} %"
     english: "Gas: {0}%"
@@ -349,3 +349,36 @@ MonoBehaviour:
   - key: raftArrival.1
     serbian: "Evo splava. Gazda ka\u017ee da je \u017eenski WC u katastrofalnom stanju."
     english: "Here's the raft. The boss says the women's toilet is a disaster."
+  - key: status.bladderTitle
+    serbian: "BE\u0160IKA"
+    english: "BLADDER"
+  - key: status.moneyTitle
+    serbian: "NOVAC"
+    english: "MONEY"
+  - key: status.coin
+    serbian: "din"
+    english: "din"
+  - key: tasks.title
+    serbian: "ZADACI"
+    english: "TO DO"
+  - key: drive.unit
+    serbian: "km/h"
+    english: "km/h"
+  - key: use.officeDoor
+    serbian: "U\u0111i u kancelariju"
+    english: "Go into the office"
+  - key: objective.driveOffice
+    serbian: "Odvezi se do gazdine kancelarije"
+    english: "Drive to the boss's office"
+  - key: objective.officeDoor
+    serbian: "U\u0111i u kancelariju"
+    english: "Go into the office"
+  - key: objective.pubVisit
+    serbian: "Popij ne\u0161to ili se vrati na posao"
+    english: "Have a drink or go back to work"
+  - key: homeDeparture.1
+    serbian: "Dobro jutro, gajbo. Be\u0161ika puna, idemo kod gazde."
+    english: "Morning, home sweet home. Bladder's full, off to the boss."
+  - key: homeArrival.1
+    serbian: "Kancelarija. Nadam se da gazda nije opet ne\u0161to ostavio u \u0161olji."
+    english: "The office. I hope the boss hasn't left something in the toilet again."

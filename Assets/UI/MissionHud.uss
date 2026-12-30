@@ -28,15 +28,77 @@
     background-color: rgb(247, 209, 58);
 }
 
-.objective {
+.paper {
     position: absolute;
-    left: 40px;
-    top: 36px;
-    padding: 14px 22px;
-    font-size: 32px;
+    left: 36px;
+    top: 30px;
+    width: 420px;
+    padding: 26px 24px 18px 26px;
+    color: rgb(40, 36, 30);
+    background-color: rgb(250, 244, 220);
+    border-left-width: 6px;
+    border-left-color: rgb(226, 120, 110);
+    border-radius: 4px;
+    rotate: -2deg;
+}
+
+/* A piece of tape holds the paper on the screen. */
+.paper-tape {
+    position: absolute;
+    left: 150px;
+    top: -12px;
+    width: 110px;
+    height: 26px;
+    background-color: rgba(230, 220, 170, 0.85);
+    rotate: 3deg;
+}
+
+.paper-title {
+    font-size: 26px;
     -unity-font-style: bold;
-    background-color: rgba(20, 24, 30, 0.7);
-    border-radius: 14px;
+    letter-spacing: 4px;
+    color: rgb(190, 60, 50);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom-width: 2px;
+    border-bottom-color: rgba(60, 90, 160, 0.35);
+}
+
+.task {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-top: 8px;
+    padding-bottom: 6px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(60, 90, 160, 0.25);
+}
+
+.task-box {
+    width: 24px;
+    height: 24px;
+    margin-top: 4px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    border-width: 3px;
+    border-color: rgb(50, 46, 40);
+    border-radius: 4px;
+}
+
+.task-text {
+    flex-shrink: 1;
+    font-size: 28px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.task--done .task-box {
+    background-color: rgb(80, 160, 80);
+    border-color: rgb(50, 110, 50);
+}
+
+.task--done .task-text {
+    -unity-font-style: normal;
+    color: rgba(40, 36, 30, 0.5);
 }
 
 /* Keeps a label in the middle of the screen however long its text gets. */
@@ -72,13 +134,18 @@
 
 .subtitle {
     position: absolute;
-    left: 15%;
-    right: 15%;
+    left: 22%;
+    right: 22%;
     bottom: 70px;
     padding: 18px 30px;
     align-items: center;
     background-color: rgba(20, 24, 30, 0.8);
     border-radius: 16px;
+}
+
+/* Above the speedometer while he drives. */
+.subtitle--driving {
+    bottom: 232px;
 }
 
 .speaker {

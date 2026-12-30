@@ -32,7 +32,7 @@ namespace Etru.EditorTools
             CityLightBuilder.Build();
             Transform island = IslandBuilder.Build();
             BuildBigOffice(island);
-            BuildOffice(island);
+            Transform office = BuildOffice(island);
             Transform post = BuildPost(island);
             Transform pub = BuildPub(island);
             Transform raft = BuildRaft(island);
@@ -58,6 +58,8 @@ namespace Etru.EditorTools
             Transform pubParking = BuildParking(island, LaneBefore(CityPlan.PubFront));
             Transform raftParking = BuildParking(island, CityPlan.RaftParking, 90f);
             Transform theatreParking = BuildParking(island, CityPlan.TheatreParking, 90f);
+            Transform officeParking = BuildParking(island, LaneBefore(officeFront));
+            Interactable pubDoor = Door(pub, "use.pubDoor");
             CityDestination[] destinations =
             {
                 BuildDestination("Way To The Post Office", Journey.Leg.ToPostOffice, island,
@@ -66,7 +68,7 @@ namespace Etru.EditorTools
                     "objective.drive", "objective.postDoor", "CityDeparture", "CityArrival"),
                 BuildDestination("Way To The Pub", Journey.Leg.ToPub, island,
                     LegStart(island, CityPlan.PostFront, 180f, LaneBefore(CityPlan.PostFront), East),
-                    pubParking, Door(pub, "use.pubDoor"), GameScenes.Pub, Above(pub),
+                    pubParking, pubDoor, GameScenes.Pub, Above(pub),
                     "objective.drivePub", "objective.pubDoor", "PubDeparture", "PubArrival"),
                 BuildDestination("Way To The Raft", Journey.Leg.ToRaft, island,
                     LegStart(island, CityPlan.PubFront, 180f, LaneBefore(CityPlan.PubFront), West),
@@ -75,14 +77,16 @@ namespace Etru.EditorTools
                 BuildDestination("Way To The Theatre", Journey.Leg.ToTheatre, island,
                     LegStart(island, officeFront, 85f, LaneBefore(officeFront), West),
                     theatreParking, TheatreDoor(theatre), GameScenes.Theatre, Above(theatre),
-                    "objective.driveTheatre", "objective.theatreDoor", "TheatreDeparture", "TheatreArrival")
+                    "objective.driveTheatre", "objective.theatreDoor", "TheatreDeparture", "TheatreArrival"),
+                // After the raft he sleeps at home; in the morning he starts at his door on the roundabout.
+                BuildDestination("Way To The Office", Journey.Leg.ToOffice, island, HomeStart(island),
+                    officeParking, Door(office, "use.officeDoor"), GameScenes.BossToilet, Above(office),
+                    "objective.driveOffice", "objective.officeDoor", "HomeDeparture", "HomeArrival")
             };
             // He eats at the stand in front of the office before he can get into the van.
             SceneParts.Assign(destinations[3], ("stand", stand));
-            // He has to hold it from the pub to the raft.
-            SceneParts.Assign(destinations[2],
-                ("hold", SceneParts.Load<HoldSettings>("Assets/Data/Mission/RaftHold.asset")),
-                ("leak", FirstPersonBuilder.Dialogue("RaftLeak")));
+            // Goša (Dec 30): no more holding it from the pub to the raft, so the bladder never leaks on the way.
+            RoadMap roads = BuildRoadMap();
 
             var missionObject = new GameObject("City Mission");
             FirstPersonPlay play = FirstPersonBuilder.BuildPlay(missionObject, systems, walker);
@@ -96,14 +100,50 @@ namespace Etru.EditorTools
                 ("van", van),
                 ("marker", marker),
                 ("vanMark", SceneParts.Child("Mark", van.transform, Vector3.up * 3.3f).transform),
-                ("destinations", destinations));
+                ("destinations", destinations),
+                ("pubDoor", pubDoor),
+                ("pubStart", destinations[2]));
 
             FirstPersonBuilder.BuildHud(play, systems, "city.start");
             SceneParts.Hud<FoodHud>("Food HUD", null, "Assets/UI/FoodHud.uxml", 0,
                 ("stand", stand), ("play", play), ("localizer", systems.Localizer));
             // Below the pause screen of the mission display.
             SceneParts.Hud<RouteHud>("Route HUD", null, "Assets/UI/RouteHud.uxml", 0,
-                ("play", play), ("mission", missionObject.GetComponent<CityMission>()), ("ride", ride), ("van", van), ("marker", marker), ("localizer", systems.Localizer));
+                ("play", play), ("ride", ride), ("van", van), ("marker", marker), ("roads", roads),
+                ("hud", SceneParts.Load<HudSettings>(FirstPersonBuilder.HudSettingsPath)),
+                ("localizer", systems.Localizer));
+        }
+
+        /// <summary>
+        /// Gordan at his front fence on the roundabout, the van in the outer lane in front of it, going round
+        /// the way the traffic goes.
+        /// </summary>
+        private static (Transform walker, Transform van) HomeStart(Transform island)
+        {
+            Vector2 front = HomeStreetBuilder.HouseFront;
+            Vector2 outward = (front - CityPlan.Roundabout).normalized;
+            Vector2 lane = CityPlan.Roundabout + outward * (CityPlan.RoundaboutRadius + CityPlan.LaneOffset);
+            // Counter-clockwise on the map, so at the south of the ring the van looks east.
+            var ahead = new Vector2(-outward.y, outward.x);
+            float vanTurn = Mathf.Atan2(ahead.x, ahead.y) * Mathf.Rad2Deg;
+            float walkerTurn = Mathf.Atan2(-outward.x, -outward.y) * Mathf.Rad2Deg;
+            Vector2 walkerPlace = front - outward * 1.2f + ahead * 1.5f;
+
+            Transform walker = SceneParts.Child("Walker Start", island, IslandBuilder.ToWorld(walkerPlace)).transform;
+            walker.localRotation = Quaternion.Euler(0f, walkerTurn, 0f);
+            Transform van = SceneParts.Child("Van Start", island, IslandBuilder.ToWorld(lane)).transform;
+            van.localRotation = Quaternion.Euler(0f, vanTurn, 0f);
+            return (walker, van);
+        }
+
+        /// <summary>The roads of CityPlan for the mini map and its GPS.</summary>
+        private static RoadMap BuildRoadMap()
+        {
+            var holder = new GameObject("Road Map", typeof(RoadMap));
+            (Vector2[] nodes, int[] edges) = RoadMapBaker.Bake();
+            var map = holder.GetComponent<RoadMap>();
+            map.Bake(nodes, edges);
+            return map;
         }
 
         /// <summary>Where he stands on the sidewalk after he came out of a door.</summary>
@@ -192,11 +232,12 @@ namespace Etru.EditorTools
         }
 
         /// <summary>The boss's office: outside it is as small as the room in Office.unity, with the same windows.</summary>
-        private static void BuildOffice(Transform island)
+        private static Transform BuildOffice(Transform island)
         {
             Transform office = BuildHouse("Small Office", island, CityPlan.OfficeFront, new Vector3(5.3f, 3.2f, 5.3f));
             // Its words are a placeholder, and the sign says so.
             SceneParts.Sign("SignSmallOffice", office, new Vector3(0f, 2.68f, -0.05f), 0f, new Vector2(2.95f, 0.59f));
+            return office;
         }
 
         private static Transform BuildPost(Transform island)

@@ -49,9 +49,11 @@ namespace Etru.Mission
 
             if (job.IsDone)
             {
-                // The house (gajba) is not built yet, so the night passes on the card and the morning comes next.
+                // He drives home to his house on the roundabout; the night passes there, and in the morning
+                // he starts at his door with a full bladder and drives to the boss's office.
                 Journey.BladderMl = bladderSettings.StartMl;
-                GameScenes.Continue(GameScenes.BossToilet, pointerLock);
+                Journey.Current = Journey.Leg.ToOffice;
+                GameScenes.Continue(GameScenes.City, pointerLock);
                 return;
             }
 

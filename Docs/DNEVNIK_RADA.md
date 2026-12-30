@@ -4,6 +4,21 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-30 – Novi HUD: bešika gore, novac, brzinomer, mini mapa sa GPS-om, papirić sa zadacima; pab uvek otvoren; posle splava kući (Claude Duet, sesija iz oblaka)
+- Goša (tura 1 od 2; tura 2 = tutorial kroz prolog, ikonice Tiles/Rim/Seat, šefova govna kao boss fight).
+- Bešika: velika traka po sredini gornje ivice (`StatusHud.uxml/.uss/.cs`). Puna = zelena (od 65 %), sredina = narandžasta, skoro prazna (ispod 25 %) = crvena i pulsira. Gas je mala traka ispod nje.
+- Novac: gore desno, zlatni novčić „din“, iznos, a svaka promena kratko isplovi ispod (+900 zeleno, -350 crveno).
+- Gore desno više nema km/h ni komandi. Brzinomer: polukružni brojčanik sa kazaljkom po sredini donje ivice, samo dok vozi (0–80 km/h, crveno od 50). Komande vožnje se pokažu ispod bešike prvi put kad sedne za volan (10 s, jednom po pokretanju igre); pravi tutorial je tura 2.
+- Mini mapa: okrugla, dole levo (`RouteHud.uxml/.uss/.cs`), okreće se sa Gordanom (on je strelica u sredini), crta puteve, plavu GPS rutu do cilja, žutu tačku cilja (na ivici kad je dalje) i preostale metre po putu. Strelice na ekranu više nema. Novo: `Runtime/Route/RoadGraph.cs` (najkraći put po putevima, bez alokacija), `Runtime/Route/RoadMap.cs` (putevi u sceni), `Editor/RoadMapBaker.cs` (od `CityPlan.Roads` + kružni tok pravi graf: raskrsnice, T-spojevi, put koji staje pred kružnim tokom se spaja sa njim; provereno: 41 tačka, 47 delova, sve povezano).
+- Zadaci: papirić sa trakom gore levo („ZADACI / TO DO“), trenutni zadatak sa praznim kvadratićem, poslednja dva urađena štiklirana i bleđa (`MissionHud`).
+- Titl: uži (22 % sa strana, ne dira mapu), a dok vozi je iznad brzinomera (`subtitle--driving`). Merači čišćenja: vreme i stiskanje spušteni ispod bešike i novca (`CleaningHud.uss`), „Psssst“ i sl. u `BargeInHud.uss` na 190 px.
+- Brojevi i boje: `Data/UI/HudSettings.asset` (granice i boje bešike, puls, novac, brzinomer, mapa, GPS).
+- Curenje kad je bešika puna je izbačeno: `CityBuilder` više ne daje putu do splava sat za držanje (`RaftHold`), `CityMission` nema `Hold` ni curenje (klase `BladderHold`/`HoldSettings` i testovi ostaju za kasnije).
+- Pab je otvoren na svakoj deonici (osim pre burita na štandu). Poseta van priče (`Journey.IsPubVisit`): nema poziva, izlaz odmah radi, zadatak „Popij nešto ili se vrati na posao“; izlaskom se vraća u grad ispred paba sa istom deonicom (`Journey.IsBackFromPub`, `CityMission.pubDoor/pubStart`).
+- Posle splava: nova deonica `Journey.Leg.ToOffice`. `RaftMission` vodi u grad; Gordan i kombi stoje kod njegove kuće na kružnom toku (kombi u spoljnoj traci, okrenut u smeru vožnje), vožnja do gazdine kancelarije, vrata vode u `BossToilet`. Dijalozi `HomeDeparture`, `HomeArrival`; tekstovi u `MissionTexts` (status.*, tasks.title, drive.unit, use/objective.officeDoor, objective.driveOffice, objective.pubVisit).
+- Provera: Runtime preveden (.NET 8 + UnityEngine 2021.3 + zamene za Input System, URP i Painter2D); `RoadGraphTests` (4) prolaze, kao i graf grada iz `RoadMapBaker`. Editor kod nije preveden, u Unityju nije pokretano.
+- Posle Pull-a: **E.T.R.U > 1. Create Mission Scenes** (sve scene: novi HUD), pa **12. Play From Main Menu** ili **8. Play Food Stand** za vožnju.
+
 ## 2026-12-30 – Glavni meni, meni pauze i doteran HUD (Claude Duet, sesija iz oblaka)
 - Goša: prvi deo UI-ja (glavni meni, pauza, HUD). Podešavanja su sledeća tura. Bez Blender rendera.
 - Glavni meni: nova scena `MainMenu.unity` (`Editor/MainMenuBuilder.cs`), prva u buildu. Naslov E.T.R.U, „Služba za hitne šoljne intervencije / Emergency Toilet Response Unit“, slogan sa kombija. Dugmad: Nova igra, Nastavi (samo kad postoji sačuvano mesto, sa natpisom „Od: Pošta“ i sl.), Jezik (SR/EN, L i dalje menja), Izlaz (sakriven u browseru; u editoru gasi Play). `Runtime/UI/MainMenu.cs`, `Assets/UI/MainMenu.uxml`, zajednički stil `Assets/UI/Menu.uss`.

@@ -1,16 +1,36 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="StatusHud.uss" />
     <ui:VisualElement name="status" class="status" picking-mode="Ignore">
-        <ui:Label name="money" class="money" />
-        <ui:VisualElement class="bar" picking-mode="Ignore">
-            <ui:VisualElement name="bladder-fill" class="bar-fill" />
-        </ui:VisualElement>
-        <ui:Label name="bladder" class="bladder" />
-        <ui:VisualElement name="gas" class="gas hidden" picking-mode="Ignore">
-            <ui:VisualElement class="bar" picking-mode="Ignore">
-                <ui:VisualElement name="gas-fill" class="bar-fill bar-fill--gas" />
+        <ui:VisualElement name="bladder-panel" class="bladder-panel" picking-mode="Ignore">
+            <ui:VisualElement class="bladder-head" picking-mode="Ignore">
+                <ui:Label name="bladder-title" class="bladder-title" />
+                <ui:Label name="bladder" class="bladder-text" />
             </ui:VisualElement>
-            <ui:Label name="gas-text" class="bladder" />
+            <ui:VisualElement class="bladder-bar" picking-mode="Ignore">
+                <ui:VisualElement name="bladder-fill" class="bladder-fill" />
+                <ui:VisualElement class="tick tick--quarter" />
+                <ui:VisualElement class="tick tick--half" />
+                <ui:VisualElement class="tick tick--three" />
+                <ui:VisualElement class="bladder-shine" />
+            </ui:VisualElement>
+            <ui:VisualElement name="gas" class="gas hidden" picking-mode="Ignore">
+                <ui:Label name="gas-text" class="gas-text" />
+                <ui:VisualElement class="gas-bar" picking-mode="Ignore">
+                    <ui:VisualElement name="gas-fill" class="gas-fill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="wallet" class="wallet" picking-mode="Ignore">
+            <ui:VisualElement class="coin" picking-mode="Ignore">
+                <ui:VisualElement class="coin-inner" picking-mode="Ignore">
+                    <ui:Label name="coin-text" class="coin-text" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="wallet-texts" picking-mode="Ignore">
+                <ui:Label name="money-title" class="money-title" />
+                <ui:Label name="money" class="money" />
+            </ui:VisualElement>
+            <ui:Label name="money-change" class="money-change hidden" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

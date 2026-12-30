@@ -1,14 +1,15 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="RouteHud.uss" />
     <ui:VisualElement name="route" class="route hidden" picking-mode="Ignore">
-        <ui:VisualElement class="goal" picking-mode="Ignore">
-            <ui:VisualElement name="arrow" class="arrow" />
-            <ui:Label name="distance" class="distance" />
-            <ui:Label name="hold" class="hold hidden" />
+        <ui:VisualElement class="map" picking-mode="Ignore">
+            <ui:VisualElement name="map-draw" class="map-draw" picking-mode="Ignore" />
+            <ui:Label name="distance" class="map-distance" />
         </ui:VisualElement>
-        <ui:VisualElement name="dashboard" class="dashboard hidden" picking-mode="Ignore">
-            <ui:Label name="speed" class="speed" />
-            <ui:Label name="keys" class="keys" />
+        <ui:VisualElement name="dashboard" class="speedo hidden" picking-mode="Ignore">
+            <ui:VisualElement name="speedo-dial" class="speedo-dial" picking-mode="Ignore" />
+            <ui:Label name="speed" class="speedo-speed" />
+            <ui:Label name="speed-unit" class="speedo-unit" />
         </ui:VisualElement>
+        <ui:Label name="keys" class="keys hidden" />
     </ui:VisualElement>
 </ui:UXML>

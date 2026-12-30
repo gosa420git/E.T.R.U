@@ -12,12 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 652d044fe9b243c0869eccdc93d2ceb0, type: 3}
   m_Name: HudSettings
   m_EditorClassIdentifier: 
-  bladderWarnFill: 0.7
-  bladderDangerFill: 0.9
-  bladderCalm: {r: 0.97, g: 0.82, b: 0.23, a: 1}
-  bladderWarn: {r: 0.96, g: 0.55, b: 0.16, a: 1}
-  bladderDanger: {r: 0.9, g: 0.2, b: 0.17, a: 1}
-  dangerBlinksPerSecond: 2
-  dangerLowestOpacity: 0.3
+  bladderFullFill: 0.65
+  bladderEmptyFill: 0.25
+  bladderFull: {r: 0.36, g: 0.8, b: 0.34, a: 1}
+  bladderHalf: {r: 0.96, g: 0.6, b: 0.16, a: 1}
+  bladderEmpty: {r: 0.9, g: 0.2, b: 0.17, a: 1}
+  emptyPulsesPerSecond: 1.5
+  emptyLowestOpacity: 0.3
   gas: {r: 0.49, g: 0.78, b: 0.31, a: 1}
+  moneyChangeSeconds: 1.6
+  moneyGain: {r: 0.45, g: 0.9, b: 0.4, a: 1}
+  moneyCost: {r: 0.95, g: 0.35, b: 0.3, a: 1}
+  speedometerMax: 80
+  speedometerStep: 10
+  speedometerRedFrom: 50
+  driveKeysSeconds: 10
+  miniMapRadiusMetres: 120
+  routeSeconds: 0.4
+  mapRoad: {r: 0.55, g: 0.6, b: 0.66, a: 1}
+  mapRoute: {r: 0.27, g: 0.62, b: 1, a: 1}
+  mapGoal: {r: 0.97, g: 0.82, b: 0.23, a: 1}
   accent: {r: 0.97, g: 0.82, b: 0.23, a: 1}

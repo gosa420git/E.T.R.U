@@ -16,6 +16,11 @@ namespace Etru.UI
     {
         private const string HiddenClass = "hidden";
         private const string FocusClass = "crosshair--focus";
+        private const string DoneClass = "task--done";
+        private const string DrivingClass = "subtitle--driving";
+
+        /// <summary>The paper shows the task of now and the last ones that are done.</summary>
+        private const int TaskRows = 3;
 
         [SerializeField] private FirstPersonPlay play;
         [SerializeField] private CleaningInput input;
@@ -29,7 +34,12 @@ namespace Etru.UI
         private VisualElement _overlay;
         private VisualElement _subtitle;
         private VisualElement _fade;
-        private Label _objective;
+        private VisualElement _tasks;
+        private Label _tasksTitle;
+        private readonly VisualElement[] _taskRows = new VisualElement[TaskRows];
+        private readonly Label[] _taskTexts = new Label[TaskRows];
+        private readonly string[] _doneKeys = new string[TaskRows - 1];
+        private string _currentTask;
         private Label _prompt;
         private Label _speaker;
         private Label _line;
@@ -49,7 +59,9 @@ namespace Etru.UI
             _overlay = root.Q("overlay");
             _subtitle = root.Q("subtitle");
             _fade = root.Q("fade");
-            _objective = root.Q<Label>("objective");
+            _tasks = root.Q("tasks");
+            _tasksTitle = root.Q<Label>("tasks-title");
+            BuildTaskRows(root.Q("task-list"));
             _prompt = root.Q<Label>("prompt");
             _speaker = root.Q<Label>("speaker");
             _line = root.Q<Label>("line");
@@ -87,6 +99,7 @@ namespace Etru.UI
             }
 
             _crosshair.EnableInClassList(HiddenClass, !play.IsOnFoot);
+            _subtitle.EnableInClassList(DrivingClass, !play.IsOnFoot);
 
             if (play.Dialogue.Current?.textKey != _shownLine)
             {
@@ -115,8 +128,54 @@ namespace Etru.UI
 
         private void RefreshObjective()
         {
-            _shownObjective = play.ObjectiveKey;
-            Show(_objective, _shownObjective, "objective.format");
+            // A task that is replaced by the next one counts as done, also when there was a moment without one.
+            string next = play.ObjectiveKey;
+            if (next != null && _currentTask != null && next != _currentTask && System.Array.IndexOf(_doneKeys, next) < 0)
+            {
+                for (int i = _doneKeys.Length - 1; i > 0; i--)
+                {
+                    _doneKeys[i] = _doneKeys[i - 1];
+                }
+
+                _doneKeys[0] = _currentTask;
+            }
+
+            _shownObjective = next;
+            _currentTask = next ?? _currentTask;
+            _tasks.EnableInClassList(HiddenClass, _shownObjective == null);
+            _tasksTitle.text = localizer.Get("tasks.title");
+            ShowTask(0, _shownObjective, isDone: false);
+            for (int i = 0; i < _doneKeys.Length; i++)
+            {
+                ShowTask(i + 1, _doneKeys[i], isDone: true);
+            }
+        }
+
+        private void ShowTask(int row, string key, bool isDone)
+        {
+            _taskRows[row].EnableInClassList(HiddenClass, key == null);
+            _taskRows[row].EnableInClassList(DoneClass, isDone);
+            _taskTexts[row].text = key == null ? string.Empty : localizer.Get(key);
+        }
+
+        private void BuildTaskRows(VisualElement list)
+        {
+            list.Clear();
+            for (int i = 0; i < TaskRows; i++)
+            {
+                var row = new VisualElement { pickingMode = PickingMode.Ignore };
+                row.AddToClassList("task");
+                row.AddToClassList(HiddenClass);
+                var box = new VisualElement { pickingMode = PickingMode.Ignore };
+                box.AddToClassList("task-box");
+                var text = new Label { pickingMode = PickingMode.Ignore };
+                text.AddToClassList("task-text");
+                row.Add(box);
+                row.Add(text);
+                list.Add(row);
+                _taskRows[i] = row;
+                _taskTexts[i] = text;
+            }
         }
 
         private void RefreshPrompt()

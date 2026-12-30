@@ -18,7 +18,10 @@ namespace Etru.Mission
             ToRaft = 2,
 
             /// <summary>From the office, past the food stand in front of it, to the theatre.</summary>
-            ToTheatre = 3
+            ToTheatre = 3,
+
+            /// <summary>After the raft: the night at home, then in the morning from his house to the boss's office.</summary>
+            ToOffice = 4
         }
 
         private static bool _hasStarted;
@@ -37,6 +40,15 @@ namespace Etru.Mission
         /// Gas in the belly (0-1). Food fills it; the theatre starts with what he brings and he lets it out there.
         /// </summary>
         public static float GasFill { get; set; }
+
+        /// <summary>
+        /// He went into the pub on his own, off the story. The pub then lets him out without a call and the city
+        /// goes on with the same leg.
+        /// </summary>
+        public static bool IsPubVisit { get; set; }
+
+        /// <summary>He just came out of such a visit, so the city puts him and the van in front of the pub.</summary>
+        public static bool IsBackFromPub { get; set; }
 
         /// <summary>He has been paid for a job at least once.</summary>
         public static bool HasBeenPaid { get; private set; }
@@ -100,6 +112,8 @@ namespace Etru.Mission
             BladderMl = 0f;
             GasFill = 0f;
             HasBeenPaid = false;
+            IsPubVisit = false;
+            IsBackFromPub = false;
             _hasStarted = false;
             _entryScene = null;
             _entryDinars = 0;

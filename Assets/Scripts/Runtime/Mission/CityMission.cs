@@ -25,24 +25,27 @@ namespace Etru.Mission
         [Tooltip("One for each leg of the journey. Journey.Current picks one of them.")]
         [SerializeField] private CityDestination[] destinations = Array.Empty<CityDestination>();
 
+        [Header("The pub is open on every leg")]
+        [SerializeField] private Interactable pubDoor;
+        [Tooltip("The leg that starts in front of the pub. After a visit he and the van stand where it starts.")]
+        [SerializeField] private CityDestination pubStart;
+
         private CityDestination _destination;
         private FoodStand _stand;
         private Goal? _goal;
         private bool _hasDeparted;
         private bool _hasArrived;
         private bool _isLeaving;
-        private bool _hasLeaked;
-
-        /// <summary>The clock of a way on which Gordan has to hold it, or null.</summary>
-        public BladderHold Hold { get; private set; }
+        private string _leavingTo;
 
         private void Awake()
         {
             _destination = Pick(Journey.Current);
             _stand = _destination.Stand;
-            if (_destination.Hold != null)
+            // Back from the pub after he ate at the stand: the gas shows that he already did.
+            if (Journey.IsBackFromPub && Journey.GasFill > 0f)
             {
-                Hold = _destination.Hold.Start();
+                _stand = null;
             }
         }
 
@@ -61,6 +64,7 @@ namespace Etru.Mission
             }
 
             PlaceAtStart();
+            Journey.IsBackFromPub = false;
             if (_stand != null)
             {
                 OpenStand();
@@ -89,7 +93,6 @@ namespace Etru.Mission
                 return;
             }
 
-            UpdateHold(Time.deltaTime);
             if (_stand != null && UpdateStand(Time.deltaTime))
             {
                 return;
@@ -122,25 +125,6 @@ namespace Etru.Mission
             return false;
         }
 
-        /// <summary>The clock only runs while the game runs, and stops at the door.</summary>
-        private void UpdateHold(float deltaTime)
-        {
-            if (Hold == null)
-            {
-                return;
-            }
-
-            Journey.BladderMl = Hold.Tick(deltaTime, Journey.BladderMl);
-            if (Hold.IsLeaking && !_hasLeaked)
-            {
-                _hasLeaked = true;
-                if (_destination.Leak != null)
-                {
-                    play.Dialogue.Play(_destination.Leak.Lines);
-                }
-            }
-        }
-
         private CityDestination Pick(Journey.Leg leg)
         {
             foreach (CityDestination destination in destinations)
@@ -157,12 +141,13 @@ namespace Etru.Mission
         /// <summary>Gordan and the van start in front of the place he comes from.</summary>
         private void PlaceAtStart()
         {
-            Transform vanStart = _destination.VanStart;
+            CityDestination start = Journey.IsBackFromPub && pubStart != null ? pubStart : _destination;
+            Transform vanStart = start.VanStart;
             van.PlaceAt(vanStart.position, vanStart.rotation);
 
             // The body of the walker only follows a new position while it is switched off.
             walker.gameObject.SetActive(false);
-            walker.StandAt(_destination.WalkerStart.position, _destination.WalkerStart.eulerAngles.y);
+            walker.StandAt(start.WalkerStart.position, start.WalkerStart.eulerAngles.y);
             walker.gameObject.SetActive(true);
         }
 
@@ -181,6 +166,12 @@ namespace Etru.Mission
             if (door != null)
             {
                 door.IsAvailable = goal == Goal.Enter;
+            }
+
+            // Between two jobs he may always stop for a beer, only not before he ate at the stand.
+            if (pubDoor != null && pubDoor != door)
+            {
+                pubDoor.IsAvailable = _stand == null;
             }
 
             (string objective, Transform place) = goal switch
@@ -218,14 +209,30 @@ namespace Etru.Mission
                 return;
             }
 
-            if (thing == _destination.Door && thing != null && !_isLeaving)
+            if (thing == null || _isLeaving)
             {
-                _isLeaving = true;
-                play.CanWalk = false;
-                play.Fade.GoDark();
+                return;
+            }
+
+            if (thing == _destination.Door)
+            {
+                GoThrough(_destination.Scene);
+            }
+            else if (thing == pubDoor)
+            {
+                Journey.IsPubVisit = true;
+                GoThrough(GameScenes.Pub);
             }
         }
 
-        private void Leave() => GameScenes.Continue(_destination.Scene, pointerLock);
+        private void GoThrough(string scene)
+        {
+            _isLeaving = true;
+            _leavingTo = scene;
+            play.CanWalk = false;
+            play.Fade.GoDark();
+        }
+
+        private void Leave() => GameScenes.Continue(_leavingTo, pointerLock);
     }
 }

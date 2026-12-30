@@ -49,10 +49,11 @@
     color: rgb(255, 168, 150);
 }
 
+/* Under the money and the bladder of the status display. */
 .squeeze {
     position: absolute;
     right: 40px;
-    top: 36px;
+    top: 140px;
     max-width: 620px;
     padding: 16px 20px;
     white-space: normal;
@@ -68,7 +69,7 @@
 .time {
     position: absolute;
     left: 50%;
-    top: 36px;
+    top: 150px;
     width: 220px;
     margin-left: -110px;
     padding: 10px 20px;
