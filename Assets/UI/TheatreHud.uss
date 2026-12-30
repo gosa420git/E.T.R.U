@@ -1,0 +1,191 @@
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: rgb(255, 255, 255);
+}
+
+/* In the lower right corner: the cleaning display uses the top and the middle of the bottom,
+   and the money and the bladder sit in the lower left corner. */
+.panel {
+    position: absolute;
+    right: 40px;
+    bottom: 40px;
+    width: 520px;
+    padding: 12px 18px 14px 18px;
+    background-color: rgba(20, 24, 30, 0.78);
+    border-radius: 14px;
+}
+
+.line {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hall {
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(247, 209, 58);
+}
+
+.warnings {
+    font-size: 22px;
+    -unity-font-style: bold;
+}
+
+.warnings--last {
+    color: rgb(255, 110, 100);
+}
+
+.next {
+    height: 24px;
+    font-size: 19px;
+    color: rgb(200, 205, 215);
+}
+
+/* The bars of the wave are made in code, one per sample, and only their heights change. */
+.wave {
+    height: 54px;
+    margin-top: 4px;
+    flex-direction: row;
+    align-items: flex-end;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.wave-bar {
+    flex-grow: 1;
+    margin: 0 1px;
+    background-color: rgb(110, 170, 235);
+    border-radius: 2px 2px 0 0;
+}
+
+.meter {
+    height: 20px;
+    margin-top: 8px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.meter-hall {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background-color: rgb(110, 170, 235);
+}
+
+/* Gordan's own sound: a line on the meter, green while the hall covers it, red when it is heard. */
+.meter-you {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 6px;
+    margin-left: -3px;
+    background-color: rgb(126, 200, 80);
+}
+
+.meter-you--heard {
+    background-color: rgb(235, 70, 60);
+}
+
+.hall-db,
+.you-db {
+    margin-top: 4px;
+    font-size: 21px;
+}
+
+.you-db {
+    color: rgb(126, 200, 80);
+}
+
+.heard {
+    margin-top: 4px;
+    font-size: 21px;
+    -unity-font-style: bold;
+    color: rgb(255, 110, 100);
+}
+
+.squeeze {
+    margin-top: 8px;
+}
+
+.squeeze-text {
+    font-size: 21px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.squeeze-bar {
+    height: 12px;
+    margin-top: 4px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.squeeze-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background-color: rgb(247, 209, 58);
+}
+
+.squeeze--slipping .squeeze-text {
+    color: rgb(255, 110, 100);
+}
+
+.squeeze--slipping .squeeze-fill {
+    background-color: rgb(235, 70, 60);
+}
+
+.keys {
+    margin-top: 8px;
+    font-size: 17px;
+    white-space: normal;
+    color: rgb(190, 195, 205);
+}
+
+/* Under the timer and the pressure of the cleaning display. */
+.row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 220px;
+    align-items: center;
+}
+
+.psst {
+    padding: 12px 30px;
+    align-items: center;
+    background-color: rgba(190, 40, 40, 0.88);
+    border-radius: 14px;
+}
+
+.psst-speaker {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: rgb(255, 220, 200);
+}
+
+.psst-line {
+    font-size: 44px;
+    -unity-font-style: bold;
+}
+
+.psst-points {
+    font-size: 26px;
+}
+
+.hidden {
+    display: none;
+}

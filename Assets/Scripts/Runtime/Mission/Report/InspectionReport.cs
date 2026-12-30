@@ -24,14 +24,21 @@ namespace Etru.Mission.Report
         public static InspectionReport Create(
             CleaningScore score, FinishReason reason, ReportRules rules, WageRules wages = default)
         {
-            var rows = new[]
+            var rows = new List<ReportRow>
             {
-                new ReportRow("report.clean", reason == FinishReason.Clean, score.Cleaned),
-                new ReportRow("report.tiles", score.TilePenalty == 0, -score.TilePenalty),
-                new ReportRow("report.rim", score.RimPenalty == 0, -score.RimPenalty),
-                new ReportRow("report.cover", score.CoverPenalty == 0, -score.CoverPenalty),
-                new ReportRow("report.time", reason != FinishReason.OutOfTime && score.LatePenalty == 0, -score.LatePenalty)
+                new("report.clean", reason == FinishReason.Clean, score.Cleaned),
+                new("report.tiles", score.TilePenalty == 0, -score.TilePenalty),
+                new("report.rim", score.RimPenalty == 0, -score.RimPenalty),
+                new("report.cover", score.CoverPenalty == 0, -score.CoverPenalty),
+                new("report.time", reason != FinishReason.OutOfTime && score.LatePenalty == 0, -score.LatePenalty)
             };
+            // A job with an audience: was he quiet, and did he stay to the end?
+            if (score.TracksNoise)
+            {
+                rows.Add(new ReportRow("report.quiet", score.WarningPenalty == 0, -score.WarningPenalty));
+                rows.Add(new ReportRow("report.stayed", reason != FinishReason.Ejected, -score.EjectPenalty));
+            }
+
             Verdict verdict = VerdictFor(score.Total, rules);
             return new InspectionReport(rows, score.Total, verdict, wages.PayFor(verdict));
         }

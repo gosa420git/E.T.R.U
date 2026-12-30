@@ -6,8 +6,10 @@ using UnityEngine;
 namespace Etru.Mission
 {
     /// <summary>
-    /// When the time of the raft job runs out, a woman from the deck opens the door of the toilet and screams.
-    /// Gordan turns his head to her, they exchange a few lines, she slams the door and he goes on cleaning, late.
+    /// Somebody opens the door of the toilet in the middle of a job. Gordan turns his head, they exchange a few lines,
+    /// and then the visitor slams the door and he goes on cleaning, or throws him out and the job ends.
+    /// On the raft a woman comes in when the time runs out (late); in the theatre the usher comes when the audience
+    /// has heard him once too often (thrown out).
     /// </summary>
     public sealed class BargeIn : MonoBehaviour
     {
@@ -27,6 +29,10 @@ namespace Etru.Mission
         [SerializeField] private CleaningInput input;
         [SerializeField] private DialogueScript lines;
         [SerializeField] private SwingDoor door;
+        [Tooltip("Comes in by itself when the time of the job runs out (the raft). Otherwise somebody calls ComeIn.")]
+        [SerializeField] private bool comesWhenTimeRunsOut = true;
+        [Tooltip("After the lines the job ends: he is thrown out (the theatre). Otherwise the door closes and he goes on.")]
+        [SerializeField] private bool throwsHimOut;
 
         [Header("The woman")]
         [SerializeField] private Transform woman;
@@ -45,14 +51,26 @@ namespace Etru.Mission
         private Quaternion _toilet;
         private Quaternion _door;
 
-        /// <summary>She is in the door, and the display shows the lines and the lost points.</summary>
+        /// <summary>The visitor is in the door, and the display shows the lines and the lost points.</summary>
         public bool IsShowing => _stage is Stage.TurningAway or Stage.AtDoor or Stage.Talking or Stage.TurningBack;
+
+        /// <summary>The points this visit costs, as the inspector will write them down.</summary>
+        public int PenaltyPoints => throwsHimOut ? session.Score.EjectPenalty : session.Score.LatePenalty;
 
         private void OnEnable() => session.TimeRanOut += OnTimeRanOut;
 
         private void OnDisable() => session.TimeRanOut -= OnTimeRanOut;
 
         private void OnTimeRanOut()
+        {
+            if (comesWhenTimeRunsOut)
+            {
+                ComeIn();
+            }
+        }
+
+        /// <summary>Opens the door: the stream dies down and Gordan turns to the visitor.</summary>
+        public void ComeIn()
         {
             if (_stage != Stage.Waiting)
             {
@@ -120,6 +138,15 @@ namespace Etru.Mission
             play.Dialogue.Tick(Time.deltaTime);
             if (play.Dialogue.IsPlaying)
             {
+                return;
+            }
+
+            if (throwsHimOut)
+            {
+                // He stays turned to the door while the inspector writes it all down.
+                session.IsInterrupted = false;
+                session.Eject();
+                Begin(Stage.Done);
                 return;
             }
 

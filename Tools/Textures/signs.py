@@ -1,4 +1,5 @@
-"""Draws the signs of the small office, the big office that is for sale, the raft, the food stand and the moto pub. Run it from any folder:
+"""Draws the signs of the small office, the big office that is for sale, the raft, the food stand, the moto pub and the
+theatre. Run it from any folder:
 
     python Tools/Textures/signs.py
 
@@ -159,6 +160,14 @@ def pub():
     image.save(FOLDER / "sign_pub.png")
 
 
+def theatre():
+    """The name on the frieze over the columns of the theatre: gold letters on wine red."""
+    wine, gold = (122, 26, 38), (232, 188, 84)
+    image, draw = board((1280, 128), wine, gold)
+    centred(draw, 22, "POZORIŠTE  ·  THEATRE", 76, gold)
+    image.save(FOLDER / "sign_theatre.png")
+
+
 if __name__ == "__main__":
     small_office()
     for_sale()
@@ -168,3 +177,4 @@ if __name__ == "__main__":
     food_stand()
     food_menu()
     pub()
+    theatre()

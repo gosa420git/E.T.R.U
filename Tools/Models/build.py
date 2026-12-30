@@ -1,7 +1,7 @@
 """Builds the room models. Run it from any folder:
 
     pip install bpy==5.3.1
-    python Tools/Models/build.py [toilet_room] [post_hall] [office] [door] [phone] [houses] [landmarks] [street] [pub_room] [raft] [raft_toilet] [home_street] [food_stand]
+    python Tools/Models/build.py [toilet_room] [post_hall] [office] [door] [phone] [houses] [landmarks] [street] [pub_room] [raft] [raft_toilet] [home_street] [food_stand] [theatre] [theatre_hall] [theatre_toilet]
 
 Add --draft for a fast, grainy bake while working on a shape.
 """
@@ -27,6 +27,9 @@ MODELS = {
     "raft_toilet": "wc_splav.glb",
     "home_street": "kuca_gordan.glb",
     "food_stand": "meksicki_stand.glb",
+    "theatre": "pozoriste.glb",
+    "theatre_hall": "pozoriste_sala.glb",
+    "theatre_toilet": "wc_pozoriste.glb",
 }
 FOLDER = pathlib.Path(__file__).resolve().parents[2] / "Assets/Art/Models"
 

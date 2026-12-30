@@ -81,8 +81,16 @@ namespace Etru.EditorTools
         /// <summary>At the end of the street down to the raft. The frame lies along the street.</summary>
         public static readonly Vector2 RaftParking = new(RaftStreet, RaftStreetEnd + 4f);
 
-        /// <summary>On the west street next to the theatre lot. The frame lies along the street.</summary>
+        /// <summary>On the west street in front of the theatre. The frame lies along the street.</summary>
         public static readonly Vector2 TheatreParking = new(WestStreet - LaneOffset, -95f);
+
+        /// <summary>
+        /// The theatre (6 on the map), on the west side of the west street. Its origin is the middle of its front, on
+        /// the line of the house fronts, and its front looks east, at the street and the parking place.
+        /// </summary>
+        public static readonly Vector2 TheatreFront = new(WestStreet - RoadHalfWidth - SidewalkWidth, -95f);
+        /// <summary>Degrees: the model faces -Z, so this turns its front to the east.</summary>
+        public const float TheatreTurn = -90f;
 
         /// <summary>Where the gangway of the raft meets the sea wall, and the way from there out to sea.</summary>
         private static readonly (Vector2 point, Vector2 outward) RaftShore = SouthShoreAt(RaftStreet);
@@ -111,7 +119,7 @@ namespace Etru.EditorTools
             (PostFront + Vector2.up * 8f, 17f),
             (new Vector2(107f, 20f), 15f),   // Pub
             (new Vector2(229f, 60f), 18f),   // House
-            (new Vector2(-105f, -90f), 18f), // Theatre
+            (TheatreFront + Vector2.left * 9f, 15f), // Theatre
             (new Vector2(RaftStreet, RaftStreetEnd - 6f), 10f), // In front of the raft
             (Kiosks[0], 3f), (Kiosks[1], 3f),
             (ToiletCabins[0], 1.5f), (ToiletCabins[1], 1.5f)

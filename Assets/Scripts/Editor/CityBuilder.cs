@@ -36,6 +36,7 @@ namespace Etru.EditorTools
             Transform post = BuildPost(island);
             Transform pub = BuildPub(island);
             Transform raft = BuildRaft(island);
+            Transform theatre = BuildTheatre(island);
             FoodStand stand = BuildFoodStand(island);
 
             Vector2 officeFront = CityPlan.OfficeFront;
@@ -71,11 +72,10 @@ namespace Etru.EditorTools
                     LegStart(island, CityPlan.PubFront, 180f, LaneBefore(CityPlan.PubFront), West),
                     raftParking, RaftGate(raft), GameScenes.Raft, raft.TransformPoint(RaftModel.GateCentre + Vector3.up * 2f),
                     "objective.driveRaft", "objective.raftGate", "RaftDeparture", "RaftArrival"),
-                // The theatre is not built yet: the way ends at its parking place, and the door and the scene come later.
                 BuildDestination("Way To The Theatre", Journey.Leg.ToTheatre, island,
                     LegStart(island, officeFront, 85f, LaneBefore(officeFront), West),
-                    theatreParking, null, string.Empty, theatreParking.position + Vector3.up * 1.4f,
-                    "objective.driveTheatre", "objective.theatreSoon", "TheatreDeparture", "TheatreArrival")
+                    theatreParking, TheatreDoor(theatre), GameScenes.Theatre, Above(theatre),
+                    "objective.driveTheatre", "objective.theatreDoor", "TheatreDeparture", "TheatreArrival")
             };
             // He eats at the stand in front of the office before he can get into the van.
             SceneParts.Assign(destinations[3], ("stand", stand));
@@ -279,6 +279,30 @@ namespace Etru.EditorTools
             body.localScale *= height;
             RoomModelBuilder.Blocker("Body", person.transform,
                 new Vector3(0f, height * 0.5f, 0f), new Vector3(0.6f, height, 0.45f));
+        }
+
+        /// <summary>
+        /// The theatre on the west side of the west street, its columns looking at the street. Its origin is the
+        /// middle of its front, on the line of the house fronts; the steps and the columns stand behind that line.
+        /// </summary>
+        private static Transform BuildTheatre(Transform island)
+        {
+            Transform theatre = SceneParts.Child("Theatre", island, IslandBuilder.ToWorld(CityPlan.TheatreFront)).transform;
+            theatre.localRotation = Quaternion.Euler(0f, CityPlan.TheatreTurn, 0f);
+            GameObject model = TownModels.Place(TheatreModel.OutsideFile, TheatreModel.OutsidePart, theatre,
+                Vector3.up * IslandBuilder.SidewalkHeight, Quaternion.identity);
+            Vector3 size = TheatreModel.OutsideSize;
+            TownModels.Block(model, new Vector3(0f, size.y * 0.5f, size.z * 0.5f), size);
+            SceneParts.Sign("SignTheatre", theatre, TheatreModel.FriezeSign, 0f, TheatreModel.FriezeSignSize);
+            return theatre;
+        }
+
+        /// <summary>The middle door, used from the foot of the steps.</summary>
+        private static Interactable TheatreDoor(Transform theatre)
+        {
+            GameObject door = SceneParts.Child("Door", theatre, TheatreModel.Entrance, typeof(BoxCollider));
+            door.GetComponent<BoxCollider>().size = new Vector3(4f, 3.2f, 0.24f);
+            return FirstPersonBuilder.MakeInteractable(door, "use.theatreDoor", isAvailable: false);
         }
 
         /// <summary>The arch over the steps to the gangway. Going through it leads onto the raft.</summary>

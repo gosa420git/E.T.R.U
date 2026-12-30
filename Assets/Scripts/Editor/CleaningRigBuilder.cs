@@ -25,7 +25,7 @@ namespace Etru.EditorTools
     internal static class CleaningRigBuilder
     {
         private const string ToiletPath = "Assets/Art/Models/wc_solja_v1.glb";
-        private static readonly Vector3 Drain = new(0f, 0.2f, -0.115f);
+        internal static readonly Vector3 Drain = new(0f, 0.2f, -0.115f);
         private const float LidStretch = 1.16f;
 
         /// <summary>Call it after the new scene is open, because opening a scene unloads assets.</summary>

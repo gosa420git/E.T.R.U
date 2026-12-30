@@ -18,7 +18,7 @@ Ideas the author asked for that are not built yet.
 ## City and driving, next step
 
 - Traffic, pedestrians, traffic lights and the police patrol.
-- Theatre and the boardwalk. Their lots are still empty (`CityPlan.FreeLots`). The pub, the raft and Gordan's house (from outside, `HomeStreetBuilder`) are built.
+- The boardwalk. Its lot is still empty (`CityPlan.FreeLots`). The pub, the raft, the theatre and Gordan's house (from outside, `HomeStreetBuilder`) are built.
 - At a red light Gordan squirms and hints that the player could run it (needs traffic lights first).
 - Engine, brakes and crash sounds.
 
@@ -62,8 +62,17 @@ The author's idea, still to be worked out:
 ## Food stand and the way to the theatre, next step
 
 - Built: Mića's stand "El Pasulj" in front of the small office, one dish (bean burrito, 350 din, +85 % gas, `Data/Food/FoodSettings.asset`). Gas is carried in `Journey.GasFill` and shown under the bladder.
-- The theatre scene: put its door and scene on the destination "Way To The Theatre" in `CityBuilder` (now the way ends at the parking place on the west street, `CityPlan.TheatreParking`), read `Journey.GasFill` when it starts (85 % after the burrito) and give a value of its own when it is played alone.
 - More dishes later: each is one entry in `FoodSettings.dishes` with its own price, gas and eating time, and one board (`Interactable`) on the stand in the same order. The menu picture `sign_food_menu.png` shows only the burrito.
 - The vendor is his own Tripo character (`prodavac-hrane-3Dmodel.glb`). His name Mića, the name of the stand and his lines are placeholders the author can change.
 - If his money is short, Mića gives the burrito on tab (`givesOnTab`), so nobody gets stuck before the theatre.
 - Sounds: frying, the bell, eating, the stomach rumbling.
+
+## Theatre, next step
+
+- Built: the theatre on the west street, the foyer, the hall and the toilet next to it (`Theatre.unity`), the play behind the wall, the gas, the squeeze, the warnings and the usher. Numbers in `Data/Theatre/TheatreSettings.asset`, points in `Data/Cleaning/TheatreToiletRules.asset`.
+- The bow on the stage with the actors: a cinematic, made later together with the other cinematics. It goes in `TheatreMission.EndPrologue`, before the card that ends the prologue.
+- The card that ends the prologue (`theatre.end`) starts the game again from the office. When the game goes on after the prologue (Gordan saving money for his own firm), the next part starts from there instead.
+- Sounds (ElevenLabs): the slots wait in `TheatreAudio` (a loop for each kind of hall noise, the farts, the "Psssst!"). The game itself runs on the simulated hall noise, so it works without them.
+- Actors: three pedestrians stand on the stage as placeholders, and the audience are pedestrians too. The theatre could get its own Tripo actors (in costume) and an usher.
+- A longer squeeze as an upgrade (the author's idea): `GasRules.maxHoldSeconds`.
+- Numbers to try out when the author plays it: how fast the gas builds (`risePerSecond`), the loudness of the farts and of the hall parts, and the points for a warning (5) and for being thrown out (30).

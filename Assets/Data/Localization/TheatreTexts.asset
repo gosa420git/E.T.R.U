@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28a8ae236e475431c395648cac84d4f7, type: 3}
+  m_Name: TheatreTexts
+  m_EditorClassIdentifier: 
+  entries:
+  - key: speaker.usher
+    serbian: "Razvodnik"
+    english: "Usher"
+  - key: speaker.audience
+    serbian: "Publika"
+    english: "Audience"
+  - key: theatre.start.title
+    serbian: "Pozori\u0161te"
+    english: "The theatre"
+  - key: theatre.start.body
+    serbian: "Klikni da nastavi\u0161.\n\nWASD: hodanje   |   Mi\u0161: pogled   |   E: koristi   |   P: pauza\nKod \u0161olje: Space je prde\u017e (dodir kratak, dr\u017eanje dug)   |   levi + desni klik i povuci mi\u0161 ka sebi: stiskanje"
+    english: "Click to continue.\n\nWASD: walk   |   Mouse: look   |   E: use   |   P: pause\nAt the toilet: Space farts (tap short, hold long)   |   left + right click and pull the mouse back: squeeze"
+  - key: objective.theatreToilet
+    serbian: "o\u010disti WC pored sale, i to tiho"
+    english: "clean the toilet next to the hall, quietly"
+  - key: use.theatreUsher
+    serbian: "pri\u010daj sa razvodnikom"
+    english: "talk to the usher"
+  - key: use.theatreToiletDoor
+    serbian: "u\u0111i u WC"
+    english: "enter the toilet"
+  - key: hall.sound.silence
+    serbian: "ti\u0161ina"
+    english: "silence"
+  - key: hall.sound.talking
+    serbian: "glumci govore"
+    english: "actors talking"
+  - key: hall.sound.laughter
+    serbian: "smeh"
+    english: "laughter"
+  - key: hall.sound.applause
+    serbian: "aplauz"
+    english: "applause"
+  - key: hall.sound.music
+    serbian: "muzika"
+    english: "music"
+  - key: hall.sound.drums
+    serbian: "bubnjevi"
+    english: "drums"
+  - key: theatre.hall
+    serbian: "Sala: {0}"
+    english: "Hall: {0}"
+  - key: theatre.next
+    serbian: "Uskoro: {0}"
+    english: "Coming up: {0}"
+  - key: theatre.hallDb
+    serbian: "Sala {0} dB"
+    english: "Hall {0} dB"
+  - key: theatre.youDb
+    serbian: "Ti {0} dB"
+    english: "You {0} dB"
+  - key: theatre.heard
+    serbian: "\u010cuje se!"
+    english: "They can hear you!"
+  - key: theatre.warnings
+    serbian: "Opomene: {0} / {1}"
+    english: "Warnings: {0} / {1}"
+  - key: theatre.psst.1
+    serbian: "Psssst!"
+    english: "Psssst!"
+  - key: theatre.psst.2
+    serbian: "Pssst! Ti\u0161e tamo!"
+    english: "Shhh! Quiet back there!"
+  - key: theatre.psst.3
+    serbian: "PSSSSST!!! Ko to radi?!"
+    english: "SHHHHH!!! Who is doing that?!"
+  - key: theatre.warningPenalty
+    serbian: "-{0} poena"
+    english: "-{0} points"
+  - key: theatre.ejected
+    serbian: "Izba\u010den: -{0} poena"
+    english: "Thrown out: -{0} points"
+  - key: theatre.squeeze
+    serbian: "Stiska\u0161 {0:0.0} / {1} s, pustio bi {2} dB"
+    english: "Squeezing {0:0.0} / {1} s, letting go now: {2} dB"
+  - key: theatre.keys
+    serbian: "Space: prde\u017e (dodir kratak, dr\u017eanje dug)   \u00b7   levi + desni klik i povuci mi\u0161 ka sebi: stiskanje   \u00b7   mlaz u vodu je glasan, po porcelanu tih"
+    english: "Space: fart (tap short, hold long)   \u00b7   left + right click and pull the mouse back: squeeze   \u00b7   the stream is loud in the water, quiet on the porcelain"
+  - key: theatreEntrance.1
+    serbian: "Nisam trebao da jedem onaj burito."
+    english: "I shouldn't have eaten that burrito."
+  - key: theatreEntrance.2
+    serbian: "Tiho, Gordane. Kultura."
+    english: "Quiet, Gordan. Culture."
+  - key: theatreUsher.1
+    serbian: "Predstava je po\u010dela. Ulaz u salu je zatvoren."
+    english: "The play has started. The hall is closed."
+  - key: theatreUsher.2
+    serbian: "Ja sam ovde zbog \u0161olje, ne zbog predstave. E.T.R.U."
+    english: "I'm here for the toilet, not the show. E.T.R.U."
+  - key: theatreUsher.3
+    serbian: "WC je odmah tu. Samo vas molim: tiho. Zid je tanak."
+    english: "The toilet is right there. Just please, be quiet. The wall is thin."
+  - key: theatreEject.1
+    serbian: "Gospodine! \u010cetvrti put! Cela sala vas \u010duje!"
+    english: "Sir! The fourth time! The whole hall can hear you!"
+  - key: theatreEject.2
+    serbian: "Ali nisam zavr\u0161io \u0161olju!"
+    english: "But I haven't finished the toilet!"
+  - key: theatreEject.3
+    serbian: "Napolje. Odmah."
+    english: "Out. Now."
+  - key: report.place.theatre
+    serbian: "Pozori\u0161te, WC pored sale"
+    english: "Theatre, toilet next to the hall"
+  - key: report.quiet
+    serbian: "Tiho, bez opomena"
+    english: "Quiet, no warnings"
+  - key: report.stayed
+    serbian: "Ostao do kraja"
+    english: "Stayed to the end"
+  - key: theatre.end.title
+    serbian: "Kraj prologa"
+    english: "End of the prologue"
+  - key: theatre.end.body
+    serbian: "Gordan je pre\u017eiveo i pozori\u0161te. Prolog je zavr\u0161en.\nOd sada Gordan skuplja novac da otvori svoju firmu.\n\nNastavak uskoro.\n\nKlikni da igra\u0161 ispo\u010detka.   |   R: ponovi \u010di\u0161\u0107enje"
+    english: "Gordan survived the theatre too. The prologue is over.\nFrom now on, Gordan is saving money to open his own firm.\n\nTo be continued.\n\nClick to play again.   |   R: clean again"

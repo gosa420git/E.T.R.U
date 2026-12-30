@@ -79,3 +79,6 @@ MonoBehaviour:
   - key: finish.empty
     serbian: "Be\u0161ika je prazna!"
     english: "The bladder is empty!"
+  - key: finish.ejected
+    serbian: "Razvodnik te je izbacio."
+    english: "The usher threw you out."

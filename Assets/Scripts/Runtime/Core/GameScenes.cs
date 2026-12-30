@@ -16,6 +16,9 @@ namespace Etru.Core
         /// <summary>The office on the morning before the theatre, with the boss's dirty toilet.</summary>
         public const string BossToilet = "BossToilet";
 
+        /// <summary>The theatre during the play. Its job ends the prologue.</summary>
+        public const string Theatre = "Theatre";
+
         /// <summary>Loads a scene and keeps the mouse, so play goes on without another click.</summary>
         public static void Continue(string scene, PointerLock pointerLock)
         {

@@ -65,12 +65,36 @@ namespace Etru.Cleaning
         public float CleanedFraction => stains.CleanedFraction;
 
         public CleaningScore Score =>
-            new(rules.Score, stains.CleanedFraction, _misses, IsLate);
+            new(rules.Score, stains.CleanedFraction, _misses, IsLate, Noise);
+
+        /// <summary>The audience of a job that has to be quiet writes it here. Other jobs leave it alone.</summary>
+        public NoiseRecord Noise { get; set; }
+
+        /// <summary>Where the stream lands in this frame. Only meaningful while <see cref="IsLanding"/> is true.</summary>
+        public StreamHit Landing { get; private set; }
+
+        /// <summary>The stream reached a surface in this frame.</summary>
+        public bool IsLanding { get; private set; }
+
+        /// <summary>Strength of the stream in this frame, 1 for a full bladder.</summary>
+        public float Pressure { get; private set; }
 
         /// <summary>
         /// Starts with what Gordan brings along instead of a full bladder. Call it before the session is switched on.
         /// </summary>
         public void StartWith(float ml) => _startMl = ml;
+
+        /// <summary>Somebody throws him out: the job ends now, with what he has cleaned so far.</summary>
+        public void Eject()
+        {
+            if (State is CleaningState.Finished)
+            {
+                return;
+            }
+
+            FinishReason = FinishReason.Ejected;
+            StopPlaying(CleaningState.Finished);
+        }
 
         private void Awake()
         {
@@ -138,6 +162,8 @@ namespace Etru.Cleaning
 
         private void UpdatePlaying(float deltaTime)
         {
+            IsLanding = false;
+            Pressure = 0f;
             if (input.PausePressed)
             {
                 Pause();
@@ -240,10 +266,14 @@ namespace Etru.Cleaning
         {
             float pressure = bladderSettings.PressureAt(Bladder.Fill) * Flow.Power;
             float ml = Bladder.Drain(bladderSettings.FlowMlPerSecond * pressure * deltaTime);
+            Pressure = pressure;
             if (!emitter.Fire(pressure, ml, out StreamHit hit))
             {
                 return;
             }
+
+            Landing = hit;
+            IsLanding = true;
 
             stains.Clean(hit.Point, hit.Ml, rules.DoneAtCleaned);
             _misses.Add(hit.Kind, hit.Ml);
@@ -280,6 +310,8 @@ namespace Etru.Cleaning
         /// <summary>The flow keeps its state, so pausing is not a way to stop the stream.</summary>
         private void StopPlaying(CleaningState next)
         {
+            IsLanding = false;
+            Pressure = 0f;
             emitter.Stop();
             Squeeze.Reset();
             pointerLock.Release();

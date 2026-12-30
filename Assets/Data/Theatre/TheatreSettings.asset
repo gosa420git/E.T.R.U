@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 547a2ced76e44b2fb748e8022f1ca9bc, type: 3}
+  m_Name: TheatreSettings
+  m_EditorClassIdentifier: 
+  show:
+    segments:
+    - sound: 3
+      seconds: 6
+      decibels: 42
+    - sound: 1
+      seconds: 9
+      decibels: 14
+    - sound: 2
+      seconds: 3.5
+      decibels: 32
+    - sound: 1
+      seconds: 7
+      decibels: 13
+    - sound: 4
+      seconds: 10
+      decibels: 27
+    - sound: 0
+      seconds: 4
+      decibels: 5
+    - sound: 1
+      seconds: 8
+      decibels: 15
+    - sound: 5
+      seconds: 5
+      decibels: 38
+    - sound: 1
+      seconds: 6
+      decibels: 12
+    - sound: 2
+      seconds: 4
+      decibels: 34
+    - sound: 1
+      seconds: 9
+      decibels: 14
+    - sound: 3
+      seconds: 5
+      decibels: 40
+    fadeSeconds: 0.8
+    wobbleDecibels: 2.5
+    wobbleSpeed: 0.7
+    announceSeconds: 3
+  gas:
+    risePerSecond: 0.0045
+    emptyBelow: 0.03
+    tapSeconds: 0.25
+    shortSeconds: 0.45
+    shortGas: 0.06
+    shortDecibels: 20
+    longGasPerSecond: 0.12
+    longDecibelsPerSecond: 9
+    longMaxDecibels: 42
+    forcedGas: 0.25
+    forcedDecibels: 38
+    forcedSeconds: 1.2
+    squeezePullPixels: 40
+    maxHoldSeconds: 10
+    slippingFromSeconds: 7
+    heldStartDecibels: 24
+    heldDecibelsPerSecond: 3.2
+  hearing:
+    marginDecibels: 0
+    warnings: 3
+    calmSeconds: 2.5
+    streamSeconds: 1.2
+    waterDecibels: 26
+    porcelainDecibels: 9
+    splashDecibels: 15
+    waterRadius: 0.1
+  aloneGasFill: 0.85

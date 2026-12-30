@@ -64,7 +64,7 @@ namespace Etru.EditorTools
 
             FirstPersonBuilder.BuildHud(play, systems, "raft.start", cleaning.Session);
             SceneParts.Hud<BargeInHud>("Barge In HUD", null, "Assets/UI/BargeInHud.uxml", 1,
-                ("bargeIn", bargeIn), ("play", play), ("session", cleaning.Session), ("localizer", systems.Localizer));
+                ("bargeIn", bargeIn), ("play", play), ("localizer", systems.Localizer));
         }
 
         /// <summary>The sea around the raft, and the shore behind the gangway with houses looking at the water.</summary>

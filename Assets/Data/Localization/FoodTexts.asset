@@ -67,12 +67,15 @@ MonoBehaviour:
   - key: objective.driveTheatre
     serbian: "odvezi se do pozori\u0161ta"
     english: "drive to the theatre"
-  - key: objective.theatreSoon
-    serbian: "pozori\u0161te sti\u017ee uskoro"
-    english: "the theatre is coming soon"
+  - key: objective.theatreDoor
+    serbian: "u\u0111i u pozori\u0161te"
+    english: "go into the theatre"
   - key: theatreDeparture.1
     serbian: "Predstava je ve\u0107 po\u010dela. Unutra moram da budem tih."
     english: "The play has already started. Inside, I have to be quiet."
   - key: theatreArrival.1
-    serbian: "Pozori\u0161te. Jo\u0161 ga grade, pa \u0107emo unutra malo kasnije."
-    english: "The theatre. It's still being built, so we'll go in a bit later."
+    serbian: "Pozori\u0161te. Predstava je ve\u0107 po\u010dela, ulazim na prste."
+    english: "The theatre. The play has already started, so in I go on tiptoe."
+  - key: use.theatreDoor
+    serbian: "u\u0111i u pozori\u0161te"
+    english: "enter the theatre"

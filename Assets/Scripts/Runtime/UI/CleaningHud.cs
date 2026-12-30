@@ -175,6 +175,7 @@ namespace Etru.UI
         {
             FinishReason.OutOfTime => "finish.time",
             FinishReason.BladderEmpty => "finish.empty",
+            FinishReason.Ejected => "finish.ejected",
             _ => "finish.clean"
         };
     }

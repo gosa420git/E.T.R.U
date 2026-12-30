@@ -71,6 +71,16 @@ namespace Etru.EditorTools
             new StainSpot("Spot Left", -0.11f, -0.14f, 4f, new Vector2(0.075f, 0.1f), 11f),
             new StainSpot("Spot Right", 0.105f, -0.08f, -8f, new Vector2(0.07f, 0.09f), 15f));
 
+        /// <summary>
+        /// The toilet next to the hall of the theatre: four fresh stains, no time limit, but the audience is listening
+        /// (TheatreToiletRules: points for each warning and for being thrown out).
+        /// </summary>
+        public static readonly ToiletJob Theatre = new("TheatreToiletRules", "FreshStain", "ToiletSettings",
+            new StainSpot("Skid Mark Front", 0.0f, -0.25f, 4f, new Vector2(0.1f, 0.2f), 4f),
+            new StainSpot("Skid Mark Back", -0.015f, 0.01f, -10f, new Vector2(0.09f, 0.12f), 8f),
+            new StainSpot("Spot Left", -0.1f, -0.12f, 10f, new Vector2(0.07f, 0.1f), 12f),
+            new StainSpot("Spot Right", 0.11f, -0.16f, -4f, new Vector2(0.075f, 0.1f), 16f));
+
         private static string Path(string asset) => $"Assets/Data/Cleaning/{asset}.asset";
     }
 }

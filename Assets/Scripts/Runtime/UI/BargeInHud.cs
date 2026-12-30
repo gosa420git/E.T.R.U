@@ -1,4 +1,3 @@
-using Etru.Cleaning;
 using Etru.Dialogues;
 using Etru.Localization;
 using Etru.Mission;
@@ -7,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Etru.UI
 {
-    /// <summary>The lines and the lost points while the woman stands in the door of the raft toilet.</summary>
+    /// <summary>The lines and the lost points while somebody stands in the door of the toilet.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class BargeInHud : MonoBehaviour
     {
@@ -15,8 +14,9 @@ namespace Etru.UI
 
         [SerializeField] private BargeIn bargeIn;
         [SerializeField] private FirstPersonPlay play;
-        [SerializeField] private CleaningSession session;
         [SerializeField] private Localizer localizer;
+        [Tooltip("Text of the lost points, with {0} for the number.")]
+        [SerializeField] private string penaltyKey = "raft.late";
 
         private VisualElement _screen;
         private VisualElement _subtitle;
@@ -52,7 +52,7 @@ namespace Etru.UI
         {
             _shown = bargeIn.IsShowing;
             _screen.EnableInClassList(HiddenClass, _shown != true);
-            _late.text = localizer.Format("raft.late", session.Score.LatePenalty);
+            _late.text = localizer.Format(penaltyKey, bargeIn.PenaltyPoints);
 
             DialogueLine? line = play.Dialogue.Current;
             _shownLine = line?.textKey;

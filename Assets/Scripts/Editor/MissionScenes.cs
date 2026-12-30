@@ -14,6 +14,7 @@ namespace Etru.EditorTools
         internal const string BossToiletTexts = "Assets/Data/Localization/BossToiletTexts.asset";
         internal const string RaftTexts = "Assets/Data/Localization/RaftTexts.asset";
         internal const string FoodTexts = "Assets/Data/Localization/FoodTexts.asset";
+        internal const string TheatreTexts = "Assets/Data/Localization/TheatreTexts.asset";
 
         private static readonly (string path, Action build)[] Story =
         {
@@ -23,7 +24,9 @@ namespace Etru.EditorTools
             (PubBuilder.ScenePath, PubBuilder.Build),
             (RaftBuilder.ScenePath, RaftBuilder.Build),
             // The morning before the theatre. The house (gajba) between them is not built yet.
-            (OfficeBuilder.BossToiletScenePath, OfficeBuilder.BuildBossToilet)
+            (OfficeBuilder.BossToiletScenePath, OfficeBuilder.BuildBossToilet),
+            // The third job, at the end of the leg past the food stand. It ends the prologue.
+            (TheatreBuilder.ScenePath, TheatreBuilder.Build)
         };
 
         [MenuItem("E.T.R.U/1. Create Mission Scenes", priority = 1)]
@@ -102,6 +105,37 @@ namespace Etru.EditorTools
             {
                 EditorSceneManager.OpenScene(CityBuilder.ScenePath);
                 SessionState.SetInt(Journey.EditorLegKey, (int)Journey.Leg.ToTheatre);
+                EditorApplication.EnterPlaymode();
+            }
+        }
+
+        /// <summary>Only the theatre, so the other scenes stay as they are.</summary>
+        [MenuItem("E.T.R.U/9. Create Theatre Scene Only", priority = 9)]
+        public static void CreateTheatre()
+        {
+            if (SceneParts.CreateScene(TheatreBuilder.ScenePath, TheatreBuilder.Build))
+            {
+                PutIntoBuild();
+            }
+        }
+
+        /// <summary>
+        /// Starts the theatre at once, with the gas of the burrito (TheatreSettings.aloneGasFill), so the levels
+        /// before it do not have to be played.
+        /// </summary>
+        [MenuItem("E.T.R.U/10. Play Theatre", priority = 10)]
+        public static void PlayTheatre()
+        {
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(TheatreBuilder.ScenePath) == null)
+            {
+                EditorUtility.DisplayDialog("E.T.R.U",
+                    "The theatre does not exist yet.\n\nRun E.T.R.U > 1. Create Mission Scenes first.", "OK");
+                return;
+            }
+
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                EditorSceneManager.OpenScene(TheatreBuilder.ScenePath);
                 EditorApplication.EnterPlaymode();
             }
         }

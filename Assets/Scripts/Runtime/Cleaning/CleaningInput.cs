@@ -22,6 +22,7 @@ namespace Etru.Cleaning
         private InputAction _pause;
         private InputAction _restart;
         private InputAction _language;
+        private InputAction _fart;
 
         public bool SprayHeld => _spray.IsPressed();
         public bool SqueezeHeld => _spray.IsPressed() && _squeeze.IsPressed();
@@ -31,6 +32,10 @@ namespace Etru.Cleaning
         public bool PausePressed => _pause.WasPressedThisFrame();
         public bool RestartPressed => _restart.WasPressedThisFrame();
         public bool LanguagePressed => _language.WasPressedThisFrame();
+
+        /// <summary>Space in the theatre: a tap is a short fart, holding it makes a long one.</summary>
+        public bool FartPressed => _fart.WasPressedThisFrame();
+        public bool FartHeld => _fart.IsPressed();
 
         /// <summary>Walking: X is right, Y is forward.</summary>
         public Vector2 Move => _move.ReadValue<Vector2>();
@@ -61,6 +66,7 @@ namespace Etru.Cleaning
             _pause = _map.FindAction("Pause", throwIfNotFound: true);
             _restart = _map.FindAction("Restart", throwIfNotFound: true);
             _language = _map.FindAction("Language", throwIfNotFound: true);
+            _fart = _map.FindAction("Fart", throwIfNotFound: true);
         }
 
         /// <summary>Mouse movement of this frame in pixels, without jumps. Call it once per frame.</summary>
