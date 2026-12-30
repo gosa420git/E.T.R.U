@@ -14,6 +14,9 @@ namespace Etru.EditorTools
         public PointerLock PointerLock;
         public Localizer Localizer;
 
+        /// <summary>The texts of the main menu and the pause menu are in every scene.</summary>
+        internal const string MenuTexts = "Assets/Data/Localization/MenuTexts.asset";
+
         public static SceneSystems Build(params string[] textPaths)
         {
             var holder = new GameObject("Systems");
@@ -27,7 +30,7 @@ namespace Etru.EditorTools
                 ("actions", SceneParts.Load<InputActionAsset>("Assets/Input/CleaningControls.inputactions")),
                 ("lookSettings", SceneParts.Load<LookSettings>("Assets/Data/Cleaning/LookSettings.asset")));
             SceneParts.Assign(systems.Localizer,
-                ("tables", textPaths.Select(SceneParts.Load<LocalizationTable>).ToArray()));
+                ("tables", textPaths.Append(MenuTexts).Distinct().Select(SceneParts.Load<LocalizationTable>).ToArray()));
             return systems;
         }
     }

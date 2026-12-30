@@ -11,6 +11,7 @@ namespace Etru.EditorTools
     internal static class FirstPersonBuilder
     {
         private const string BladderSettingsPath = "Assets/Data/Cleaning/BladderSettings.asset";
+        internal const string HudSettingsPath = "Assets/Data/UI/HudSettings.asset";
 
         public static Walker BuildWalker(Vector3 position, float turn)
         {
@@ -62,12 +63,22 @@ namespace Etru.EditorTools
             FirstPersonPlay play, SceneSystems systems, string startKey, CleaningSession cleaning = null)
         {
             // Below the start and pause screens and the inspector's paper.
+            var hudSettings = SceneParts.Load<HudSettings>(HudSettingsPath);
             StatusHud status = SceneParts.Hud<StatusHud>("Status HUD", null, "Assets/UI/StatusHud.uxml", 0,
-                ("bladder", SceneParts.Load<BladderSettings>(BladderSettingsPath)), ("localizer", systems.Localizer));
+                ("bladder", SceneParts.Load<BladderSettings>(BladderSettingsPath)), ("localizer", systems.Localizer),
+                ("hud", hudSettings));
             if (cleaning != null)
             {
                 SceneParts.Assign(status, ("cleaning", cleaning));
             }
+
+            // Above every other display of the scene, the inspector's paper included.
+            var pauseSources = cleaning != null
+                ? new MonoBehaviour[] { play, cleaning }
+                : new MonoBehaviour[] { play };
+            SceneParts.Hud<PauseMenu>("Pause Menu", null, "Assets/UI/PauseMenu.uxml", 10,
+                ("sources", pauseSources), ("pointerLock", systems.PointerLock), ("localizer", systems.Localizer),
+                ("hud", hudSettings));
 
             return SceneParts.Hud<MissionHud>("Mission HUD", null, "Assets/UI/MissionHud.uxml", 1,
                 ("play", play), ("input", systems.Input), ("localizer", systems.Localizer),

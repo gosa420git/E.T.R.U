@@ -5,6 +5,9 @@ namespace Etru.Core
     /// <summary>Names of the scenes, in the order of the story.</summary>
     public static class GameScenes
     {
+        /// <summary>The first scene of the build: New game, Continue, language and Quit.</summary>
+        public const string MainMenu = "MainMenu";
+
         public const string Office = "Office";
         public const string City = "City";
         public const string PostOffice = "PostOffice";
@@ -25,6 +28,22 @@ namespace Etru.Core
             RestartPoint.Forget();
             pointerLock.KeepForNextScene();
             SceneManager.LoadScene(scene);
+        }
+
+        /// <summary>The pause menu's Restart: the scene again from its door, with what he had when he came in.</summary>
+        public static void RestartMission(PointerLock pointerLock)
+        {
+            RestartPoint.Forget();
+            pointerLock.KeepForNextScene();
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        /// <summary>Back to the main menu, with the mouse free for its buttons.</summary>
+        public static void ToMainMenu(PointerLock pointerLock)
+        {
+            RestartPoint.Forget();
+            pointerLock.Release();
+            SceneManager.LoadScene(MainMenu);
         }
     }
 }

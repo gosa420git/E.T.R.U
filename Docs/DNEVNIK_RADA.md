@@ -4,6 +4,19 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-30 – Glavni meni, meni pauze i doteran HUD (Claude Duet, sesija iz oblaka)
+- Goša: prvi deo UI-ja (glavni meni, pauza, HUD). Podešavanja su sledeća tura. Bez Blender rendera.
+- Glavni meni: nova scena `MainMenu.unity` (`Editor/MainMenuBuilder.cs`), prva u buildu. Naslov E.T.R.U, „Služba za hitne šoljne intervencije / Emergency Toilet Response Unit“, slogan sa kombija. Dugmad: Nova igra, Nastavi (samo kad postoji sačuvano mesto, sa natpisom „Od: Pošta“ i sl.), Jezik (SR/EN, L i dalje menja), Izlaz (sakriven u browseru; u editoru gasi Play). `Runtime/UI/MainMenu.cs`, `Assets/UI/MainMenu.uxml`, zajednički stil `Assets/UI/Menu.uss`.
+- Čuvanje: `Mission/Checkpoint.cs` (jedan red teksta: scena, deonica puta, dinari, bešika, gas, plaćen) i `Mission/CheckpointStore.cs` (PlayerPrefs + `Save`, da radi i u browseru). `FirstPersonPlay.Awake` čuva mesto svaki put kad Gordan uđe u novu scenu (restart R ne čuva). `Journey.EnterScene` sada vraća true za novi ulaz; nove `Journey.Snapshot` i `Journey.Resume`. Nova igra briše sačuvano mesto.
+- Klik na Nova igra / Nastavi traži miš već na pritisak dugmeta (`UI/MenuButtons.OnPress`), pa kancelarija u browseru počinje bez još jednog klika.
+- Meni pauze u svakoj sceni na nogama (`Runtime/UI/PauseMenu.cs`, `Assets/UI/PauseMenu.uxml`, dodaje ga `FirstPersonBuilder.BuildHud`, iznad svih ostalih prikaza): Nastavi, Ponovi misiju (scena ispočetka od vrata, `GameScenes.RestartMission`), Glavni meni (`GameScenes.ToMainMenu`). Otvara se na P, na Esc gde igra dobija taster (Windows, editor; `CleaningInput.BackPressed`) i kad browser uzme miš. Dok je otvoren: `Time.timeScale` 0 i `AudioListener.pause`, igra stoji. Nastavlja se samo na P ili dugme Nastavi (klik bilo gde više ne nastavlja, da klik pripada dugmićima). `FirstPersonPlay` i `CleaningSession` implementiraju `Core/IPauseSource`. Stari tekst „Pauza / Klikni da nastaviš“ u `MissionHud` i `CleaningHud` se više ne prikazuje.
+- HUD: novac i bešika su i dalje stalno dole levo, gas kad postoji, zadatak gore levo. Traka bešike menja boju (žuta, narandžasta od 70 %, crvena od 90 % i trepće). Brojevi i boje u novom `Data/UI/HudSettings.asset` (`Runtime/UI/HudSettings.cs`), koristi ga i naslov menija.
+- Tekstovi SR/EN: nova tabela `Data/Localization/MenuTexts.asset` (`menu.*`, `pauseMenu.*`); `SceneSystems.Build` je dodaje u svaku scenu.
+- Editor: **E.T.R.U > 11. Create Main Menu Only** i **12. Play From Main Menu**; „1. Create Mission Scenes“ pravi i meni i posle otvara njega. Build lista sadrži samo scene koje postoje.
+- Provera: Runtime preveden (.NET 8 + UnityEngine 2021.3 + zamene za Input System i URP); novi `CheckpointTests` (12) i `JourneyTests` prolaze sa NUnit. Editor kod nije preveden, u Unityju nije pokretano.
+- Posle Pull-a: **E.T.R.U > 1. Create Mission Scenes** (sve scene dobijaju meni pauze), pa **12. Play From Main Menu**.
+- Otvoreno: podešavanja (zvuk, osetljivost miša, kvalitet) u sledećoj turi; pozadina glavnog menija je zasad samo boja (kasnije kombi ili Gordan).
+
 ## 2026-12-30 – Popravke posle Gošinog testa: ogledala, vrata, tablice, posteri, pozorište, splav (Claude Duet, sesija iz oblaka)
 - Goša je testirao u Unityju i poslao spisak zamerki. Urađeno u jednom prolazu, bez Blender rendera (Goša proverava u sceni posle Pull-a).
 - Kancelarija: PosterFrame i E.T.R.U poster podignuti iznad bordure pločica (sredina na 1,8 m umesto 1,6 m; `office.py`, `OfficeBuilder`).

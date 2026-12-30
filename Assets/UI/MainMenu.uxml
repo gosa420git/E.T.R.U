@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Menu.uss" />
+    <ui:VisualElement name="main" class="menu-screen menu-screen--main">
+        <ui:Label name="title" class="menu-title" />
+        <ui:Label name="subtitle" class="menu-subtitle" />
+        <ui:Label name="tagline" class="menu-tagline" />
+        <ui:VisualElement class="menu-panel">
+            <ui:Button name="new-game" class="menu-button" />
+            <ui:Button name="continue" class="menu-button" />
+            <ui:Label name="continue-place" class="menu-note" />
+            <ui:Button name="language" class="menu-button" />
+            <ui:Button name="quit" class="menu-button" />
+            <ui:Label name="hint" class="menu-hint" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

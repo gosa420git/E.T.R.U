@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28a8ae236e475431c395648cac84d4f7, type: 3}
+  m_Name: MenuTexts
+  m_EditorClassIdentifier: 
+  entries:
+  - key: menu.title
+    serbian: "E.T.R.U"
+    english: "E.T.R.U"
+  - key: menu.subtitle
+    serbian: "Slu\u017eba za hitne \u0161oljne intervencije"
+    english: "Emergency Toilet Response Unit"
+  - key: menu.tagline
+    serbian: "We come when you go!"
+    english: "We come when you go!"
+  - key: menu.newGame
+    serbian: "Nova igra"
+    english: "New game"
+  - key: menu.continue
+    serbian: "Nastavi"
+    english: "Continue"
+  - key: menu.continuePlace
+    serbian: "Od: {0}"
+    english: "From: {0}"
+  - key: menu.place.Office
+    serbian: "Kancelarija"
+    english: "The office"
+  - key: menu.place.City
+    serbian: "Grad"
+    english: "The city"
+  - key: menu.place.PostOffice
+    serbian: "Po\u0161ta"
+    english: "The post office"
+  - key: menu.place.Pub
+    serbian: "Moto pab"
+    english: "The biker pub"
+  - key: menu.place.Raft
+    serbian: "Splav"
+    english: "The raft"
+  - key: menu.place.BossToilet
+    serbian: "Gazdina \u0161olja"
+    english: "The boss's toilet"
+  - key: menu.place.Theatre
+    serbian: "Pozori\u0161te"
+    english: "The theatre"
+  - key: menu.language
+    serbian: "Jezik: srpski"
+    english: "Language: English"
+  - key: menu.quit
+    serbian: "Izlaz"
+    english: "Quit"
+  - key: menu.hint
+    serbian: "L: English"
+    english: "L: srpski"
+  - key: pauseMenu.title
+    serbian: "Pauza"
+    english: "Paused"
+  - key: pauseMenu.resume
+    serbian: "Nastavi"
+    english: "Continue"
+  - key: pauseMenu.restart
+    serbian: "Ponovi misiju"
+    english: "Restart mission"
+  - key: pauseMenu.mainMenu
+    serbian: "Glavni meni"
+    english: "Main menu"
+  - key: pauseMenu.hint
+    serbian: "P: nastavi   |   R: ispo\u010detka   |   L: English"
+    english: "P: continue   |   R: restart   |   L: srpski"

@@ -9,7 +9,7 @@ namespace Etru.Cleaning
     /// Runs one cleaning job from the first click to the score. It is the only part that reads
     /// the input, and it drives the other parts in a fixed order.
     /// </summary>
-    public sealed class CleaningSession : MonoBehaviour
+    public sealed class CleaningSession : MonoBehaviour, IPauseSource
     {
         [Header("Settings")]
         [SerializeField] private BladderSettings bladderSettings;
@@ -112,6 +112,17 @@ namespace Etru.Cleaning
             }
         }
 
+        public bool IsPaused => State == CleaningState.Paused;
+
+        /// <summary>The pause menu's Continue. Play goes on once the mouse is ours again.</summary>
+        public void Resume()
+        {
+            if (State == CleaningState.Paused)
+            {
+                pointerLock.Request();
+            }
+        }
+
         private void OnEnable() => pointerLock.Lost += Pause;
 
         private void OnDisable() => pointerLock.Lost -= Pause;
@@ -146,7 +157,8 @@ namespace Etru.Cleaning
             {
                 BeginPlaying();
             }
-            else if (input.ClickPressed || (State == CleaningState.Paused && input.PausePressed))
+            // During the pause a click belongs to the pause menu, and only P or its Continue button go on.
+            else if (State == CleaningState.Paused ? input.PausePressed : input.ClickPressed)
             {
                 pointerLock.Request();
             }
@@ -164,7 +176,7 @@ namespace Etru.Cleaning
         {
             IsLanding = false;
             Pressure = 0f;
-            if (input.PausePressed)
+            if (input.PausePressed || input.BackPressed)
             {
                 Pause();
                 return;

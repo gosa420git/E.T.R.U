@@ -138,3 +138,9 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | `sign_theatre_poster.png` | Poster of tonight's play in the theatre toilet and in the foyer: "KRALJ BEZ ŠOLJE / THE KING WITHOUT A TOILET", a comedy in three acts, with the masks of comedy and tragedy. The title is a placeholder | Claude Code (`Tools/Textures/signs.py`), 30 December 2026 |
 | `sign_theatre_poster_next.png` | Poster of the next play in the foyer: "TIŠINA, MOLIM / SILENCE, PLEASE", a drama without words. The title is a placeholder | Claude Code (`Tools/Textures/signs.py`), 30 December 2026 |
 | `sign_plates.png` | Eight Serbian number plates in one picture (blue band with SRB, city, coat of arms, number). BG 112-WC is the van's, the others hang in the moto pub. Made-up numbers, the coat of arms simplified to a red shield with a white cross | Claude Code (`Tools/Textures/signs.py`, Pillow, DejaVu Sans Bold made narrower), 30 December 2026 |
+
+## Menus (`Assets/UI/`)
+
+| File | What it is | Made with |
+|---|---|---|
+| `MainMenu.uxml`, `PauseMenu.uxml`, `Menu.uss` | Layout and look of the main menu and the pause menu (dark panels, yellow for the button under the mouse). Colours of the bars and the menu title are in `Assets/Data/UI/HudSettings.asset` | Claude Code, 30 December 2026 |

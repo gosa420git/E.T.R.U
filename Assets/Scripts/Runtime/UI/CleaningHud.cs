@@ -150,7 +150,9 @@ namespace Etru.UI
             _promptLabel.AddToClassList(HiddenClass);
             _hintLabel.text = localizer.Get("hud.hint");
             _pressureLabel.text = localizer.Get("hud.pressure.low");
-            _overlay.EnableInClassList(HiddenClass, session.State == CleaningState.Playing);
+            // The pause has its own menu (PauseMenu) above this display.
+            _overlay.EnableInClassList(HiddenClass,
+                session.State is CleaningState.Playing or CleaningState.Paused);
 
             switch (session.State)
             {

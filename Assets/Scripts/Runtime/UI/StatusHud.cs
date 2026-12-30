@@ -15,6 +15,8 @@ namespace Etru.UI
     public sealed class StatusHud : MonoBehaviour
     {
         [SerializeField] private BladderSettings bladder;
+        [Tooltip("Colours of the bars. Without it the bars keep the colours of StatusHud.uss.")]
+        [SerializeField] private HudSettings hud;
         [SerializeField] private Localizer localizer;
         [Tooltip("The cleaning of this scene, if it has one. While it runs, its bladder is the one that drains.")]
         [SerializeField] private CleaningSession cleaning;
@@ -30,6 +32,7 @@ namespace Etru.UI
         private int _shownDinars = -1;
         private int _shownMl = -1;
         private int _shownGas = -1;
+        private bool _isDanger;
 
         /// <summary>Millilitres in the bladder now. During the cleaning the stream drains them.</summary>
         private float CurrentMl =>
@@ -46,6 +49,11 @@ namespace Etru.UI
             _gas = root.Q("gas");
             _gasFill = root.Q("gas-fill");
             _gasText = root.Q<Label>("gas-text");
+            if (hud != null)
+            {
+                _gasFill.style.backgroundColor = hud.GasColour;
+            }
+
             localizer.LanguageChanged += Refresh;
         }
 
@@ -65,7 +73,24 @@ namespace Etru.UI
             {
                 _shownMl = ml;
                 _bladder.text = localizer.Format("status.bladder", ml, Mathf.RoundToInt(bladder.CapacityMl));
-                _fill.style.width = Length.Percent(Mathf.Clamp01(ml / bladder.CapacityMl) * 100f);
+                float fill = Mathf.Clamp01(ml / bladder.CapacityMl);
+                _fill.style.width = Length.Percent(fill * 100f);
+                if (hud != null)
+                {
+                    _fill.style.backgroundColor = hud.BladderColour(fill);
+                    _isDanger = hud.IsDanger(fill);
+                    if (!_isDanger)
+                    {
+                        _fill.style.opacity = 1f;
+                    }
+                }
+            }
+
+            if (_isDanger)
+            {
+                // Unscaled, so a full bladder still blinks under the pause menu.
+                float wave = Mathf.Sin(Time.unscaledTime * hud.DangerBlinksPerSecond * Mathf.PI * 2f);
+                _fill.style.opacity = Mathf.Lerp(hud.DangerLowestOpacity, 1f, 0.5f + 0.5f * wave);
             }
 
             int gas = Mathf.RoundToInt(Journey.GasFill * 100f);

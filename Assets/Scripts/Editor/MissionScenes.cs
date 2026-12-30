@@ -18,6 +18,8 @@ namespace Etru.EditorTools
 
         private static readonly (string path, Action build)[] Story =
         {
+            // First in the build, so the game starts with New game / Continue.
+            (MainMenuBuilder.ScenePath, MainMenuBuilder.Build),
             (OfficeBuilder.ScenePath, OfficeBuilder.Build),
             (CityBuilder.ScenePath, CityBuilder.Build),
             (PostOfficeBuilder.ScenePath, PostOfficeBuilder.Build),
@@ -35,7 +37,7 @@ namespace Etru.EditorTools
             if (Story.All(scene => SceneParts.CreateScene(scene.path, scene.build)))
             {
                 PutIntoBuild();
-                EditorSceneManager.OpenScene(OfficeBuilder.ScenePath);
+                EditorSceneManager.OpenScene(MainMenuBuilder.ScenePath);
             }
         }
 
@@ -140,7 +142,37 @@ namespace Etru.EditorTools
             }
         }
 
+        /// <summary>Only the main menu, so the levels stay as they are.</summary>
+        [MenuItem("E.T.R.U/11. Create Main Menu Only", priority = 11)]
+        public static void CreateMainMenu()
+        {
+            if (SceneParts.CreateScene(MainMenuBuilder.ScenePath, MainMenuBuilder.Build))
+            {
+                PutIntoBuild();
+            }
+        }
+
+        /// <summary>Starts the game the way a player does: from the main menu.</summary>
+        [MenuItem("E.T.R.U/12. Play From Main Menu", priority = 12)]
+        public static void PlayFromMainMenu()
+        {
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(MainMenuBuilder.ScenePath) == null)
+            {
+                EditorUtility.DisplayDialog("E.T.R.U",
+                    "The main menu does not exist yet.\n\nRun E.T.R.U > 11. Create Main Menu Only first.", "OK");
+                return;
+            }
+
+            if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                EditorSceneManager.OpenScene(MainMenuBuilder.ScenePath);
+                EditorApplication.EnterPlaymode();
+            }
+        }
+
+        /// <summary>Only the scenes that exist go in, so a level that was never built does not break the build.</summary>
         private static void PutIntoBuild() => EditorBuildSettings.scenes =
-            Story.Select(scene => new EditorBuildSettingsScene(scene.path, true)).ToArray();
+            Story.Where(scene => AssetDatabase.LoadAssetAtPath<SceneAsset>(scene.path) != null)
+                .Select(scene => new EditorBuildSettingsScene(scene.path, true)).ToArray();
     }
 }

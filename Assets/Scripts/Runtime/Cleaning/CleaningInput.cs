@@ -33,6 +33,12 @@ namespace Etru.Cleaning
         public bool RestartPressed => _restart.WasPressedThisFrame();
         public bool LanguagePressed => _language.WasPressedThisFrame();
 
+        /// <summary>
+        /// Esc opens the pause menu where the game gets the key (Windows, the editor). It never closes it, because
+        /// in a browser the same Esc only gives the mouse back to the page.
+        /// </summary>
+        public bool BackPressed => Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+
         /// <summary>Space in the theatre: a tap is a short fart, holding it makes a long one.</summary>
         public bool FartPressed => _fart.WasPressedThisFrame();
         public bool FartHeld => _fart.IsPressed();

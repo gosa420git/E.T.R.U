@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Menu.uss" />
+    <ui:VisualElement name="pause" class="menu-screen menu-screen--pause">
+        <ui:VisualElement class="menu-panel">
+            <ui:Label name="title" class="menu-title menu-title--pause" />
+            <ui:Button name="resume" class="menu-button" />
+            <ui:Button name="restart" class="menu-button" />
+            <ui:Button name="main-menu" class="menu-button" />
+            <ui:Label name="hint" class="menu-hint" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

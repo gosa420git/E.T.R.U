@@ -44,8 +44,9 @@ namespace Etru.Mission
         /// <summary>
         /// Call it when a scene starts. The first scene of a game fills the bladder with startBladderMl.
         /// A restart of the same scene brings back how he came in.
+        /// Returns true when he walked in from somewhere else, which is the moment to save a checkpoint.
         /// </summary>
-        public static void EnterScene(string scene, float startBladderMl)
+        public static bool EnterScene(string scene, float startBladderMl)
         {
             if (!_hasStarted)
             {
@@ -58,13 +59,30 @@ namespace Etru.Mission
                 Wallet = new Wallet(_entryDinars);
                 BladderMl = _entryBladderMl;
                 GasFill = _entryGasFill;
-                return;
+                return false;
             }
 
             _entryScene = scene;
             _entryDinars = Wallet.Dinars;
             _entryBladderMl = BladderMl;
             _entryGasFill = GasFill;
+            return true;
+        }
+
+        /// <summary>What he carries now, to be saved for the scene he just walked into.</summary>
+        public static Checkpoint Snapshot(string scene) =>
+            new(scene, Current, Wallet.Dinars, BladderMl, GasFill, HasBeenPaid);
+
+        /// <summary>The main menu's Continue: he goes on with what he had at the saved door.</summary>
+        public static void Resume(Checkpoint checkpoint)
+        {
+            Reset();
+            _hasStarted = true;
+            Current = checkpoint.Leg;
+            Wallet = new Wallet(checkpoint.Dinars);
+            BladderMl = checkpoint.BladderMl;
+            GasFill = checkpoint.GasFill;
+            HasBeenPaid = checkpoint.HasBeenPaid;
         }
 
         public static void Payday(int dinars)

@@ -13,7 +13,7 @@ namespace Etru.Mission
     /// What every scene on foot has in common: starting with a click, pause, walking, using things,
     /// subtitles and fades. The mission of the scene calls <see cref="Tick"/> and decides what happens.
     /// </summary>
-    public sealed class FirstPersonPlay : MonoBehaviour
+    public sealed class FirstPersonPlay : MonoBehaviour, IPauseSource
     {
         [Header("Settings")]
         [SerializeField] private MissionSettings missionSettings;
@@ -60,10 +60,26 @@ namespace Etru.Mission
 
         private void Awake()
         {
-            Journey.EnterScene(gameObject.scene.name, bladderSettings.StartMl);
+            string scene = gameObject.scene.name;
+            if (Journey.EnterScene(scene, bladderSettings.StartMl))
+            {
+                CheckpointStore.Save(Journey.Snapshot(scene));
+            }
+
             _probe = new InteractionProbe(walkSettings.Interaction, walker.transform);
             Fade = new Fade(missionSettings.FadeSeconds);
             Dialogue = new DialoguePlayer(dialogueSettings.Pace, localizer.Get);
+        }
+
+        public bool IsPaused => State == PlayState.Paused;
+
+        /// <summary>The pause menu's Continue. Play goes on once the mouse is ours again.</summary>
+        public void Resume()
+        {
+            if (State == PlayState.Paused)
+            {
+                pointerLock.Request();
+            }
         }
 
         private void OnEnable() => pointerLock.Lost += Pause;
@@ -91,7 +107,7 @@ namespace Etru.Mission
                 return false;
             }
 
-            if (input.PausePressed)
+            if (input.PausePressed || input.BackPressed)
             {
                 Pause();
                 return false;
@@ -109,14 +125,17 @@ namespace Etru.Mission
             State = PlayState.HandedOver;
         }
 
-        /// <summary>A browser can refuse the mouse for a moment after Esc, so every click asks again.</summary>
+        /// <summary>
+        /// A browser can refuse the mouse for a moment after Esc, so every click asks again. During the pause a click
+        /// belongs to the pause menu, and only P or its Continue button go back to playing.
+        /// </summary>
         private void UpdateWaiting()
         {
             if (pointerLock.IsLocked)
             {
                 State = PlayState.Playing;
             }
-            else if (input.ClickPressed || (State == PlayState.Paused && input.PausePressed))
+            else if (State == PlayState.Paused ? input.PausePressed : input.ClickPressed)
             {
                 pointerLock.Request();
             }
