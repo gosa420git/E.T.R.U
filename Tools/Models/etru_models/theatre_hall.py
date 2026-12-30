@@ -142,15 +142,16 @@ def _foyer_things():
     yield _foyer_chandelier()
     for z in (-8.6, -4.4):
         yield _sconce_left(z)
-    for k, x in enumerate((-3.0, -1.8)):
+    for k, (x, *_) in enumerate(POSTERS):
         yield _poster(x, k)
 
 
 def _runner():
     """A red carpet from the street door to the toilet. It counts as floor."""
+    # The gold edge lies lower than the red middle, so their tops never meet in one plane (that flickers).
     x = STREET_DOOR_X * 0.5
-    return join("Runner", [box((x, 0.006, -6.4), (1.5, 0.012, 7.6), velvet(), 0.004, 1),
-                           box((x, 0.007, -6.4), (1.62, 0.01, 7.72), gold(), 0.003, 1)])
+    return join("Runner", [box((x, 0.009, -6.4), (1.5, 0.018, 7.6), velvet(), 0.004, 1),
+                           box((x, 0.004, -6.4), (1.62, 0.008, 7.72), gold(), 0.002, 1)])
 
 
 def _street_door():
@@ -241,17 +242,16 @@ def _sconce_left(z):
                            lathe((x + 0.18, y, z), [(0.09, 0), (0.065, 0.14), (0, 0.14)], shade, 16)])
 
 
+# The two posters of the season on the back wall of the foyer: (x, y, width, height). Their pictures are textures that
+# TheatreBuilder puts on the paper (sign_theatre_poster.png and sign_theatre_poster_next.png).
+POSTERS = [(-3.0, 1.95, 0.7, 1.05), (-1.8, 1.95, 0.7, 1.05)]
+
+
 def _poster(x, index):
-    """Posters of the plays of the season on the back wall of the foyer."""
-    y, z = 1.85, FOYER["back"] - 0.03
-    paper = paint("PosterPaper", "f0dfb4")
-    tone = ("b3242f", "2f5d8c")[index]
-    parts = [box((x, y, z), (0.8, 1.15, 0.04), gold(), 0.012),
-             box((x, y, z - 0.022), (0.7, 1.05, 0.005), paint(f"Poster{tone}", tone), 0),
-             box((x, y + 0.33, z - 0.026), (0.56, 0.16, 0.004), paper, 0),
-             ball((x, y - 0.1, z - 0.03), (0.17, 0.21, 0.012), paper, 16),
-             box((x, y - 0.42, z - 0.026), (0.5, 0.06, 0.004), paper, 0)]
-    return join("Poster", parts)
+    _, y, width, height = POSTERS[index]
+    z = FOYER["back"] - 0.03
+    return join("Poster", [box((x, y, z), (width + 0.1, height + 0.1, 0.04), gold(), 0.012),
+                           box((x, y, z - 0.022), (width, height, 0.005), paint("PosterPaper", "f0dfb4"), 0)])
 
 
 # ---------------------------------------------------------------- the hall

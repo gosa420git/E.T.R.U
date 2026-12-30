@@ -120,6 +120,11 @@ namespace Etru.EditorTools
 
             SceneParts.Sign("SignToilet", inside,
                 new Vector3(0f, DoorHeight + 0.42f, TheatreModel.FoyerBack - 0.06f), 0f, new Vector2(0.7f, 0.35f));
+            // The posters: tonight's play (its scenery is the castle on the stage) and the next one.
+            SceneParts.Sign("SignTheatrePoster", inside, TheatreModel.ToiletPoster.middle, 0f, TheatreModel.ToiletPoster.size);
+            SceneParts.Sign("SignTheatrePoster", inside, TheatreModel.FoyerPosters[0].middle, 0f, TheatreModel.FoyerPosters[0].size);
+            SceneParts.Sign("SignTheatrePosterNext", inside, TheatreModel.FoyerPosters[1].middle, 0f,
+                TheatreModel.FoyerPosters[1].size);
             return inside;
         }
 

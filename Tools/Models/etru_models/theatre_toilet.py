@@ -116,19 +116,16 @@ def _sconce(z):
     ])
 
 
+# The poster of tonight's play, in a gold frame on the back wall, left of the tank. It hangs above the trim of the
+# tiles (room.SPLIT). The picture itself is a texture that TheatreBuilder puts on the paper (sign_theatre_poster.png).
+POSTER = (-0.9, 1.95, 0.48, 0.7)
+
+
 def _poster():
-    """An old poster of the play in a gold frame, on the back wall left of the tank."""
-    x, y, z = -0.9, 1.65, BACK
-    paper = paint("PosterPaper", "f0dfb4")
-    red, dark = paint("PosterRed", "b3242f"), paint("PosterInk", "2a1f1a")
-    parts = [box((x, y, z - 0.02), (0.56, 0.78, 0.03), gold(), 0.012),
-             box((x, y, z - 0.037), (0.48, 0.7, 0.005), paper, 0),
-             box((x, y + 0.24, z - 0.042), (0.4, 0.09, 0.004), red, 0),
-             box((x, y - 0.27, z - 0.042), (0.36, 0.04, 0.004), dark, 0)]
-    # Comedy and tragedy: a happy face and a sad face.
-    for dx, colour in ((-0.09, "e8b54a"), (0.09, "3e5a8c")):
-        parts.append(ball((x + dx, y - 0.02, z - 0.045), (0.08, 0.1, 0.012), paint(f"Mask{colour}", colour), 16))
-    return join("Poster", parts)
+    x, y, width, height = POSTER
+    z = BACK
+    return join("Poster", [box((x, y, z - 0.02), (width + 0.08, height + 0.08, 0.03), gold(), 0.012),
+                           box((x, y, z - 0.037), (width, height, 0.005), paint("PosterPaper", "f0dfb4"), 0)])
 
 
 def _flowers():

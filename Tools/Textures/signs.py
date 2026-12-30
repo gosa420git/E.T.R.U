@@ -1,5 +1,5 @@
 """Draws the signs of the small office, the big office that is for sale, the raft, the food stand, the moto pub and the
-theatre. Run it from any folder:
+theatre with its posters. Run it from any folder:
 
     python Tools/Textures/signs.py
 
@@ -168,6 +168,60 @@ def theatre():
     image.save(FOLDER / "sign_theatre.png")
 
 
+def _mask(draw, x, y, scale, face, line, happy):
+    """A theatre mask: comedy laughs, tragedy cries."""
+    w, h = 120 * scale, 150 * scale
+    draw.ellipse((x - w / 2, y - h / 2, x + w / 2, y + h / 2), fill=face, outline=line, width=int(5 * scale))
+    for side in (-1, 1):
+        ex, ey = x + side * 28 * scale, y - 22 * scale
+        if happy:
+            draw.arc((ex - 18 * scale, ey - 6 * scale, ex + 18 * scale, ey + 22 * scale), 200, 340, fill=line,
+                     width=int(7 * scale))
+        else:
+            draw.arc((ex - 18 * scale, ey - 22 * scale, ex + 18 * scale, ey + 6 * scale), 20, 160, fill=line,
+                     width=int(7 * scale))
+    if happy:
+        draw.chord((x - 38 * scale, y + 6 * scale, x + 38 * scale, y + 56 * scale), 0, 180, fill=line)
+    else:
+        draw.arc((x - 34 * scale, y + 30 * scale, x + 34 * scale, y + 80 * scale), 200, 340, fill=line,
+                 width=int(8 * scale))
+
+
+def _fitted(draw, y, text, size, fill, width=450):
+    """Centred text, made smaller until it fits inside the frame."""
+    while size > 12 and draw.textlength(text, font=font(size)) > width:
+        size -= 2
+    centred(draw, y, text, size, fill)
+
+
+def _poster(name, background, accent, top, title, subtitle, bottom):
+    """A portrait poster of a play, 512 x 768, with the two masks in the middle."""
+    image = Image.new("RGB", (512, 768), background)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((14, 14, 497, 753), outline=accent, width=6)
+    cream = (250, 243, 228)
+    _fitted(draw, 40, top, 34, accent)
+    for k, line in enumerate(title):
+        _fitted(draw, 100 + k * 54, line, 48, cream)
+    _mask(draw, 196, 410, 1.15, (240, 190, 70), DARK, True)
+    _mask(draw, 316, 430, 1.15, (90, 130, 190), DARK, False)
+    for k, line in enumerate(subtitle):
+        _fitted(draw, 560 + k * 36, line, 28, cream)
+    _fitted(draw, 690, bottom, 32, accent)
+    image.save(FOLDER / name)
+
+
+def theatre_posters():
+    """The play of tonight (the castle and the throne on the stage are its scenery) and the next one.
+    Both titles are placeholders made up for the demo."""
+    _poster("sign_theatre_poster.png", (122, 26, 38), (232, 188, 84), "VEČERAS · TONIGHT",
+            ["KRALJ BEZ ŠOLJE", "THE KING WITHOUT", "A TOILET"], ["komedija u tri čina", "a comedy in three acts"],
+            "POZORIŠTE · THEATRE")
+    _poster("sign_theatre_poster_next.png", (32, 52, 92), (232, 188, 84), "USKORO · COMING SOON",
+            ["TIŠINA, MOLIM", "SILENCE,", "PLEASE"], ["drama bez reči", "a drama without words"],
+            "POZORIŠTE · THEATRE")
+
+
 if __name__ == "__main__":
     small_office()
     for_sale()
@@ -178,3 +232,4 @@ if __name__ == "__main__":
     food_menu()
     pub()
     theatre()
+    theatre_posters()

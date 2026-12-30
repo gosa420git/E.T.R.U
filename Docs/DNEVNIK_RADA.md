@@ -4,6 +4,14 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-30 – Pozorište: tepih u foajeu i plakati (Claude Duet, sesija iz oblaka)
+- Goša je probao pozorište u Unityju: tepih u foajeu treperi i ima čudne mrlje, a slika u WC-u preklapa bordure pločica i nije jasno šta predstavlja.
+- Tepih: crveni deo i zlatna ivica su imali gornju stranu u istoj ravni, pa su se borili oko toga koji se crta (treperenje). Sada je crveni deo 18 mm visok, a ivica 8 mm (`theatre_hall.py`, `_runner`).
+- Slika u WC-u je plakat večerašnje predstave. Podignuta je iznad bordure (sredina na 1,95 m, `theatre_toilet.py`, `POSTER`). U okvir sada ide prava slika: `sign_theatre_poster.png` „KRALJ BEZ ŠOLJE / THE KING WITHOUT A TOILET“, komedija u tri čina, sa maskama komedije i tragedije (dvorac i presto na sceni su njena scenografija). U foajeu levo isti plakat, desno sledeća predstava `sign_theatre_poster_next.png` „TIŠINA, MOLIM / SILENCE, PLEASE“. Naslovi su privremeni. Crtež je u `Tools/Textures/signs.py` (`theatre_posters`), materijali `SignTheatrePoster` i `SignTheatrePosterNext`, mesta u `TheatreModel.ToiletPoster` i `FoyerPosters`, postavlja ih `TheatreBuilder`.
+- `pozoriste_sala.glb` i `wc_pozoriste.glb` ponovo napravljeni (bpy 5.3.1). Renderi: `etru/design/pozoriste/` (`foaje_tepih.png`, `wc_slika.png`, `foaje_od_ulaza.png`).
+- Splav (pod u WC-u) radi druga nit.
+- Posle Pull-a: **E.T.R.U > 9. Create Theatre Scene Only**, pa **10. Play Theatre**.
+
 ## 2026-12-30 – Pod u ženskom WC-u na splavu više ne treperi (Claude Duet, sesija iz oblaka)
 - Goša (proba u Unityju): pod u WC-u splava treperi dok se pomera miš i preko daski se vide čudne mrlje.
 - Uzrok: daske palube iz `splav.glb` prolazile su i ispod ženske kabine, na istoj visini (y 0) kao pod sobe iz `wc_splav.glb`. Dve površine na istom mestu se bore za piksel (z-fighting), pa su se kroz teksturu videle ravne smeđe daske palube.

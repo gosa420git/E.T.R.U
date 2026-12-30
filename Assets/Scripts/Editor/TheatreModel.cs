@@ -51,6 +51,17 @@ namespace Etru.EditorTools
         public static readonly Vector2[] Chandeliers = { new(7.5f, -5.6f), new(7.5f, 0.6f) };
         public static readonly Vector2 FoyerLamp = new(-1.2f, -6.4f);
 
+        /// <summary>
+        /// The papers in the poster frames: the play of tonight in the toilet and on the left in the foyer, the next
+        /// play on the right in the foyer. Each is (middle, size); the picture faces -Z, into the room.
+        /// </summary>
+        public static readonly (Vector3 middle, Vector2 size) ToiletPoster = (new(-0.9f, 1.95f, 0.455f), new(0.48f, 0.7f));
+        public static readonly (Vector3 middle, Vector2 size)[] FoyerPosters =
+        {
+            (new(-3.0f, 1.95f, FoyerBack - 0.06f), new(0.7f, 1.05f)),
+            (new(-1.8f, 1.95f, FoyerBack - 0.06f), new(0.7f, 1.05f))
+        };
+
         public static readonly Vector3 CloakroomCentre = new(-3.15f, 0.55f, -7.4f);
         public static readonly Vector3 CloakroomSize = new(1.7f, 1.1f, 2.8f);
         public static readonly Vector3 BustCentre = new(-3.3f, 0.8f, -3.2f);
