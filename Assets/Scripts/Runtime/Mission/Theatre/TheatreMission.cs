@@ -1,6 +1,7 @@
 using Etru.Cleaning;
 using Etru.Core;
 using Etru.Dialogues;
+using Etru.Tutorial;
 using Etru.Walking;
 using UnityEngine;
 
@@ -32,6 +33,7 @@ namespace Etru.Mission
         {
             // A whole job: nothing between the morning and the theatre fills his bladder yet, so it starts full here.
             Journey.BladderMl = bladderSettings.StartMl;
+            Tips.Raise(Tips.Fart);
             if (job.WasRestartedAtToilet)
             {
                 job.StartAtToilet();

@@ -44,11 +44,6 @@
     background-color: rgb(98, 201, 132);
 }
 
-.penalty {
-    font-size: 24px;
-    color: rgb(255, 168, 150);
-}
-
 /* Under the money and the bladder of the status display. */
 .squeeze {
     position: absolute;
@@ -220,4 +215,41 @@
 
 .hidden {
     display: none;
+}
+
+/* Misses on the tiles, the rim and the seat, each as an icon with the points it cost. */
+.penalties {
+    flex-direction: row;
+    margin-top: 4px;
+}
+
+.penalty-item {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 18px;
+}
+
+.penalty-icon {
+    width: 40px;
+    height: 40px;
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.penalty-icon--tiles {
+    background-image: url("Icons/icon_tiles.png");
+}
+
+.penalty-icon--rim {
+    background-image: url("Icons/icon_rim.png");
+}
+
+.penalty-icon--seat {
+    background-image: url("Icons/icon_seat.png");
+}
+
+.penalty-value {
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(255, 140, 120);
 }

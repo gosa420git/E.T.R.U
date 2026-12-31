@@ -39,6 +39,9 @@ namespace Etru.Cleaning
         /// </summary>
         public bool BackPressed => Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
 
+        /// <summary>M opens and closes the whole map of the city.</summary>
+        public bool MapPressed => Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame;
+
         /// <summary>Space in the theatre: a tap is a short fart, holding it makes a long one.</summary>
         public bool FartPressed => _fart.WasPressedThisFrame();
         public bool FartHeld => _fart.IsPressed();

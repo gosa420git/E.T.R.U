@@ -10,6 +10,25 @@
             <ui:Label name="speed" class="speedo-speed" />
             <ui:Label name="speed-unit" class="speedo-unit" />
         </ui:VisualElement>
-        <ui:Label name="keys" class="keys hidden" />
+    </ui:VisualElement>
+    <ui:VisualElement name="full-map" class="full-map hidden">
+        <ui:VisualElement class="full-map-panel">
+            <ui:Label name="full-map-title" class="full-map-title" />
+            <ui:VisualElement class="full-map-frame" picking-mode="Ignore">
+                <ui:VisualElement name="full-map-draw" class="full-map-draw" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="legend" picking-mode="Ignore">
+                <ui:VisualElement name="legend-home-dot" class="legend-dot" />
+                <ui:Label name="legend-home" class="legend-name" />
+                <ui:VisualElement name="legend-pub-dot" class="legend-dot" />
+                <ui:Label name="legend-pub" class="legend-name" />
+                <ui:VisualElement name="legend-work-dot" class="legend-dot" />
+                <ui:Label name="legend-work" class="legend-name" />
+            </ui:VisualElement>
+            <ui:VisualElement class="full-map-foot">
+                <ui:Label name="full-map-hint" class="full-map-hint" />
+                <ui:Button name="full-map-close" class="full-map-close" />
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

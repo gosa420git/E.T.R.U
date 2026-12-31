@@ -26,10 +26,15 @@ MonoBehaviour:
   speedometerMax: 80
   speedometerStep: 10
   speedometerRedFrom: 50
-  driveKeysSeconds: 10
   miniMapRadiusMetres: 120
   routeSeconds: 0.4
   mapRoad: {r: 0.55, g: 0.6, b: 0.66, a: 1}
   mapRoute: {r: 0.27, g: 0.62, b: 1, a: 1}
   mapGoal: {r: 0.97, g: 0.82, b: 0.23, a: 1}
+  mapLand: {r: 0.25, g: 0.42, b: 0.27, a: 1}
+  mapHome: {r: 0.4, g: 0.85, b: 0.45, a: 1}
+  mapPub: {r: 0.95, g: 0.55, b: 0.2, a: 1}
+  mapWork: {r: 0.35, g: 0.7, b: 1, a: 1}
+  tipSeconds: 8
+  tipGapSeconds: 0.6
   accent: {r: 0.97, g: 0.82, b: 0.23, a: 1}

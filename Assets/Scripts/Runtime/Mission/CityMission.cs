@@ -4,6 +4,7 @@ using Etru.Driving;
 using Etru.Food;
 using Etru.Mission.Ride;
 using Etru.Route;
+using Etru.Tutorial;
 using Etru.Walking;
 using UnityEngine;
 
@@ -105,6 +106,7 @@ namespace Etru.Mission
         private void OpenStand()
         {
             ride.IsLocked = true;
+            Tips.Raise(Tips.Food);
             play.ObjectiveKey = "objective.foodStand";
             marker.MoveTo(_stand.MarkerPlace);
             _stand.Open(play);
@@ -122,6 +124,8 @@ namespace Etru.Mission
 
             _stand = null;
             ride.IsLocked = false;
+            // The burrito brings gas, and with it a new skill: holding it in.
+            Tips.Raise(Tips.Squeeze);
             return false;
         }
 

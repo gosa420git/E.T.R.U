@@ -17,7 +17,7 @@
     border-radius: 150px;
     border-width: 5px;
     border-color: rgb(30, 34, 42);
-    background-color: rgba(40, 70, 45, 0.88);
+    background-color: rgba(38, 78, 112, 0.92);
     overflow: hidden;
 }
 
@@ -94,18 +94,100 @@
     color: rgba(255, 255, 255, 0.65);
 }
 
-/* The keys of the van, under the bladder, the first time he drives. */
-.keys {
+/* The whole map (M or the pause menu), above everything of the city. */
+.full-map {
     position: absolute;
-    left: 25%;
-    right: 25%;
-    top: 170px;
-    padding: 10px 20px;
-    font-size: 24px;
-    white-space: normal;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(8, 10, 14, 0.8);
+}
+
+.full-map-panel {
+    width: 960px;
+    padding: 20px 24px 18px 24px;
+    background-color: rgb(24, 28, 36);
+    border-width: 3px;
+    border-color: rgb(214, 170, 40);
+    border-radius: 20px;
+    color: rgb(255, 255, 255);
+}
+
+.full-map-title {
+    font-size: 40px;
+    -unity-font-style: bold;
+    letter-spacing: 6px;
     -unity-text-align: middle-center;
-    background-color: rgba(18, 22, 30, 0.82);
-    border-radius: 14px;
+    color: rgb(247, 209, 58);
+    margin-bottom: 10px;
+}
+
+.full-map-frame {
+    height: 720px;
+    border-radius: 12px;
+    background-color: rgb(38, 78, 112);
+    overflow: hidden;
+}
+
+.full-map-draw {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+}
+
+.legend {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.legend-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0.8);
+    margin-left: 24px;
+    margin-right: 8px;
+}
+
+.legend-name {
+    font-size: 24px;
+}
+
+.full-map-foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.full-map-hint {
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.full-map-close {
+    height: 56px;
+    padding: 0 28px;
+    font-size: 28px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    background-color: rgba(255, 255, 255, 0.1);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+}
+
+.full-map-close:hover {
+    color: rgb(20, 24, 30);
+    background-color: rgb(247, 209, 58);
 }
 
 .hidden {

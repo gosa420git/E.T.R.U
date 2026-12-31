@@ -4,6 +4,17 @@ Ovaj fajl čita Claude Code projekat E.T.R.U pre posla, da zna šta je urađeno 
 
 ---
 
+## 2026-12-31 – Tutorial kroz prolog, ikonice promašaja, šefova govna kao boss fight, cela mapa na M (Claude Duet, sesija iz oblaka)
+- Goša: tura 2 posle novog HUD-a, plus oznake Kuća, Pab i Posao na mini mapi i cela mapa na M ili iz menija.
+- Tutorial: `Runtime/Tutorial/TutorialLog.cs` (pravilo: svaki savet jednom, red čekanja, tekst za PlayerPrefs) i `Tutorial/Tips.cs` (spisak saveta i `Raise`). `UI/TutorialHud.cs` + `Assets/UI/TutorialHud.uxml/.uss` pokazuje jedan po jedan na kartici desno ispod novca, sa oznakom NOVO! (8 s, sat staje pod pauzom). Šefova šolja ima crvenu karticu BOSS FIGHT. Nova igra počinje savete ispočetka (`Tips.StartOver` u `MainMenu`), Nastavi ih ne ponavlja.
+- Saveti i gde se dižu: hodanje i bešika (prvi put u igri, `FirstPersonPlay`), zadaci (prvi zadatak), korišćenje (prvi put tačka upaljena), novac (prva promena, `StatusHud`), mapa i vožnja (prvi put u gradu i za volanom, `RouteHud`; zamenjuje privremene komande od 10 s), čišćenje i vreme (početak čišćenja, vreme samo kad posao ima sat), promašaji (prvi izgubljen poen, `CleaningHud`), pab i telefon (`PubMission`), hrana (štand) i stiskanje (posle burita, `CityMission`), gasovi (`TheatreMission`), šefova govna (`BossToiletMission`). Tekstovi SR/EN u `MenuTexts` (`tutorial.*`).
+- Stiskanje (levi + desni klik) se u čišćenju ne prikazuje dok savet o stiskanju nije viđen, a on dolazi tek kad pojede burito.
+- Promašaji tokom čišćenja: ikonice pločica, ivice i daske sa brojem izgubljenih poena umesto teksta. Ikonice `Assets/UI/Icons/icon_tiles.png`, `icon_rim.png`, `icon_seat.png` (Pillow, skripta van repoa).
+- Šefova govna: novi `Data/Cleaning/BossStain.asset` (skoro crna, `removedPerMl` 0,045 umesto 0,065, oko trećine više mlaza), `ToiletJob.Boss` ga koristi. Ako bude preteško, menja se samo taj broj.
+- Mapa: `UI/MapView.cs` (zajedničko crtanje: obala, putevi, ruta, cilj, mesta, strelica). Mini mapa sada ima i ostrvo (obala iz `CityPlan.Shore`, `RoadMap.Shore`) i znake: kuća (zeleno), moto pab (narandžasto, krigla), posao (plavo, aktovka); znak koji je dalje stoji na ivici. Cela mapa: sever gore, celo ostrvo, ruta, znaci i legenda, Gordan kao strelica u smeru gledanja. Otvara se na M (`CleaningInput.MapPressed`, M ničemu drugom nije dodeljen) ili dugmetom Mapa u meniju pauze (vidi se samo u gradu); zatvara se na M, P ili dugmetom Zatvori. Igra stoji dok je mapa otvorena. `Core/MapScreen` povezuje meni pauze i grad. Route HUD je sada na redu 5 (iznad ostalih prikaza, ispod pauze), saveti na redu 4.
+- Provera: Runtime preveden (.NET 8 + UnityEngine 2021.3 + zamene); `TutorialLogTests` (4) prolaze. Editor kod nije preveden, u Unityju nije pokretano.
+- Posle Pull-a: **E.T.R.U > 1. Create Mission Scenes**, pa **12. Play From Main Menu** i **Nova igra** (da saveti krenu od početka).
+
 ## 2026-12-30 – Novi HUD: bešika gore, novac, brzinomer, mini mapa sa GPS-om, papirić sa zadacima; pab uvek otvoren; posle splava kući (Claude Duet, sesija iz oblaka)
 - Goša (tura 1 od 2; tura 2 = tutorial kroz prolog, ikonice Tiles/Rim/Seat, šefova govna kao boss fight).
 - Bešika: velika traka po sredini gornje ivice (`StatusHud.uxml/.uss/.cs`). Puna = zelena (od 65 %), sredina = narandžasta, skoro prazna (ispod 25 %) = crvena i pulsira. Gas je mala traka ispod nje.

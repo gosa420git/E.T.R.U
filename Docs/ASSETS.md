@@ -144,3 +144,5 @@ Modelled in code by Claude Code with Blender's Python module (bpy 5.3.1). The sc
 | File | What it is | Made with |
 |---|---|---|
 | `MainMenu.uxml`, `PauseMenu.uxml`, `Menu.uss` | Layout and look of the main menu and the pause menu (dark panels, yellow for the button under the mouse). Colours of the bars and the menu title are in `Assets/Data/UI/HudSettings.asset` | Claude Code, 30 December 2026 |
+| `Icons/icon_tiles.png`, `Icons/icon_rim.png`, `Icons/icon_seat.png` | Icons of the misses during the cleaning: tiles with a yellow splash, the bowl from the side with a yellow rim, the seat from above with yellow hinges | Claude Code (Pillow), 31 December 2026 |
+| `TutorialHud.uxml`, `TutorialHud.uss` | The card of the prologue's tips, marked NEW, red for the boss fight | Claude Code, 31 December 2026 |

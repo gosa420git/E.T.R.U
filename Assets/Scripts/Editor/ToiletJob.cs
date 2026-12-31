@@ -53,8 +53,9 @@ namespace Etru.EditorTools
         /// <summary>
         /// The boss never cleans: more stains, and they had all night to dry. He never closes the lid either,
         /// and he always leaves the seat down.
+        /// His mess is darker and takes about a third more stream to wash off (BossStain): the boss fight.
         /// </summary>
-        public static readonly ToiletJob Boss = new("BossToiletRules", "CrustyStain", "BossToiletSettings",
+        public static readonly ToiletJob Boss = new("BossToiletRules", "BossStain", "BossToiletSettings",
             new StainSpot("Skid Mark Front", 0.015f, -0.27f, 8f, new Vector2(0.1f, 0.2f), 2f),
             new StainSpot("Skid Mark Back", -0.02f, 0.005f, -12f, new Vector2(0.1f, 0.13f), 6f),
             new StainSpot("Spot Right", 0.115f, -0.13f, 0f, new Vector2(0.08f, 0.11f), 10f),

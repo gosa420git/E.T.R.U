@@ -1,5 +1,6 @@
 using Etru.Cleaning;
 using Etru.Localization;
+using Etru.Tutorial;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -20,7 +21,10 @@ namespace Etru.UI
 
         private Label _bladderLabel;
         private Label _cleanedLabel;
-        private Label _penaltyLabel;
+        private Label _tilesPenalty;
+        private Label _rimPenalty;
+        private Label _seatPenalty;
+        private int _shownPenalties = -1;
         private Label _squeezeLabel;
         private Label _hintLabel;
         private Label _title;
@@ -40,7 +44,9 @@ namespace Etru.UI
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             _bladderLabel = root.Q<Label>("bladder-label");
             _cleanedLabel = root.Q<Label>("cleaned-label");
-            _penaltyLabel = root.Q<Label>("penalty-label");
+            _tilesPenalty = root.Q<Label>("penalty-tiles");
+            _rimPenalty = root.Q<Label>("penalty-rim");
+            _seatPenalty = root.Q<Label>("penalty-seat");
             _squeezeLabel = root.Q<Label>("squeeze-label");
             _hintLabel = root.Q<Label>("hint-label");
             _title = root.Q<Label>("overlay-title");
@@ -84,8 +90,7 @@ namespace Etru.UI
             _cleanedFill.style.width = Length.Percent(cleaned * 100f);
             _bladderLabel.text = localizer.Format("hud.bladder", Mathf.CeilToInt(bladder.CurrentMl));
             _cleanedLabel.text = localizer.Format("hud.cleaned", Mathf.FloorToInt(cleaned * 100f));
-            _penaltyLabel.text = localizer.Format(
-                "hud.penalty", score.TilePenalty, score.RimPenalty, score.CoverPenalty);
+            RefreshPenalties(score);
             RefreshSqueeze(session.Squeeze);
             RefreshTime(session.Countdown);
             RefreshPrompt();
@@ -134,15 +139,54 @@ namespace Etru.UI
             _ => null
         };
 
+        /// <summary>Points lost on the tiles, the rim and the seat. Numbers only, the icons say which is which.</summary>
+        private void RefreshPenalties(CleaningScore score)
+        {
+            int total = score.TilePenalty + score.RimPenalty + score.CoverPenalty;
+            if (total == _shownPenalties)
+            {
+                return;
+            }
+
+            _shownPenalties = total;
+            _tilesPenalty.text = $"-{score.TilePenalty}";
+            _rimPenalty.text = $"-{score.RimPenalty}";
+            _seatPenalty.text = $"-{score.CoverPenalty}";
+            if (total > 0)
+            {
+                Tips.Raise(Tips.Penalties);
+            }
+        }
+
         private void RefreshSqueeze(SqueezeTracker squeeze)
         {
+            // Squeezing is learnt with the burrito, so it stays hidden until its tip has been shown.
+            bool isKnown = Tips.HasSeen(Tips.Squeeze);
+            _squeezeLabel.EnableInClassList(HiddenClass, !isKnown);
+            if (!isKnown)
+            {
+                return;
+            }
+
             _squeezeLabel.EnableInClassList(ActiveClass, squeeze.IsSqueezing);
             _squeezeLabel.text = squeeze.IsSqueezing
                 ? localizer.Format("hud.squeeze.active", squeeze.HeldSeconds, Mathf.RoundToInt(squeeze.PullPixels))
                 : localizer.Get("hud.squeeze.idle");
         }
 
-        private void OnStateChanged(CleaningState state) => RefreshStaticText();
+        private void OnStateChanged(CleaningState state)
+        {
+            if (state == CleaningState.Playing)
+            {
+                Tips.Raise(Tips.Clean);
+                if (session.Countdown.HasLimit)
+                {
+                    Tips.Raise(Tips.Time);
+                }
+            }
+
+            RefreshStaticText();
+        }
 
         private void RefreshStaticText()
         {

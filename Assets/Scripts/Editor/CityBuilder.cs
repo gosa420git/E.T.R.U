@@ -107,11 +107,14 @@ namespace Etru.EditorTools
             FirstPersonBuilder.BuildHud(play, systems, "city.start");
             SceneParts.Hud<FoodHud>("Food HUD", null, "Assets/UI/FoodHud.uxml", 0,
                 ("stand", stand), ("play", play), ("localizer", systems.Localizer));
-            // Below the pause screen of the mission display.
-            SceneParts.Hud<RouteHud>("Route HUD", null, "Assets/UI/RouteHud.uxml", 0,
+            // Above the other displays and the tips, so the whole map covers them; below the pause menu.
+            SceneParts.Hud<RouteHud>("Route HUD", null, "Assets/UI/RouteHud.uxml", 5,
                 ("play", play), ("ride", ride), ("van", van), ("marker", marker), ("roads", roads),
                 ("hud", SceneParts.Load<HudSettings>(FirstPersonBuilder.HudSettingsPath)),
-                ("localizer", systems.Localizer));
+                ("localizer", systems.Localizer),
+                ("home", SceneParts.Child("Home On The Map", island,
+                    IslandBuilder.ToWorld(HomeStreetBuilder.HouseFront)).transform),
+                ("pub", pub), ("work", office));
         }
 
         /// <summary>
@@ -142,7 +145,7 @@ namespace Etru.EditorTools
             var holder = new GameObject("Road Map", typeof(RoadMap));
             (Vector2[] nodes, int[] edges) = RoadMapBaker.Bake();
             var map = holder.GetComponent<RoadMap>();
-            map.Bake(nodes, edges);
+            map.Bake(nodes, edges, CityPlan.Shore);
             return map;
         }
 

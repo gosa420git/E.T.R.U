@@ -1,0 +1,59 @@
+/* A tip of the prologue at the right edge, under the money and above the theatre panel. */
+.tips {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.tip {
+    position: absolute;
+    right: 32px;
+    top: 200px;
+    width: 460px;
+    padding: 16px 22px 18px 22px;
+    color: rgb(255, 255, 255);
+    background-color: rgba(18, 22, 30, 0.9);
+    border-left-width: 8px;
+    border-left-color: rgb(247, 209, 58);
+    border-radius: 14px;
+}
+
+.tip-badge {
+    align-self: flex-start;
+    padding: 2px 12px;
+    margin-bottom: 8px;
+    font-size: 20px;
+    -unity-font-style: bold;
+    letter-spacing: 3px;
+    color: rgb(20, 24, 30);
+    background-color: rgb(247, 209, 58);
+    border-radius: 8px;
+}
+
+.tip-title {
+    font-size: 30px;
+    -unity-font-style: bold;
+    margin-bottom: 6px;
+}
+
+.tip-body {
+    font-size: 24px;
+    white-space: normal;
+}
+
+/* The boss's toilet: a red card, like the start of a boss fight. */
+.tip--boss {
+    border-left-color: rgb(220, 40, 30);
+    background-color: rgba(60, 10, 10, 0.92);
+}
+
+.tip--boss .tip-badge {
+    color: rgb(255, 255, 255);
+    background-color: rgb(220, 40, 30);
+}
+
+.hidden {
+    display: none;
+}

@@ -35,8 +35,6 @@ namespace Etru.UI
         [SerializeField, Min(5f)] private float speedometerStep = 10f;
         [Tooltip("From this speed the needle is red.")]
         [SerializeField, Min(0f)] private float speedometerRedFrom = 50f;
-        [Tooltip("How long the driving keys stay on the screen the first time he drives, in seconds.")]
-        [SerializeField, Min(0f)] private float driveKeysSeconds = 10f;
 
         [Header("Mini map")]
         [Tooltip("Metres from the middle of the map to its edge.")]
@@ -46,6 +44,16 @@ namespace Etru.UI
         [SerializeField] private Color mapRoad = new(0.55f, 0.6f, 0.66f);
         [SerializeField] private Color mapRoute = new(0.27f, 0.62f, 1f);
         [SerializeField] private Color mapGoal = new(0.97f, 0.82f, 0.23f);
+        [SerializeField] private Color mapLand = new(0.25f, 0.42f, 0.27f);
+        [SerializeField] private Color mapHome = new(0.4f, 0.85f, 0.45f);
+        [SerializeField] private Color mapPub = new(0.95f, 0.55f, 0.2f);
+        [SerializeField] private Color mapWork = new(0.35f, 0.7f, 1f);
+
+        [Header("Tutorial tips")]
+        [Tooltip("How long one tip stays on the screen, in seconds of play.")]
+        [SerializeField, Min(1f)] private float tipSeconds = 8f;
+        [Tooltip("Pause between two tips, in seconds.")]
+        [SerializeField, Min(0f)] private float tipGapSeconds = 0.6f;
 
         [Header("Menus")]
         [Tooltip("Colour of the title line of the menus.")]
@@ -61,12 +69,17 @@ namespace Etru.UI
         public float SpeedometerMax => speedometerMax;
         public float SpeedometerStep => speedometerStep;
         public float SpeedometerRedFrom => speedometerRedFrom;
-        public float DriveKeysSeconds => driveKeysSeconds;
         public float MiniMapRadiusMetres => miniMapRadiusMetres;
         public float RouteSeconds => routeSeconds;
         public Color MapRoad => mapRoad;
         public Color MapRoute => mapRoute;
         public Color MapGoal => mapGoal;
+        public Color MapLand => mapLand;
+        public Color MapHome => mapHome;
+        public Color MapPub => mapPub;
+        public Color MapWork => mapWork;
+        public float TipSeconds => tipSeconds;
+        public float TipGapSeconds => tipGapSeconds;
 
         public bool IsNearlyEmpty(float fill) => fill < bladderEmptyFill;
 

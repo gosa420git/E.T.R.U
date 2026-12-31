@@ -1,8 +1,10 @@
+using Etru.Core;
 using Etru.Driving;
 using Etru.Localization;
 using Etru.Mission;
 using Etru.Mission.Ride;
 using Etru.Route;
+using Etru.Tutorial;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -11,14 +13,17 @@ namespace Etru.UI
     /// <summary>
     /// The city display: a round mini map in the lower left corner that turns with Gordan and shows the GPS route to
     /// the next goal, and while driving a speedometer with a needle in the middle of the lower edge.
-    /// The keys of the van show up the first time he drives.
+    /// The keys of the van are a tutorial tip the first time he drives. M or the pause menu open the whole map.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class RouteHud : MonoBehaviour
+    public sealed class RouteHud : MonoBehaviour, IMapScreen
     {
         private const string HiddenClass = "hidden";
         private const float KilometresPerHour = 3.6f;
         private const int MaxRoutePoints = 128;
+
+        /// <summary>Metres of ground left around the city on the whole map.</summary>
+        private const float FullMapMargin = 30f;
 
         [SerializeField] private FirstPersonPlay play;
         [SerializeField] private VanRide ride;
@@ -28,8 +33,10 @@ namespace Etru.UI
         [SerializeField] private HudSettings hud;
         [SerializeField] private Localizer localizer;
 
-        /// <summary>The keys are shown once per run of the game, not in every scene.</summary>
-        private static bool _hasShownKeys;
+        [Header("Places on the maps")]
+        [SerializeField] private Transform home;
+        [SerializeField] private Transform pub;
+        [SerializeField] private Transform work;
 
         private readonly Vector2[] _route = new Vector2[MaxRoutePoints];
         private int _routeLength;
@@ -39,21 +46,25 @@ namespace Etru.UI
         private VisualElement _map;
         private VisualElement _dashboard;
         private VisualElement _dial;
+        private VisualElement _fullMap;
+        private VisualElement _fullDraw;
         private Label _distance;
         private Label _speed;
         private Label _unit;
-        private Label _keys;
+        private Label _fullTitle;
+        private Label _fullHint;
+        private Label _homeName;
+        private Label _pubName;
+        private Label _workName;
+        private Button _close;
         private Label[] _numbers;
         private int _shownDistance = -1;
         private int _shownSpeed = -1;
-        private float _keysLeft;
 
         private Vector2 _centre;
         private float _yawRadians;
-        private float _pixelsPerMetre;
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ForgetKeys() => _hasShownKeys = false;
+        public bool IsOpen { get; private set; }
 
         private void OnEnable()
         {
@@ -65,24 +76,61 @@ namespace Etru.UI
             _dial = root.Q("speedo-dial");
             _speed = root.Q<Label>("speed");
             _unit = root.Q<Label>("speed-unit");
-            _keys = root.Q<Label>("keys");
-            _map.generateVisualContent += DrawMap;
+            _fullMap = root.Q("full-map");
+            _fullDraw = root.Q("full-map-draw");
+            _fullTitle = root.Q<Label>("full-map-title");
+            _fullHint = root.Q<Label>("full-map-hint");
+            _homeName = root.Q<Label>("legend-home");
+            _pubName = root.Q<Label>("legend-pub");
+            _workName = root.Q<Label>("legend-work");
+            _close = root.Q<Button>("full-map-close");
+            root.Q("legend-home-dot").style.backgroundColor = hud.MapHome;
+            root.Q("legend-pub-dot").style.backgroundColor = hud.MapPub;
+            root.Q("legend-work-dot").style.backgroundColor = hud.MapWork;
+            _map.generateVisualContent += DrawMiniMap;
+            _fullDraw.generateVisualContent += DrawFullMap;
             _dial.generateVisualContent += DrawDial;
             _dial.RegisterCallback<GeometryChangedEvent>(_ => PlaceNumbers());
+            _close.clicked += Close;
             BuildNumbers();
             localizer.LanguageChanged += RefreshTexts;
             RefreshTexts();
+            MapScreen.Current = this;
         }
 
         private void OnDisable()
         {
-            _map.generateVisualContent -= DrawMap;
+            _map.generateVisualContent -= DrawMiniMap;
+            _fullDraw.generateVisualContent -= DrawFullMap;
             _dial.generateVisualContent -= DrawDial;
+            _close.clicked -= Close;
             localizer.LanguageChanged -= RefreshTexts;
+            if (ReferenceEquals(MapScreen.Current, this))
+            {
+                MapScreen.Current = null;
+            }
+        }
+
+        public void Open()
+        {
+            IsOpen = true;
+            _fullMap.EnableInClassList(HiddenClass, false);
+            _fullDraw.MarkDirtyRepaint();
+        }
+
+        public void Close()
+        {
+            IsOpen = false;
+            _fullMap.EnableInClassList(HiddenClass, true);
         }
 
         private void LateUpdate()
         {
+            Transform body = ride.IsInVan ? van.transform : ride.View;
+            Vector3 position = body.position;
+            _centre = new Vector2(position.x, position.z);
+            _yawRadians = body.eulerAngles.y * Mathf.Deg2Rad;
+
             bool isShown = play.State == PlayState.Playing;
             _screen.EnableInClassList(HiddenClass, !isShown);
             if (!isShown)
@@ -90,10 +138,7 @@ namespace Etru.UI
                 return;
             }
 
-            Transform body = ride.IsInVan ? van.transform : ride.View;
-            Vector3 position = body.position;
-            _centre = new Vector2(position.x, position.z);
-            _yawRadians = body.eulerAngles.y * Mathf.Deg2Rad;
+            Tips.Raise(Tips.Map);
             UpdateRoute(Time.deltaTime);
             _map.MarkDirtyRepaint();
 
@@ -101,16 +146,9 @@ namespace Etru.UI
             _dashboard.EnableInClassList(HiddenClass, !isDriving);
             if (isDriving)
             {
+                Tips.Raise(Tips.Van);
                 ShowSpeed(Mathf.RoundToInt(Mathf.Abs(van.Motion.ForwardSpeed) * KilometresPerHour));
-                if (!_hasShownKeys)
-                {
-                    _hasShownKeys = true;
-                    _keysLeft = hud.DriveKeysSeconds;
-                }
             }
-
-            _keysLeft -= Time.deltaTime;
-            _keys.EnableInClassList(HiddenClass, !isDriving || _keysLeft <= 0f);
         }
 
         private void UpdateRoute(float deltaTime)
@@ -155,20 +193,19 @@ namespace Etru.UI
         {
             _shownDistance = -1;
             _routeAge = float.MaxValue;
-            _keys.text = localizer.Get("drive.keys");
             _unit.text = localizer.Get("drive.unit");
+            _fullTitle.text = localizer.Get("map.title");
+            _fullHint.text = localizer.Get("map.hint");
+            _close.text = localizer.Get("map.close");
+            _homeName.text = localizer.Get("map.home");
+            _pubName.text = localizer.Get("map.pub");
+            _workName.text = localizer.Get("map.work");
         }
 
-        /// <summary>From the world (x, z) to the map: Gordan in the middle, looking up.</summary>
-        private Vector2 ToMap(Vector2 world, Vector2 middle)
-        {
-            Vector2 offset = world - _centre;
-            float cos = Mathf.Cos(_yawRadians);
-            float sin = Mathf.Sin(_yawRadians);
-            return middle + new Vector2(offset.x * cos - offset.y * sin, -(offset.x * sin + offset.y * cos)) * _pixelsPerMetre;
-        }
+        private static Vector2 Ground(Transform place) => new(place.position.x, place.position.z);
 
-        private void DrawMap(MeshGenerationContext context)
+        /// <summary>Round, around Gordan, turning with him: he always looks up.</summary>
+        private void DrawMiniMap(MeshGenerationContext context)
         {
             Rect area = context.visualElement.contentRect;
             if (area.width <= 0f)
@@ -176,79 +213,83 @@ namespace Etru.UI
                 return;
             }
 
-            Vector2 middle = area.center;
             float radius = area.width * 0.5f;
-            _pixelsPerMetre = radius / hud.MiniMapRadiusMetres;
-            float reach = hud.MiniMapRadiusMetres * 1.5f;
+            var view = new MapView(_centre, area.center, _yawRadians, radius / hud.MiniMapRadiusMetres);
             Painter2D painter = context.painter2D;
-            painter.lineCap = LineCap.Round;
-            painter.lineJoin = LineJoin.Round;
-
-            RoadGraph graph = roads.Graph;
-            painter.strokeColor = hud.MapRoad;
-            painter.lineWidth = Mathf.Max(4f, 9f * _pixelsPerMetre);
-            painter.BeginPath();
-            for (int e = 0; e < graph.EdgeCount; e++)
-            {
-                (Vector2 a, Vector2 b) = graph.Edge(e);
-                Vector2 near = RoadGraph.Closest(a, b, _centre);
-                if ((near - _centre).sqrMagnitude > reach * reach)
-                {
-                    continue;
-                }
-
-                painter.MoveTo(ToMap(a, middle));
-                painter.LineTo(ToMap(b, middle));
-            }
-
-            painter.Stroke();
-
+            float reach = hud.MiniMapRadiusMetres * 1.5f;
+            view.DrawLand(painter, roads.Shore, hud.MapLand);
+            view.DrawRoads(painter, roads.Graph, hud.MapRoad, Mathf.Max(4f, 9f * view.PixelsPerMetre), reach);
+            view.DrawRoute(painter, _route, _routeLength, hud.MapRoute, Mathf.Max(5f, 5f * view.PixelsPerMetre));
+            DrawPlaces(painter, view, 13f, radius - 16f);
             if (_routeLength > 1)
             {
-                painter.strokeColor = hud.MapRoute;
-                painter.lineWidth = Mathf.Max(5f, 5f * _pixelsPerMetre);
-                painter.BeginPath();
-                painter.MoveTo(ToMap(_route[0], middle));
-                for (int i = 1; i < _routeLength; i++)
-                {
-                    painter.LineTo(ToMap(_route[i], middle));
-                }
-
-                painter.Stroke();
-                DrawGoal(painter, ToMap(_route[_routeLength - 1], middle), middle, radius);
+                MapView.DrawDot(painter, view.KeepInside(view.ToScreen(_route[_routeLength - 1]), radius - 14f), 10f, hud.MapGoal);
             }
 
-            // Gordan: an arrow that always points up, because the map turns under him.
-            painter.fillColor = Color.white;
-            painter.strokeColor = new Color(0f, 0f, 0f, 0.7f);
-            painter.lineWidth = 3f;
-            painter.BeginPath();
-            painter.MoveTo(middle + new Vector2(0f, -15f));
-            painter.LineTo(middle + new Vector2(11f, 12f));
-            painter.LineTo(middle + new Vector2(0f, 6f));
-            painter.LineTo(middle + new Vector2(-11f, 12f));
-            painter.ClosePath();
-            painter.Fill();
-            painter.Stroke();
+            MapView.DrawArrow(painter, area.center, 0f, 15f);
         }
 
-        /// <summary>A pin at the goal, kept on the rim when the goal is further than the map shows.</summary>
-        private void DrawGoal(Painter2D painter, Vector2 goal, Vector2 middle, float radius)
+        /// <summary>The whole island, north up, with every road, the route and the marked places.</summary>
+        private void DrawFullMap(MeshGenerationContext context)
         {
-            Vector2 fromMiddle = goal - middle;
-            float limit = radius - 14f;
-            if (fromMiddle.magnitude > limit)
+            Rect area = context.visualElement.contentRect;
+            if (area.width <= 0f)
             {
-                goal = middle + fromMiddle.normalized * limit;
+                return;
             }
 
-            painter.fillColor = hud.MapGoal;
-            painter.strokeColor = new Color(0f, 0f, 0f, 0.8f);
-            painter.lineWidth = 3f;
-            painter.BeginPath();
-            painter.Arc(goal, 10f, Angle.Degrees(0f), Angle.Degrees(360f));
-            painter.Fill();
-            painter.Stroke();
+            Rect bounds = GroundBounds();
+            float scale = Mathf.Min(area.width / bounds.width, area.height / bounds.height);
+            var view = new MapView(bounds.center, area.center, 0f, scale);
+            Painter2D painter = context.painter2D;
+            view.DrawLand(painter, roads.Shore, hud.MapLand);
+            view.DrawRoads(painter, roads.Graph, hud.MapRoad, Mathf.Max(4f, 10f * scale), float.MaxValue);
+            view.DrawRoute(painter, _route, _routeLength, hud.MapRoute, Mathf.Max(5f, 6f * scale));
+            DrawPlaces(painter, view, 18f, float.MaxValue);
+            if (_routeLength > 1)
+            {
+                MapView.DrawDot(painter, view.ToScreen(_route[_routeLength - 1]), 12f, hud.MapGoal);
+            }
+
+            MapView.DrawArrow(painter, view.ToScreen(_centre), _yawRadians, 18f);
+        }
+
+        private void DrawPlaces(Painter2D painter, MapView view, float size, float keepInside)
+        {
+            DrawPlace(painter, view, home, MapPlace.Home, hud.MapHome, size, keepInside);
+            DrawPlace(painter, view, pub, MapPlace.Pub, hud.MapPub, size, keepInside);
+            DrawPlace(painter, view, work, MapPlace.Work, hud.MapWork, size, keepInside);
+        }
+
+        private static void DrawPlace(
+            Painter2D painter, MapView view, Transform place, MapPlace kind, Color colour, float size, float keepInside)
+        {
+            if (place != null)
+            {
+                MapView.DrawPlace(painter, view.KeepInside(view.ToScreen(Ground(place)), keepInside), size, kind, colour);
+            }
+        }
+
+        /// <summary>The coast and the roads, with a margin.</summary>
+        private Rect GroundBounds()
+        {
+            Vector2 min = _centre;
+            Vector2 max = _centre;
+            foreach (Vector2 point in roads.Shore)
+            {
+                min = Vector2.Min(min, point);
+                max = Vector2.Max(max, point);
+            }
+
+            RoadGraph graph = roads.Graph;
+            for (int i = 0; i < graph.NodeCount; i++)
+            {
+                min = Vector2.Min(min, graph.Node(i));
+                max = Vector2.Max(max, graph.Node(i));
+            }
+
+            Vector2 margin = Vector2.one * FullMapMargin;
+            return Rect.MinMaxRect(min.x - margin.x, min.y - margin.y, max.x + margin.x, max.y + margin.y);
         }
 
         private float NeedleDegrees(float speed) =>

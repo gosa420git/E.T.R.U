@@ -76,3 +76,126 @@ MonoBehaviour:
   - key: pauseMenu.hint
     serbian: "P: nastavi   |   R: ispo\u010detka   |   L: English"
     english: "P: continue   |   R: restart   |   L: srpski"
+  - key: pauseMenu.map
+    serbian: "Mapa"
+    english: "Map"
+  - key: map.title
+    serbian: "MAPA GRADA"
+    english: "CITY MAP"
+  - key: map.hint
+    serbian: "M ili P: nazad u igru"
+    english: "M or P: back to the game"
+  - key: map.close
+    serbian: "Zatvori"
+    english: "Close"
+  - key: map.home
+    serbian: "Ku\u0107a"
+    english: "Home"
+  - key: map.pub
+    serbian: "Moto pab"
+    english: "Biker pub"
+  - key: map.work
+    serbian: "Posao"
+    english: "Work"
+  - key: tutorial.new
+    serbian: "NOVO!"
+    english: "NEW!"
+  - key: tutorial.bossBadge
+    serbian: "BOSS FIGHT"
+    english: "BOSS FIGHT"
+  - key: tutorial.walk.title
+    serbian: "Hodanje"
+    english: "Walking"
+  - key: tutorial.walk.body
+    serbian: "WASD hoda\u0161, mi\u0161em gleda\u0161. P je pauza, L menja jezik."
+    english: "WASD to walk, the mouse to look. P pauses, L changes the language."
+  - key: tutorial.tasks.title
+    serbian: "Zadaci"
+    english: "Tasks"
+  - key: tutorial.tasks.body
+    serbian: "\u0160ta treba da uradi\u0161 pi\u0161e na papiri\u0107u gore levo. Ura\u0111eno se \u0161tiklira."
+    english: "What to do is on the paper in the upper left corner. Done tasks get a tick."
+  - key: tutorial.use.title
+    serbian: "Kori\u0161\u0107enje"
+    english: "Using things"
+  - key: tutorial.use.body
+    serbian: "Kad se ta\u010dka u sredini upali \u017euto, pritisni E. Klik preska\u010de repliku."
+    english: "When the dot in the middle turns yellow, press E. A click skips a line."
+  - key: tutorial.bladder.title
+    serbian: "Be\u0161ika"
+    english: "Bladder"
+  - key: tutorial.bladder.body
+    serbian: "Be\u0161ika gore je tvoj alat. Puna je zelena i tada najbolje \u010disti\u0161. Kad je skoro prazna, trep\u0107e crveno."
+    english: "The bladder at the top is your tool. Full, it is green and you clean best. Nearly empty, it blinks red."
+  - key: tutorial.money.title
+    serbian: "Novac"
+    english: "Money"
+  - key: tutorial.money.body
+    serbian: "Gore desno je novac. Zara\u0111uje\u0161 ga \u010di\u0161\u0107enjem, a tro\u0161i\u0161 na pivo, hranu i kazne."
+    english: "Your money is in the upper right corner. You earn it by cleaning and spend it on beer, food and fines."
+  - key: tutorial.map.title
+    serbian: "Mapa"
+    english: "Map"
+  - key: tutorial.map.body
+    serbian: "Dole levo je mapa: plava linija vodi do cilja, a znaci su ku\u0107a, pab i posao. M otvara celu mapu."
+    english: "The map is in the lower left corner: the blue line leads to the goal, the signs are home, the pub and work. M opens the whole map."
+  - key: tutorial.van.title
+    serbian: "Vo\u017enja"
+    english: "Driving"
+  - key: tutorial.van.body
+    serbian: "W gas, S ko\u010dnica i nazad, A i D volan, mi\u0161 pogled. Parkiraj u okvir na putu i iza\u0111i sa E."
+    english: "W to go, S to brake and reverse, A and D to steer, the mouse to look. Park in the frame on the road and get out with E."
+  - key: tutorial.clean.title
+    serbian: "\u010ci\u0161\u0107enje"
+    english: "Cleaning"
+  - key: tutorial.clean.body
+    serbian: "Sa E podigni poklopac i dasku. Dr\u017ei levi klik da krene\u0161, pa mi\u0161em ni\u0161ani mlaz na mrlje."
+    english: "Lift the lid and the seat with E. Hold the left button to start, then aim the stream at the stains with the mouse."
+  - key: tutorial.penalties.title
+    serbian: "Proma\u0161aji"
+    english: "Misses"
+  - key: tutorial.penalties.body
+    serbian: "Ikonice gore levo su plo\u010dice, ivica i daska. Broj pored je koliko poena si izgubio proma\u0161ajem."
+    english: "The icons in the upper left corner are the tiles, the rim and the seat. The number next to each is how many points the misses cost."
+  - key: tutorial.time.title
+    serbian: "Vreme"
+    english: "Time"
+  - key: tutorial.time.body
+    serbian: "Ovaj posao ima sat. Ako vreme istekne, neko \u0107e ti upasti."
+    english: "This job has a clock. If the time runs out, someone will barge in."
+  - key: tutorial.pub.title
+    serbian: "Pab"
+    english: "The pub"
+  - key: tutorial.pub.body
+    serbian: "Pivo puni be\u0161iku, a skuplje puni br\u017ee. Pri\u0111i to\u010dionicima i pritisni E. Pab je otvoren i izme\u0111u poslova."
+    english: "Beer fills the bladder, and the pricier ones fill it faster. Walk up to the taps and press E. The pub is open between jobs too."
+  - key: tutorial.phone.title
+    serbian: "Telefon"
+    english: "Phone"
+  - key: tutorial.phone.body
+    serbian: "Telefon zvoni! Javi se sa E."
+    english: "The phone is ringing! Answer it with E."
+  - key: tutorial.food.title
+    serbian: "Hrana"
+    english: "Food"
+  - key: tutorial.food.body
+    serbian: "Hrana puni stomak gasovima. Pri\u0111i \u0161tandu i naru\u010di sa E."
+    english: "Food fills the belly with gas. Walk up to the stand and order with E."
+  - key: tutorial.squeeze.title
+    serbian: "Stiskanje"
+    english: "Holding it in"
+  - key: tutorial.squeeze.body
+    serbian: "Novo ume\u0107e! Dr\u017ei levi i desni klik i povuci mi\u0161 ka sebi: zadr\u017ei\u0161 i gas i mlaz. \u0160to du\u017ee dr\u017ei\u0161, to ja\u010de pukne."
+    english: "A new skill! Hold both mouse buttons and pull the mouse towards you: it holds back both the gas and the stream. The longer you hold, the louder it gets."
+  - key: tutorial.fart.title
+    serbian: "Gasovi"
+    english: "Gas"
+  - key: tutorial.fart.body
+    serbian: "Space kratko pu\u0161ta gas, a dr\u017eanje pu\u0161ta du\u017ei i glasniji. Kad je sala bu\u010dna, niko ne \u010duje. Traka dole desno pokazuje koliko si glasan."
+    english: "Space lets out a short one, holding it a long, loud one. When the hall is loud, nobody hears. The bar in the lower right corner shows how loud you are."
+  - key: tutorial.boss.title
+    serbian: "Gazdina govna"
+    english: "The boss's mess"
+  - key: tutorial.boss.body
+    serbian: "Crna, stara i tvrdokorna. Treba\u0107e ti vi\u0161e mlaza nego ikad. Sre\u0107no!"
+    english: "Black, old and stubborn. You will need more stream than ever. Good luck!"

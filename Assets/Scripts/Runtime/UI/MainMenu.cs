@@ -2,8 +2,9 @@ using Etru.Cleaning;
 using Etru.Core;
 using Etru.Localization;
 using Etru.Mission;
-using UnityEngine;
+using Etru.Tutorial;
 using UnityEngine.UIElements;
+using UnityEngine;
 
 namespace Etru.UI
 {
@@ -97,6 +98,7 @@ namespace Etru.UI
             }
 
             CheckpointStore.Clear();
+            Tips.StartOver();
             Journey.Reset();
             GameScenes.Continue(GameScenes.Office, pointerLock);
         }

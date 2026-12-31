@@ -3,6 +3,7 @@ using Etru.Cleaning;
 using Etru.Core;
 using Etru.Dialogues;
 using Etru.Mission;
+using Etru.Tutorial;
 using Etru.Walking;
 using UnityEngine;
 
@@ -121,6 +122,7 @@ namespace Etru.Pub
             }
 
             exit.IsAvailable = false;
+            Tips.Raise(Tips.Pub);
             play.ObjectiveKey = "objective.beer";
             play.Dialogue.Play(arrival.Lines);
         }
@@ -245,6 +247,7 @@ namespace Etru.Pub
 
         private void StartRinging()
         {
+            Tips.Raise(Tips.Phone);
             IsMobileCall = UnityEngine.Random.value < settings.MobileChance;
             if (IsMobileCall)
             {

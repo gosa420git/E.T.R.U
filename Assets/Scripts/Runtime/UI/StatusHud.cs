@@ -1,8 +1,9 @@
 using Etru.Cleaning;
 using Etru.Localization;
 using Etru.Mission;
-using UnityEngine;
+using Etru.Tutorial;
 using UnityEngine.UIElements;
+using UnityEngine;
 
 namespace Etru.UI
 {
@@ -83,6 +84,7 @@ namespace Etru.UI
                     _change.text = change > 0 ? $"+{change}" : change.ToString();
                     _change.style.color = change > 0 ? hud.MoneyGain : hud.MoneyCost;
                     _changeAge = 0f;
+                    Tips.Raise(Tips.Money);
                 }
 
                 _shownDinars = dinars;

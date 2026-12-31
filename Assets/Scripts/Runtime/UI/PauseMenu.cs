@@ -22,18 +22,23 @@ namespace Etru.UI
         private VisualElement _screen;
         private Label _title;
         private Button _resume;
+        private Button _map;
         private Button _restart;
         private Button _mainMenu;
         private Label _hint;
-        private bool _isShown;
+        private bool _isPaused;
+        private bool _isMapOpen;
         private bool _isLeaving;
 
         private void OnEnable()
         {
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
+            // Only the menu itself takes clicks, so the whole map under it can be closed with its own button.
+            root.pickingMode = PickingMode.Ignore;
             _screen = root.Q("pause");
             _title = root.Q<Label>("title");
             _resume = root.Q<Button>("resume");
+            _map = root.Q<Button>("map");
             _restart = root.Q<Button>("restart");
             _mainMenu = root.Q<Button>("main-menu");
             _hint = root.Q<Label>("hint");
@@ -43,16 +48,18 @@ namespace Etru.UI
             }
 
             MenuButtons.OnPress(_resume, Resume);
+            _map.clicked += OpenMap;
             _restart.clicked += Restart;
             _mainMenu.clicked += ToMainMenu;
             localizer.LanguageChanged += RefreshTexts;
             RefreshTexts();
-            Show(false);
+            Show(false, false);
         }
 
         private void OnDisable()
         {
             localizer.LanguageChanged -= RefreshTexts;
+            _map.clicked -= OpenMap;
             _restart.clicked -= Restart;
             _mainMenu.clicked -= ToMainMenu;
             Freeze(false);
@@ -61,9 +68,10 @@ namespace Etru.UI
         private void LateUpdate()
         {
             bool isPaused = FindPaused() != null;
-            if (isPaused != _isShown)
+            bool isMapOpen = MapScreen.Current is { IsOpen: true };
+            if (isPaused != _isPaused || isMapOpen != _isMapOpen)
             {
-                Show(isPaused);
+                Show(isPaused, isMapOpen);
             }
         }
 
@@ -80,11 +88,14 @@ namespace Etru.UI
             return null;
         }
 
-        private void Show(bool isShown)
+        /// <summary>The whole map is drawn by the city display, so the menu steps aside while it is open.</summary>
+        private void Show(bool isPaused, bool isMapOpen)
         {
-            _isShown = isShown;
-            MenuButtons.Show(_screen, isShown);
-            Freeze(isShown);
+            _isPaused = isPaused;
+            _isMapOpen = isMapOpen;
+            MenuButtons.Show(_screen, isPaused && !isMapOpen);
+            MenuButtons.Show(_map, MapScreen.Current != null);
+            Freeze(isPaused);
         }
 
         /// <summary>Nothing moves or sounds while the menu is up. Dialogues and timers wait too.</summary>
@@ -95,6 +106,8 @@ namespace Etru.UI
         }
 
         private void Resume() => FindPaused()?.Resume();
+
+        private static void OpenMap() => MapScreen.Current?.Open();
 
         private void Restart()
         {
@@ -129,6 +142,7 @@ namespace Etru.UI
         {
             _title.text = localizer.Get("pauseMenu.title");
             _resume.text = localizer.Get("pauseMenu.resume");
+            _map.text = localizer.Get("pauseMenu.map");
             _restart.text = localizer.Get("pauseMenu.restart");
             _mainMenu.text = localizer.Get("pauseMenu.mainMenu");
             _hint.text = localizer.Get("pauseMenu.hint");

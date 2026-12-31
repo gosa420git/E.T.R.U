@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="TutorialHud.uss" />
+    <ui:VisualElement class="tips" picking-mode="Ignore">
+        <ui:VisualElement name="tip" class="tip hidden" picking-mode="Ignore">
+            <ui:Label name="tip-badge" class="tip-badge" />
+            <ui:Label name="tip-title" class="tip-title" />
+            <ui:Label name="tip-body" class="tip-body" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

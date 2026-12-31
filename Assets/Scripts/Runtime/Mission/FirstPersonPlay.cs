@@ -3,9 +3,10 @@ using Etru.Cleaning;
 using Etru.Core;
 using Etru.Dialogues;
 using Etru.Localization;
+using Etru.Tutorial;
 using Etru.Walking;
-using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine;
 
 namespace Etru.Mission
 {
@@ -29,6 +30,9 @@ namespace Etru.Mission
         [SerializeField] private Walker walker;
 
         private InteractionProbe _probe;
+        private bool _hasRaisedStartTips;
+        private bool _hasRaisedTasksTip;
+        private bool _hasRaisedUseTip;
 
         /// <summary>The player used the thing he was looking at.</summary>
         public event Action<Interactable> Used;
@@ -113,6 +117,16 @@ namespace Etru.Mission
                 return false;
             }
 
+            // M opens the whole map where the scene has one; the game waits under it like under the pause menu.
+            if (input.MapPressed && MapScreen.Current != null)
+            {
+                Pause();
+                MapScreen.Current.Open();
+                return false;
+            }
+
+            RaiseTips();
+
             UpdatePlaying(deltaTime);
             return true;
         }
@@ -133,7 +147,17 @@ namespace Etru.Mission
         {
             if (pointerLock.IsLocked)
             {
+                MapScreen.Current?.Close();
                 State = PlayState.Playing;
+            }
+            else if (State == PlayState.Paused && MapScreen.Current is { IsOpen: true } map)
+            {
+                // M or P closes the map and goes on playing.
+                if (input.MapPressed || input.PausePressed)
+                {
+                    map.Close();
+                    pointerLock.Request();
+                }
             }
             else if (State == PlayState.Paused ? input.PausePressed : input.ClickPressed)
             {
@@ -176,6 +200,29 @@ namespace Etru.Mission
             else if (HintKey != null)
             {
                 HintUsed?.Invoke();
+            }
+        }
+
+        /// <summary>The first tips of the prologue, each the first time its thing shows up.</summary>
+        private void RaiseTips()
+        {
+            if (!_hasRaisedStartTips)
+            {
+                _hasRaisedStartTips = true;
+                Tips.Raise(Tips.Walk);
+                Tips.Raise(Tips.Bladder);
+            }
+
+            if (!_hasRaisedTasksTip && ObjectiveKey != null)
+            {
+                _hasRaisedTasksTip = true;
+                Tips.Raise(Tips.Tasks);
+            }
+
+            if (!_hasRaisedUseTip && Focus != null)
+            {
+                _hasRaisedUseTip = true;
+                Tips.Raise(Tips.Use);
             }
         }
 
