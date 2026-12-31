@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="CleaningFloor.uss" />
+    <ui:VisualElement class="floor" picking-mode="Ignore">
+        <ui:Label name="floor-title" class="floor-title" />
+        <ui:Label name="cleaned-label" class="floor-label" />
+        <ui:VisualElement class="floor-bar" picking-mode="Ignore">
+            <ui:VisualElement name="cleaned-fill" class="floor-fill floor-fill--cleaned" />
+        </ui:VisualElement>
+        <ui:VisualElement class="penalties" picking-mode="Ignore">
+            <ui:VisualElement class="penalty-item" picking-mode="Ignore">
+                <ui:VisualElement class="penalty-icon penalty-icon--tiles" />
+                <ui:Label name="penalty-tiles" class="penalty-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="penalty-item" picking-mode="Ignore">
+                <ui:VisualElement class="penalty-icon penalty-icon--rim" />
+                <ui:Label name="penalty-rim" class="penalty-value" />
+            </ui:VisualElement>
+            <ui:VisualElement class="penalty-item" picking-mode="Ignore">
+                <ui:VisualElement class="penalty-icon penalty-icon--seat" />
+                <ui:Label name="penalty-seat" class="penalty-value" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="gas-row" class="gas-row hidden" picking-mode="Ignore">
+            <ui:Label name="gas-label" class="floor-label" />
+            <ui:VisualElement class="floor-bar" picking-mode="Ignore">
+                <ui:VisualElement name="gas-fill" class="floor-fill floor-fill--gas" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

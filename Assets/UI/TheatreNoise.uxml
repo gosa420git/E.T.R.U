@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="TheatreHud.uss" />
+        <ui:VisualElement class="panel panel--world" picking-mode="Ignore">
+            <ui:VisualElement class="line" picking-mode="Ignore">
+                <ui:Label name="hall" class="hall" />
+                <ui:Label name="warnings" class="warnings" />
+            </ui:VisualElement>
+            <ui:Label name="next" class="next" />
+            <ui:VisualElement name="wave" class="wave" picking-mode="Ignore" />
+            <ui:VisualElement class="meter" picking-mode="Ignore">
+                <ui:VisualElement name="hall-fill" class="meter-hall" />
+                <ui:VisualElement name="you-mark" class="meter-you" />
+            </ui:VisualElement>
+            <ui:VisualElement class="line" picking-mode="Ignore">
+                <ui:Label name="hall-db" class="hall-db" />
+                <ui:Label name="heard" class="heard hidden" />
+                <ui:Label name="you-db" class="you-db" />
+            </ui:VisualElement>
+            <ui:VisualElement name="squeeze" class="squeeze hidden" picking-mode="Ignore">
+                <ui:Label name="squeeze-text" class="squeeze-text" />
+                <ui:VisualElement class="squeeze-bar" picking-mode="Ignore">
+                    <ui:VisualElement name="squeeze-fill" class="squeeze-fill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="keys" class="keys" />
+        </ui:VisualElement>
+</ui:UXML>

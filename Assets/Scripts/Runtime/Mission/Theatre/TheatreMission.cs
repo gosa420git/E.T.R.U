@@ -1,7 +1,6 @@
 using Etru.Cleaning;
 using Etru.Core;
 using Etru.Dialogues;
-using Etru.Tutorial;
 using Etru.Walking;
 using UnityEngine;
 
@@ -18,7 +17,6 @@ namespace Etru.Mission
         [SerializeField] private FirstPersonPlay play;
         [SerializeField] private PointerLock pointerLock;
         [SerializeField] private CleaningJob job;
-        [SerializeField] private BladderSettings bladderSettings;
         [SerializeField] private Interactable usher;
         [SerializeField] private Interactable toiletDoor;
         [SerializeField] private SwingDoor toiletDoorHinge;
@@ -31,9 +29,7 @@ namespace Etru.Mission
 
         private void Start()
         {
-            // A whole job: nothing between the morning and the theatre fills his bladder yet, so it starts full here.
-            Journey.BladderMl = bladderSettings.StartMl;
-            Tips.Raise(Tips.Fart);
+            // He comes in with the bladder he brought: after the boss's toilet it is empty unless he went to the pub.
             if (job.WasRestartedAtToilet)
             {
                 job.StartAtToilet();
@@ -78,8 +74,8 @@ namespace Etru.Mission
             }
             else if (thing == toiletDoor)
             {
-                toiletDoorHinge.Open();
-                toiletDoor.IsAvailable = false;
+                // The door opens and closes as often as he likes; inside he can shut it behind him.
+                toiletDoorHinge.Toggle();
                 job.Toilet.IsAvailable = true;
             }
             else if (thing == job.Toilet)

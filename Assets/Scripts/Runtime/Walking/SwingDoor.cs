@@ -17,6 +17,20 @@ namespace Etru.Walking
 
         public void Close() => _targetAngle = 0f;
 
+        public bool IsOpen => !Mathf.Approximately(_targetAngle, 0f);
+
+        public void Toggle()
+        {
+            if (IsOpen)
+            {
+                Close();
+            }
+            else
+            {
+                Open();
+            }
+        }
+
         private void Update()
         {
             if (Mathf.Approximately(_angle, _targetAngle))

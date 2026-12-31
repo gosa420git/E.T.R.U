@@ -124,8 +124,6 @@ namespace Etru.Mission
 
             _stand = null;
             ride.IsLocked = false;
-            // The burrito brings gas, and with it a new skill: holding it in.
-            Tips.Raise(Tips.Squeeze);
             return false;
         }
 

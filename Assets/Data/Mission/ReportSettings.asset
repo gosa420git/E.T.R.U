@@ -19,3 +19,4 @@ MonoBehaviour:
     failed: 400
     passed: 900
     excellent: 1400
+    beerBonus: 250

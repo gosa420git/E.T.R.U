@@ -68,7 +68,8 @@ namespace Etru.UI
         private void LateUpdate()
         {
             bool isPaused = FindPaused() != null;
-            bool isMapOpen = MapScreen.Current is { IsOpen: true };
+            // The whole map and the tips cover the menu while they are open; the game stays frozen under them.
+            bool isMapOpen = MapScreen.Current is { IsOpen: true } || ModalScreen.IsOpen;
             if (isPaused != _isPaused || isMapOpen != _isMapOpen)
             {
                 Show(isPaused, isMapOpen);

@@ -1,10 +1,19 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="TutorialHud.uss" />
-    <ui:VisualElement class="tips" picking-mode="Ignore">
-        <ui:VisualElement name="tip" class="tip hidden" picking-mode="Ignore">
-            <ui:Label name="tip-badge" class="tip-badge" />
-            <ui:Label name="tip-title" class="tip-title" />
-            <ui:Label name="tip-body" class="tip-body" />
+    <ui:VisualElement name="modal" class="modal hidden">
+        <ui:VisualElement name="modal-window" class="modal-window">
+            <ui:Label name="modal-badge" class="modal-badge" />
+            <ui:Label name="modal-title" class="modal-title" />
+            <ui:VisualElement name="demo" class="demo hidden" picking-mode="Ignore">
+                <ui:VisualElement name="demo-game" class="demo-box demo-box--game" picking-mode="Ignore" />
+                <ui:VisualElement name="demo-mouse" class="demo-box demo-box--mouse" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="modal-step" class="modal-step hidden" />
+            <ui:Label name="modal-body" class="modal-body" />
+            <ui:VisualElement class="modal-buttons">
+                <ui:Button name="modal-no" class="modal-button modal-button--quiet hidden" />
+                <ui:Button name="modal-yes" class="modal-button" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -19,6 +19,21 @@
     border-radius: 14px;
 }
 
+/* The same panel standing in the room right of the toilet (a texture of 560 x 400 pixels). */
+.panel--world {
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding: 18px 24px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(20, 24, 30);
+    border-width: 6px;
+    border-color: rgb(110, 200, 255);
+    border-radius: 0;
+}
+
 .line {
     flex-direction: row;
     justify-content: space-between;

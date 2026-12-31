@@ -6,13 +6,24 @@
             <ui:Label name="place" class="place" />
             <ui:VisualElement name="rows" class="rows" />
             <ui:VisualElement class="sum">
-                <ui:Label name="pay" class="pay" />
+                <ui:VisualElement class="pay-lines">
+                    <ui:Label name="pay" class="pay" />
+                    <ui:Label name="bonus" class="bonus" />
+                </ui:VisualElement>
                 <ui:Label name="total" class="total" />
             </ui:VisualElement>
             <ui:Label name="remark" class="remark" />
             <ui:Label name="stamp" class="stamp" />
+            <ui:VisualElement class="sign-row">
+                <ui:Label name="sign-label" class="sign-label" />
+                <ui:VisualElement name="signature" class="signature" />
+            </ui:VisualElement>
             <ui:Label name="hint" class="hint" />
         </ui:VisualElement>
+        <ui:Button name="bin" class="bin hidden">
+            <ui:VisualElement class="bin-icon" picking-mode="Ignore" />
+            <ui:Label name="bin-label" class="bin-label" picking-mode="Ignore" />
+        </ui:Button>
         <ui:VisualElement name="card" class="screen card hidden">
             <ui:Label name="card-title" class="card-title" />
             <ui:Label name="card-body" class="card-body" />

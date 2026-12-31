@@ -6,8 +6,9 @@ namespace Etru.Mission.Report
     /// <summary>What the outside inspector writes down after a job.</summary>
     public sealed class InspectionReport
     {
-        private InspectionReport(IReadOnlyList<ReportRow> rows, int total, Verdict verdict, int pay)
+        private InspectionReport(IReadOnlyList<ReportRow> rows, int total, Verdict verdict, int pay, int beerBonus)
         {
+            BeerBonus = beerBonus;
             Rows = rows;
             Total = total;
             Verdict = verdict;
@@ -20,6 +21,9 @@ namespace Etru.Mission.Report
 
         /// <summary>Dinars that Gordan gets for the job.</summary>
         public int Pay { get; }
+
+        /// <summary>The boss's beer money on top of the pay. Zero for a job that pays nothing.</summary>
+        public int BeerBonus { get; }
 
         public static InspectionReport Create(
             CleaningScore score, FinishReason reason, ReportRules rules, WageRules wages = default)
@@ -40,7 +44,7 @@ namespace Etru.Mission.Report
             }
 
             Verdict verdict = VerdictFor(score.Total, rules);
-            return new InspectionReport(rows, score.Total, verdict, wages.PayFor(verdict));
+            return new InspectionReport(rows, score.Total, verdict, wages.PayFor(verdict), wages.beerBonus);
         }
 
         private static Verdict VerdictFor(int total, ReportRules rules)

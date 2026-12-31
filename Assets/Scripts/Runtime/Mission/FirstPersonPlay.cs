@@ -77,6 +77,14 @@ namespace Etru.Mission
 
         public bool IsPaused => State == PlayState.Paused;
 
+        public bool IsPlaying => State == PlayState.Playing;
+
+        /// <summary>
+        /// He got the controls back after a job and waits for the click that gives the mouse again. The display then
+        /// says so instead of showing the start screen of the scene.
+        /// </summary>
+        public bool IsBackFromJob { get; private set; }
+
         /// <summary>The pause menu's Continue. Play goes on once the mouse is ours again.</summary>
         public void Resume()
         {
@@ -131,7 +139,16 @@ namespace Etru.Mission
             return true;
         }
 
-        /// <summary>Stops walking and leaves the mouse to another part. There is no way back in this scene.</summary>
+        /// <summary>After the cleaning: walking again from where he stood, without the start screen.</summary>
+        public void TakeBack()
+        {
+            IsBackFromJob = true;
+            CanWalk = true;
+            State = PlayState.WaitingForClick;
+            pointerLock.Request();
+        }
+
+        /// <summary>Stops walking and leaves the mouse to another part, until <see cref="TakeBack"/>.</summary>
         public void HandOver()
         {
             Focus = null;
@@ -232,7 +249,7 @@ namespace Etru.Mission
             _probe.Forget();
         }
 
-        private void Pause()
+        public void Pause()
         {
             if (State == PlayState.Playing)
             {

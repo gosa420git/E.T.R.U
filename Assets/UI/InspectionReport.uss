@@ -109,6 +109,10 @@
     align-items: flex-end;
 }
 
+.pay-lines {
+    flex-grow: 1;
+}
+
 .pay {
     flex-grow: 1;
     font-size: 34px;
@@ -168,6 +172,72 @@
     font-size: 36px;
     white-space: normal;
     -unity-text-align: upper-center;
+}
+
+.bonus {
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: rgb(40, 120, 50);
+}
+
+/* The line the player signs on with the mouse. */
+.sign-row {
+    flex-direction: row;
+    align-items: flex-end;
+    margin-top: 20px;
+}
+
+.sign-label {
+    font-size: 26px;
+    -unity-font-style: bold;
+    margin-right: 16px;
+    margin-bottom: 8px;
+}
+
+.signature {
+    flex-grow: 1;
+    height: 110px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-bottom-width: 3px;
+    border-bottom-color: rgb(38, 40, 48);
+    border-radius: 6px;
+}
+
+.signature--signed {
+    background-color: rgba(120, 200, 120, 0.25);
+}
+
+/* The bin at the bottom edge throws the paper away: the job again. */
+.bin {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    width: 220px;
+    margin-left: -110px;
+    padding: 10px 0 8px 0;
+    align-items: center;
+    background-color: rgba(30, 32, 38, 0.92);
+    border-width: 3px;
+    border-color: rgb(200, 70, 60);
+    border-radius: 18px;
+}
+
+.bin:hover {
+    background-color: rgb(150, 40, 34);
+}
+
+.bin-icon {
+    width: 64px;
+    height: 64px;
+    background-image: url("Icons/icon_bin.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.bin-label {
+    margin-top: 4px;
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
 }
 
 .hidden {

@@ -85,3 +85,13 @@ The author's idea, still to be worked out:
 ## Theatre, assets from the author
 
 - Paintings and sculptures in the foyer, and the coats in the cloakroom behind the counter (Tripo, ChatGPT, Nano Banana).
+
+## Inspector, later (the author's idea, Dec 31)
+
+- A Tripo model of the inspector who shows up at the toilet door after the cleaning: "No, no, let me check first." He waits and checks the toilet with a magnifying glass. A clean job (100 %, nothing around the bowl): he looks it over slowly and thoroughly. Stains in or around the bowl: he goes straight to the dirty spots with the glass. Then the paper that Gordan signs.
+
+## Gordan and the boss's money, later (the author's idea, Dec 31)
+
+- Gordan complains that the boss barely gives him enough for beer to cover a month, and that he sometimes pays for it out of his own pocket. In the prologue the beer money (`ReportSettings.wages.beerBonus`, 250 din) is on top of the pay and never enough to fill the bladder to the top.
+- Once Gordan runs his own firm: canned beer as a buff he can buy, dearer than draught in the pub.
+- The farts and their sounds in more detail once the ElevenLabs sounds exist.

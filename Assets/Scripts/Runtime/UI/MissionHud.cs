@@ -122,8 +122,8 @@ namespace Etru.UI
             bool isWaiting = play.State == PlayState.WaitingForClick;
             // The pause has its own menu (PauseMenu) above this display.
             _overlay.EnableInClassList(HiddenClass, !isWaiting);
-            _overlayTitle.text = localizer.Get(startTitleKey);
-            _overlayBody.text = localizer.Get(startBodyKey);
+            _overlayTitle.text = localizer.Get(play.IsBackFromJob ? "backFromJob.title" : startTitleKey);
+            _overlayBody.text = localizer.Get(play.IsBackFromJob ? "backFromJob.body" : startBodyKey);
         }
 
         private void RefreshObjective()

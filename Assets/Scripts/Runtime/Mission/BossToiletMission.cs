@@ -1,6 +1,5 @@
 using Etru.Core;
 using Etru.Dialogues;
-using Etru.Tutorial;
 using Etru.Walking;
 using UnityEngine;
 
@@ -26,8 +25,6 @@ namespace Etru.Mission
 
         private void Start()
         {
-            // The boss's own mess: darker, older and harder to wash off than anything before.
-            Tips.Raise(Tips.Boss);
             if (job.WasRestartedAtToilet)
             {
                 job.StartAtToilet();

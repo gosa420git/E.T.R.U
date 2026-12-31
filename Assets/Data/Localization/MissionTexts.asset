@@ -110,8 +110,8 @@ MonoBehaviour:
     serbian: "Ovo ide u izve\u0161taj. I u moje ko\u0161mare."
     english: "This goes into the report. And into my nightmares."
   - key: report.hint
-    serbian: "Klik: dalje   |   R: ponovi \u010di\u0161\u0107enje   |   L: English"
-    english: "Click: go on   |   R: clean again   |   L: srpski"
+    serbian: "Potpi\u0161i se mi\u0161em na liniji da prihvati\u0161   |   Kanta ili R: \u010disti ponovo   |   L: English"
+    english: "Sign on the line with the mouse to accept   |   Bin or R: clean again   |   L: srpski"
   - key: end.title
     serbian: "Prvi posao je gotov"
     english: "First job done"

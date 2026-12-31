@@ -3,6 +3,7 @@ using Etru.UI;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.UIElements;
 
 namespace Etru.EditorTools
 {
@@ -27,6 +28,11 @@ namespace Etru.EditorTools
         private const string ToiletPath = "Assets/Art/Models/wc_solja_v1.glb";
         internal static readonly Vector3 Drain = new(0f, 0.2f, -0.115f);
         private const float LidStretch = 1.16f;
+
+        /// <summary>The panels that stand in the room during the cleaning: one each side of the toilet.</summary>
+        internal static readonly Vector2 PanelSize = new(0.42f, 0.3f);
+        internal static readonly Vector3 FloorPanelLeft = new(-0.5f, 0.1f, -0.05f);
+        internal static readonly Vector3 FloorPanelRight = new(0.5f, 0.1f, -0.05f);
 
         /// <summary>Call it after the new scene is open, because opening a scene unloads assets.</summary>
         public static CleaningRig Build(SceneSystems systems, ToiletJob job)
@@ -209,8 +215,12 @@ namespace Etru.EditorTools
                 ("covers", covers),
                 ("water", toilet.GetComponentInChildren<BowlWater>()));
 
+            // How clean, the misses and the gas lie on the floor left of the toilet, tilted up towards Gordan.
+            UIDocument floor = WorldPanelBuilder.Build("Cleaning Floor Panel", root, root, FloorPanelLeft,
+                new Vector3(75f, 15f, 0f), PanelSize, 512, "Assets/UI/CleaningFloor.uxml");
             var hud = SceneParts.Hud<CleaningHud>("Cleaning HUD", root, "Assets/UI/CleaningHud.uxml", 0,
-                ("session", session), ("input", systems.Input), ("localizer", systems.Localizer));
+                ("session", session), ("input", systems.Input), ("localizer", systems.Localizer),
+                ("floorPanel", floor));
 
             return new CleaningRig
             {

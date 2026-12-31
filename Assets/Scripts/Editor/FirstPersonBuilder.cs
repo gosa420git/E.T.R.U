@@ -72,14 +72,15 @@ namespace Etru.EditorTools
                 SceneParts.Assign(status, ("cleaning", cleaning));
             }
 
-            // The tips of the prologue: above the displays of the scene, below the whole map and the pause menu.
-            SceneParts.Hud<TutorialHud>("Tutorial HUD", null, "Assets/UI/TutorialHud.uxml", 4,
-                ("localizer", systems.Localizer), ("hud", hudSettings));
-
-            // Above every other display of the scene, the inspector's paper included.
             var pauseSources = cleaning != null
                 ? new MonoBehaviour[] { play, cleaning }
                 : new MonoBehaviour[] { play };
+
+            // The tips and questions: over every display of the scene and the whole map, below the pause menu.
+            SceneParts.Hud<TutorialHud>("Tutorial HUD", null, "Assets/UI/TutorialHud.uxml", 8,
+                ("sources", pauseSources), ("localizer", systems.Localizer), ("hud", hudSettings));
+
+            // Above every other display of the scene, the inspector's paper included.
             SceneParts.Hud<PauseMenu>("Pause Menu", null, "Assets/UI/PauseMenu.uxml", 10,
                 ("sources", pauseSources), ("pointerLock", systems.PointerLock), ("localizer", systems.Localizer),
                 ("hud", hudSettings));

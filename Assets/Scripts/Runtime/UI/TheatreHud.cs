@@ -24,6 +24,8 @@ namespace Etru.UI
         [SerializeField] private TheatreSettings settings;
         [SerializeField] private BargeIn usher;
         [SerializeField] private Localizer localizer;
+        [Tooltip("The noise panel that stands in the room right of the toilet, drawn into a texture.")]
+        [SerializeField] private UIDocument noisePanel;
         [Tooltip("Decibels at the right end of the meter and at the top of the wave.")]
         [SerializeField, Min(10f)] private float scaleDecibels = 50f;
         [Tooltip("Seconds that a \"Psssst!\" stays on the screen.")]
@@ -61,7 +63,11 @@ namespace Etru.UI
         private int _shownSqueeze = -1;
         private bool? _shownSlipping;
 
-        private void OnEnable()
+        /// <summary>
+        /// "Psssst!" stays on the screen; the noise panel is its own document, ready only once every document has
+        /// been switched on.
+        /// </summary>
+        private void Start()
         {
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             _screen = root.Q("theatre");
@@ -69,6 +75,7 @@ namespace Etru.UI
             _psstSpeaker = root.Q<Label>("psst-speaker");
             _psstLine = root.Q<Label>("psst-line");
             _psstPoints = root.Q<Label>("psst-points");
+            root = noisePanel.rootVisualElement;
             _hall = root.Q<Label>("hall");
             _next = root.Q<Label>("next");
             _warnings = root.Q<Label>("warnings");
@@ -103,6 +110,11 @@ namespace Etru.UI
 
         private void LateUpdate()
         {
+            if (_bars == null)
+            {
+                return;
+            }
+
             bool isShown = noise.IsAtToilet && !usher.IsShowing;
             if (isShown != _shown)
             {

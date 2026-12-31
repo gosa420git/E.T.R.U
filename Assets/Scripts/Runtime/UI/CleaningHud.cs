@@ -1,12 +1,17 @@
 using Etru.Cleaning;
 using Etru.Localization;
+using Etru.Mission;
 using Etru.Tutorial;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Etru.UI
 {
-    /// <summary>Shows the state of a cleaning session. It only reads the session and never changes it.</summary>
+    /// <summary>
+    /// Shows the state of a cleaning session. It only reads the session and never changes it. The prompts, the clock
+    /// and the circle of the start are on the screen; how clean the toilet is, the misses and the gas are on a panel
+    /// that lies on the floor left of the toilet (<see cref="floorPanel"/>). The bladder is the bar of the status display.
+    /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class CleaningHud : MonoBehaviour
     {
@@ -18,9 +23,15 @@ namespace Etru.UI
         [SerializeField] private CleaningSession session;
         [SerializeField] private CleaningInput input;
         [SerializeField] private Localizer localizer;
+        [Tooltip("The panel on the floor left of the toilet, drawn into a texture.")]
+        [SerializeField] private UIDocument floorPanel;
 
-        private Label _bladderLabel;
+        private Label _floorTitle;
         private Label _cleanedLabel;
+        private VisualElement _gasRow;
+        private Label _gasLabel;
+        private VisualElement _gasFill;
+        private int _shownGas = -1;
         private Label _tilesPenalty;
         private Label _rimPenalty;
         private Label _seatPenalty;
@@ -29,7 +40,6 @@ namespace Etru.UI
         private Label _hintLabel;
         private Label _title;
         private Label _body;
-        private VisualElement _bladderFill;
         private VisualElement _cleanedFill;
         private VisualElement _overlay;
         private Label _timeLabel;
@@ -42,17 +52,12 @@ namespace Etru.UI
         private void OnEnable()
         {
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
-            _bladderLabel = root.Q<Label>("bladder-label");
-            _cleanedLabel = root.Q<Label>("cleaned-label");
-            _tilesPenalty = root.Q<Label>("penalty-tiles");
-            _rimPenalty = root.Q<Label>("penalty-rim");
-            _seatPenalty = root.Q<Label>("penalty-seat");
+
             _squeezeLabel = root.Q<Label>("squeeze-label");
             _hintLabel = root.Q<Label>("hint-label");
             _title = root.Q<Label>("overlay-title");
             _body = root.Q<Label>("overlay-body");
-            _bladderFill = root.Q("bladder-fill");
-            _cleanedFill = root.Q("cleaned-fill");
+
             _overlay = root.Q("overlay");
             _timeLabel = root.Q<Label>("time-label");
             _promptLabel = root.Q<Label>("prompt-label");
@@ -63,8 +68,19 @@ namespace Etru.UI
             localizer.LanguageChanged += RefreshStaticText;
         }
 
+        /// <summary>The floor panel is its own document, ready only once every document has been switched on.</summary>
         private void Start()
         {
+            VisualElement floor = floorPanel.rootVisualElement;
+            _floorTitle = floor.Q<Label>("floor-title");
+            _cleanedLabel = floor.Q<Label>("cleaned-label");
+            _cleanedFill = floor.Q("cleaned-fill");
+            _tilesPenalty = floor.Q<Label>("penalty-tiles");
+            _rimPenalty = floor.Q<Label>("penalty-rim");
+            _seatPenalty = floor.Q<Label>("penalty-seat");
+            _gasRow = floor.Q("gas-row");
+            _gasLabel = floor.Q<Label>("gas-label");
+            _gasFill = floor.Q("gas-fill");
             _timeLabel.EnableInClassList(HiddenClass, !session.Countdown.HasLimit);
             RefreshStaticText();
         }
@@ -82,14 +98,16 @@ namespace Etru.UI
                 localizer.Toggle();
             }
 
-            Bladder bladder = session.Bladder;
+            if (_cleanedLabel == null)
+            {
+                return;
+            }
+
             CleaningScore score = session.Score;
             float cleaned = session.CleanedFraction;
-
-            _bladderFill.style.width = Length.Percent(bladder.Fill * 100f);
             _cleanedFill.style.width = Length.Percent(cleaned * 100f);
-            _bladderLabel.text = localizer.Format("hud.bladder", Mathf.CeilToInt(bladder.CurrentMl));
             _cleanedLabel.text = localizer.Format("hud.cleaned", Mathf.FloorToInt(cleaned * 100f));
+            RefreshGas();
             RefreshPenalties(score);
             RefreshSqueeze(session.Squeeze);
             RefreshTime(session.Countdown);
@@ -99,6 +117,21 @@ namespace Etru.UI
             _startHold.Refresh(
                 session.State == CleaningState.Playing && session.Flow.Phase == StreamPhase.Starting,
                 session.Flow.Start);
+        }
+
+        /// <summary>The gas in his belly, on the floor panel once he has eaten something.</summary>
+        private void RefreshGas()
+        {
+            int gas = Mathf.RoundToInt(Journey.GasFill * 100f);
+            if (gas == _shownGas)
+            {
+                return;
+            }
+
+            _shownGas = gas;
+            _gasRow.EnableInClassList(HiddenClass, gas <= 0);
+            _gasLabel.text = localizer.Format("status.gas", gas);
+            _gasFill.style.width = Length.Percent(Mathf.Clamp(gas, 0, 100));
         }
 
         private void RefreshTime(Countdown countdown)
@@ -191,6 +224,12 @@ namespace Etru.UI
         private void RefreshStaticText()
         {
             _shownPrompt = null;
+            _shownGas = -1;
+            if (_floorTitle != null)
+            {
+                _floorTitle.text = localizer.Get("hud.floorTitle");
+            }
+
             _promptLabel.AddToClassList(HiddenClass);
             _hintLabel.text = localizer.Get("hud.hint");
             _pressureLabel.text = localizer.Get("hud.pressure.low");

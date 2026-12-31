@@ -48,6 +48,17 @@ namespace Etru.Tests
         }
 
         [Test]
+        public void BeerBonus_ComesOnTopOfAPaidJob_AndNotWithoutPay()
+        {
+            WageRules wages = WageRules.Default;
+            wages.beerBonus = 250;
+            var score = new CleaningScore(ScoreRules.Default, 1f, new MissTracker());
+
+            Assert.That(InspectionReport.Create(score, FinishReason.Clean, Rules, wages).BeerBonus, Is.EqualTo(250));
+            Assert.That(InspectionReport.Create(score, FinishReason.Clean, Rules).BeerBonus, Is.EqualTo(0));
+        }
+
+        [Test]
         public void Late_CrossesOutTimeAndTakesThePoints()
         {
             ScoreRules rules = ScoreRules.Default;

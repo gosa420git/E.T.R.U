@@ -1,30 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="CleaningHud.uss" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
-        <ui:VisualElement name="meters" class="meters">
-            <ui:Label name="bladder-label" class="meter-label" />
-            <ui:VisualElement class="meter">
-                <ui:VisualElement name="bladder-fill" class="meter-fill meter-fill--bladder" />
-            </ui:VisualElement>
-            <ui:Label name="cleaned-label" class="meter-label" />
-            <ui:VisualElement class="meter">
-                <ui:VisualElement name="cleaned-fill" class="meter-fill meter-fill--cleaned" />
-            </ui:VisualElement>
-            <ui:VisualElement name="penalties" class="penalties" picking-mode="Ignore">
-                <ui:VisualElement class="penalty-item" picking-mode="Ignore">
-                    <ui:VisualElement class="penalty-icon penalty-icon--tiles" />
-                    <ui:Label name="penalty-tiles" class="penalty-value" />
-                </ui:VisualElement>
-                <ui:VisualElement class="penalty-item" picking-mode="Ignore">
-                    <ui:VisualElement class="penalty-icon penalty-icon--rim" />
-                    <ui:Label name="penalty-rim" class="penalty-value" />
-                </ui:VisualElement>
-                <ui:VisualElement class="penalty-item" picking-mode="Ignore">
-                    <ui:VisualElement class="penalty-icon penalty-icon--seat" />
-                    <ui:Label name="penalty-seat" class="penalty-value" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
         <ui:Label name="squeeze-label" class="squeeze" />
         <ui:Label name="time-label" class="time" />
         <ui:VisualElement class="row row--pressure" picking-mode="Ignore">

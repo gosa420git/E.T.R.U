@@ -114,6 +114,8 @@ namespace Etru.Cleaning
 
         public bool IsPaused => State == CleaningState.Paused;
 
+        public bool IsPlaying => State == CleaningState.Playing;
+
         /// <summary>The pause menu's Continue. Play goes on once the mouse is ours again.</summary>
         public void Resume()
         {
@@ -311,7 +313,7 @@ namespace Etru.Cleaning
             }
         }
 
-        private void Pause()
+        public void Pause()
         {
             if (State == CleaningState.Playing)
             {

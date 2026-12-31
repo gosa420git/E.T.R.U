@@ -68,8 +68,8 @@ namespace Etru.Mission
             }
             else if (thing == toiletDoor)
             {
-                toiletDoorHinge.Open();
-                toiletDoor.IsAvailable = false;
+                // The door opens and closes as often as he likes; inside he can shut it behind him.
+                toiletDoorHinge.Toggle();
                 job.Toilet.IsAvailable = true;
             }
             else if (thing == job.Toilet)

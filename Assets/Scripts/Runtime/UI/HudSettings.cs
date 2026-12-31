@@ -49,12 +49,6 @@ namespace Etru.UI
         [SerializeField] private Color mapPub = new(0.95f, 0.55f, 0.2f);
         [SerializeField] private Color mapWork = new(0.35f, 0.7f, 1f);
 
-        [Header("Tutorial tips")]
-        [Tooltip("How long one tip stays on the screen, in seconds of play.")]
-        [SerializeField, Min(1f)] private float tipSeconds = 8f;
-        [Tooltip("Pause between two tips, in seconds.")]
-        [SerializeField, Min(0f)] private float tipGapSeconds = 0.6f;
-
         [Header("Menus")]
         [Tooltip("Colour of the title line of the menus.")]
         [SerializeField] private Color accent = new(0.97f, 0.82f, 0.23f);
@@ -78,8 +72,7 @@ namespace Etru.UI
         public Color MapHome => mapHome;
         public Color MapPub => mapPub;
         public Color MapWork => mapWork;
-        public float TipSeconds => tipSeconds;
-        public float TipGapSeconds => tipGapSeconds;
+
 
         public bool IsNearlyEmpty(float fill) => fill < bladderEmptyFill;
 

@@ -1,0 +1,89 @@
+/* The panel on the floor left of the toilet: drawn into a texture of 512 x 366 pixels. */
+.floor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 26px;
+    color: rgb(255, 255, 255);
+    border-width: 6px;
+    border-color: rgb(247, 209, 58);
+}
+
+.floor-title {
+    font-size: 30px;
+    -unity-font-style: bold;
+    letter-spacing: 4px;
+    color: rgb(247, 209, 58);
+    margin-bottom: 6px;
+}
+
+.floor-label {
+    font-size: 34px;
+    -unity-font-style: bold;
+}
+
+.floor-bar {
+    height: 26px;
+    margin: 4px 0 10px 0;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.floor-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+}
+
+.floor-fill--cleaned {
+    background-color: rgb(110, 200, 255);
+}
+
+.floor-fill--gas {
+    background-color: rgb(126, 200, 80);
+}
+
+.penalties {
+    flex-direction: row;
+    margin-bottom: 6px;
+}
+
+.penalty-item {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 22px;
+}
+
+.penalty-icon {
+    width: 52px;
+    height: 52px;
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.penalty-icon--tiles {
+    background-image: url("Icons/icon_tiles.png");
+}
+
+.penalty-icon--rim {
+    background-image: url("Icons/icon_rim.png");
+}
+
+.penalty-icon--seat {
+    background-image: url("Icons/icon_seat.png");
+}
+
+.penalty-value {
+    font-size: 36px;
+    -unity-font-style: bold;
+    color: rgb(255, 140, 120);
+}
+
+.hidden {
+    display: none;
+}

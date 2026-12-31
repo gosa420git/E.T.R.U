@@ -199,3 +199,54 @@ MonoBehaviour:
   - key: tutorial.boss.body
     serbian: "Crna, stara i tvrdokorna. Treba\u0107e ti vi\u0161e mlaza nego ikad. Sre\u0107no!"
     english: "Black, old and stubborn. You will need more stream than ever. Good luck!"
+  - key: tutorial.ok
+    serbian: "OK"
+    english: "OK"
+  - key: tutorial.step
+    serbian: "KORAK {0} OD {1}"
+    english: "STEP {0} OF {1}"
+  - key: tutorial.clean.1.body
+    serbian: "Pomeri mi\u0161 napred: Gordan prilazi \u0161olji, bli\u017ee i lak\u0161e se ni\u0161ani."
+    english: "Move the mouse forward: Gordan steps closer to the toilet, which makes aiming easier."
+  - key: tutorial.clean.2.body
+    serbian: "Pomeri mi\u0161 nazad: Gordan se odmi\u010de od \u0161olje."
+    english: "Move the mouse back: Gordan steps away from the toilet."
+  - key: tutorial.clean.3.body
+    serbian: "Dr\u017ei levi klik: pojavi se kru\u017ei\u0107. Prati ga mi\u0161em dok se ne napuni i mlaz krene, pa ni\u0161ani na mrlje. Poklopac i dasku podi\u017ee\u0161 sa E."
+    english: "Hold the left button: a circle shows up. Follow it with the mouse until it fills and the stream starts, then aim at the stains. Lift the lid and the seat with E."
+  - key: backFromJob.title
+    serbian: "Posao je gotov"
+    english: "The job is done"
+  - key: backFromJob.body
+    serbian: "Klikni, pa iza\u0111i iz WC-a i iz lokala."
+    english: "Click, then walk out of the toilet and the place."
+  - key: use.goOut
+    serbian: "Iza\u0111i napolje"
+    english: "Go outside"
+  - key: objective.goOut
+    serbian: "Iza\u0111i iz lokala"
+    english: "Leave the place"
+  - key: lowBladder.title
+    serbian: "Be\u0161ika nije puna"
+    english: "Your bladder isn't full"
+  - key: lowBladder.body
+    serbian: "Nema ni 80 %. Mlaza mo\u017eda ne\u0107e biti dovoljno za ceo posao. Svrati prvo u pab na pivo."
+    english: "It isn't even 80% full. The stream may not last for the whole job. Stop by the pub for a beer first."
+  - key: lowBladder.yes
+    serbian: "Ipak \u010disti"
+    english: "Clean anyway"
+  - key: lowBladder.no
+    serbian: "Nazad"
+    english: "Back"
+  - key: report.sign
+    serbian: "Potpis:"
+    english: "Signature:"
+  - key: report.bin
+    serbian: "\u010cisti ponovo"
+    english: "Clean again"
+  - key: report.beerBonus
+    serbian: "Gazda za pivo: +{0} din"
+    english: "Beer money from the boss: +{0} din"
+  - key: hud.floorTitle
+    serbian: "\u010cI\u0160\u0106ENJE"
+    english: "CLEANING"

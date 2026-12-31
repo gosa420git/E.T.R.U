@@ -1,9 +1,11 @@
 using Etru.Cleaning;
 using Etru.Mission;
 using Etru.Theatre;
+using Etru.Tutorial;
 using Etru.UI;
 using Etru.Walking;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Etru.EditorTools
 {
@@ -69,12 +71,12 @@ namespace Etru.EditorTools
             var missionObject = new GameObject("Theatre Mission");
             FirstPersonPlay play = FirstPersonBuilder.BuildPlay(missionObject, systems, walker);
             CleaningJob job = CleaningJobBuilder.Build(missionObject, play, systems, walker, cleaning,
-                "report.place.theatre", "theatre.end");
+                "report.place.theatre", "theatre.end", usesCarriedBladder: true, endsWithCard: true,
+                cleaningTips: new[] { Tips.Fart, Tips.Squeeze });
             SceneParts.Assign(missionObject.AddComponent<TheatreMission>(),
                 ("play", play),
                 ("pointerLock", systems.PointerLock),
                 ("job", job),
-                ("bladderSettings", SceneParts.Load<BladderSettings>("Assets/Data/Cleaning/BladderSettings.asset")),
                 ("usher", usher),
                 ("toiletDoor", FirstPersonBuilder.MakeInteractable(door.gameObject, "use.theatreToiletDoor", isAvailable: true)),
                 ("toiletDoorHinge", door),
@@ -87,9 +89,15 @@ namespace Etru.EditorTools
             FirstPersonBuilder.BuildHud(play, systems, "theatre.start", cleaning.Session);
             SceneParts.Hud<BargeInHud>("Ejection HUD", null, "Assets/UI/BargeInHud.uxml", 1,
                 ("bargeIn", ejection), ("play", play), ("localizer", systems.Localizer), ("penaltyKey", "theatre.ejected"));
+            // The noise of the hall stands in the room right of the toilet. Its document stays on, the panel only
+            // shows with the cleaning.
+            UIDocument noisePanel = WorldPanelBuilder.Build("Theatre Noise Panel", cleaning.Root.transform, null,
+                CleaningRigBuilder.FloorPanelRight, new Vector3(75f, -15f, 0f), CleaningRigBuilder.PanelSize, 560,
+                "Assets/UI/TheatreNoise.uxml");
             // Above the cleaning display, below the start and pause screens and the inspector's paper.
             SceneParts.Hud<TheatreHud>("Theatre HUD", null, "Assets/UI/TheatreHud.uxml", 0,
-                ("noise", noise), ("settings", LoadSettings()), ("usher", ejection), ("localizer", systems.Localizer));
+                ("noise", noise), ("settings", LoadSettings()), ("usher", ejection), ("localizer", systems.Localizer),
+                ("noisePanel", noisePanel));
         }
 
         private static TheatreSettings LoadSettings() =>
